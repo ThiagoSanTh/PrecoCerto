@@ -50,7 +50,7 @@ const LeafletMapFrame = forwardRef(function LeafletMapFrame(
           title="Mapa"
           srcDoc={html}
           style={styles.iframe}
-          sandbox="allow-scripts"
+          sandbox="allow-scripts allow-same-origin"
         />
       </View>
     );
@@ -62,7 +62,7 @@ const LeafletMapFrame = forwardRef(function LeafletMapFrame(
       key={mapKey}
       style={[styles.frame, style]}
       originWhitelist={['about:blank', 'https://*', 'http://*']}
-      source={{ html }}
+      source={{ html, baseUrl: 'https://precocerto.app' }}
       javaScriptEnabled
       domStorageEnabled
       scrollEnabled={true}

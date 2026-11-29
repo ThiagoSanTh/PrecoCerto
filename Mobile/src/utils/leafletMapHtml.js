@@ -304,17 +304,23 @@ export function buildLeafletMapHtml(dadosMapa) {
         attribution: '&copy; Mapbox &copy; OpenStreetMap'
       }).addTo(map);
     } else {
-      tileLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      tileLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
         maxZoom: 19,
-        attribution: '&copy; OpenStreetMap'
+        subdomains: 'abcd',
+        attribution: '&copy; OpenStreetMap &copy; CARTO'
       }).addTo(map);
     }
 
+    var fallbackAdded = false;
     tileLayer.on('tileerror', function() {
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; OpenStreetMap'
-      }).addTo(map);
+      if (!fallbackAdded) {
+        fallbackAdded = true;
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+          maxZoom: 19,
+          subdomains: 'abcd',
+          attribution: '&copy; OpenStreetMap &copy; CARTO'
+        }).addTo(map);
+      }
     });
 
     function popupHtml(m) {
@@ -899,9 +905,10 @@ export function buildLojasMapHtml(dadosMapa) {
         attribution: '&copy; Mapbox &copy; OpenStreetMap'
       }).addTo(map);
     } else {
-      mainTiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      mainTiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
         maxZoom: 19,
-        attribution: '&copy; OpenStreetMap'
+        subdomains: 'abcd',
+        attribution: '&copy; OpenStreetMap &copy; CARTO'
       }).addTo(map);
     }
 
@@ -909,9 +916,10 @@ export function buildLojasMapHtml(dadosMapa) {
     mainTiles.on('tileerror', function() {
       if (!fallbackAdded) {
         fallbackAdded = true;
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
           maxZoom: 19,
-          attribution: '&copy; OpenStreetMap'
+          subdomains: 'abcd',
+          attribution: '&copy; OpenStreetMap &copy; CARTO'
         }).addTo(map);
       }
     });
@@ -1599,17 +1607,23 @@ export function buildLeafletPickerMapHtml({ latitude, longitude, titulo, mapboxT
         attribution: '&copy; Mapbox &copy; OpenStreetMap'
       }).addTo(map);
     } else {
-      pickerTiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      pickerTiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
         maxZoom: 19,
-        attribution: '&copy; OpenStreetMap'
+        subdomains: 'abcd',
+        attribution: '&copy; OpenStreetMap &copy; CARTO'
       }).addTo(map);
     }
 
+    var fallbackAdded = false;
     pickerTiles.on('tileerror', function() {
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; OpenStreetMap'
-      }).addTo(map);
+      if (!fallbackAdded) {
+        fallbackAdded = true;
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+          maxZoom: 19,
+          subdomains: 'abcd',
+          attribution: '&copy; OpenStreetMap &copy; CARTO'
+        }).addTo(map);
+      }
     });
 
     map.setView(DATA.view.center, DATA.view.zoom);
