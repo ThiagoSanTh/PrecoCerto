@@ -1938,9 +1938,9 @@
     "semantic_hash": ""
   },
   "Mobile/src/components/layout/ScreenShell.js": {
-    "mtime": 1795742101.7862763,
-    "seen": 1795742269.3371139,
-    "ast_hash": "d002f67e3c6d5c04c45aa9480219c8fd",
+    "mtime": 1795989426.0189457,
+    "seen": 1795990173.2482924,
+    "ast_hash": "45770da7c64eef6ec483fbd710e8ce41",
     "semantic_hash": ""
   },
   "Mobile/src/components/product/CategoriaPicker.js": {
@@ -2094,9 +2094,9 @@
     "semantic_hash": ""
   },
   "Mobile/src/screens/catalog/ProductDetailScreen.js": {
-    "mtime": 1795742109.770601,
-    "seen": 1795742269.3372102,
-    "ast_hash": "23f8c4de26220f0cdc8d8dee808765d8",
+    "mtime": 1795989513.5941305,
+    "seen": 1795990173.255713,
+    "ast_hash": "cbd26aadb89308bf9bb7b1c4495d6d20",
     "semantic_hash": ""
   },
   "Mobile/src/screens/catalog/SearchScreen.js": {
@@ -2358,9 +2358,9 @@
     "semantic_hash": ""
   },
   "Mobile/src/utils/__tests__/leafletRoute.test.mjs": {
-    "mtime": 1795987256.16959,
-    "seen": 1795987286.2975035,
-    "ast_hash": "969c36bd331d0b195c1b0d6e1ddd0ab8",
+    "mtime": 1795990120.2777538,
+    "seen": 1795990173.2669742,
+    "ast_hash": "5dc1e5fcfe8ab16ce2d77d23480bd49c",
     "semantic_hash": ""
   },
   "Mobile/src/utils/apiErrorUtils.js": {
@@ -2400,9 +2400,9 @@
     "semantic_hash": ""
   },
   "Mobile/src/utils/leafletMapHtml.js": {
-    "mtime": 1795987221.623947,
-    "seen": 1795987254.0774639,
-    "ast_hash": "adcb502e4be99302ba2c9d5f5ce4cdd1",
+    "mtime": 1795990022.639556,
+    "seen": 1795990173.2691338,
+    "ast_hash": "f5a862a2cfd7dd7f02618fbcb5418848",
     "semantic_hash": ""
   },
   "Mobile/src/utils/mapaPinUtils.js": {

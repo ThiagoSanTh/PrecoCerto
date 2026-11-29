@@ -12,9 +12,7 @@ import {
   sanitizeHttpImageUrl,
 } from './securityUtils.js';
 
-export const MAPBOX_PUBLIC_TOKEN =
-  (typeof process !== 'undefined' && process.env?.EXPO_PUBLIC_MAPBOX_TOKEN) ||
-  '';
+export const MAPBOX_PUBLIC_TOKEN = process.env.EXPO_PUBLIC_MAPBOX_TOKEN || '';
 
 /** Minúsculas, sem acento, espaços colapsados. */
 export function normalizarEnderecoMapa(texto) {
@@ -270,7 +268,7 @@ export function buildLeafletMapHtml(dadosMapa) {
     function safeImgUrl(url) {
       if (typeof url !== 'string') return null;
       var trimmed = url.trim();
-      if (!/^https?:\/\//i.test(trimmed) || /[\s"'<>\\]/.test(trimmed)) return null;
+      if (!/^https?:\\/\\//i.test(trimmed) || /[\\s"'<>\\\\]/.test(trimmed)) return null;
       return trimmed;
     }
 
@@ -304,10 +302,10 @@ export function buildLeafletMapHtml(dadosMapa) {
         attribution: '&copy; Mapbox &copy; OpenStreetMap'
       }).addTo(map);
     } else {
-      tileLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      tileLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
-        subdomains: 'abcd',
-        attribution: '&copy; OpenStreetMap &copy; CARTO'
+        referrerPolicy: 'origin',
+        attribution: '&copy; OpenStreetMap'
       }).addTo(map);
     }
 
@@ -315,10 +313,10 @@ export function buildLeafletMapHtml(dadosMapa) {
     tileLayer.on('tileerror', function() {
       if (!fallbackAdded) {
         fallbackAdded = true;
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
           maxZoom: 19,
-          subdomains: 'abcd',
-          attribution: '&copy; OpenStreetMap &copy; CARTO'
+          referrerPolicy: 'origin',
+          attribution: '&copy; OpenStreetMap'
         }).addTo(map);
       }
     });
@@ -871,7 +869,7 @@ export function buildLojasMapHtml(dadosMapa) {
     function safeImgUrl(url) {
       if (typeof url !== 'string') return null;
       var trimmed = url.trim();
-      if (!/^https?:\/\//i.test(trimmed) || /[\s"'<>\\]/.test(trimmed)) return null;
+      if (!/^https?:\\/\\//i.test(trimmed) || /[\\s"'<>\\\\]/.test(trimmed)) return null;
       return trimmed;
     }
 
@@ -905,10 +903,10 @@ export function buildLojasMapHtml(dadosMapa) {
         attribution: '&copy; Mapbox &copy; OpenStreetMap'
       }).addTo(map);
     } else {
-      mainTiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      mainTiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
-        subdomains: 'abcd',
-        attribution: '&copy; OpenStreetMap &copy; CARTO'
+        referrerPolicy: 'origin',
+        attribution: '&copy; OpenStreetMap'
       }).addTo(map);
     }
 
@@ -916,10 +914,10 @@ export function buildLojasMapHtml(dadosMapa) {
     mainTiles.on('tileerror', function() {
       if (!fallbackAdded) {
         fallbackAdded = true;
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
           maxZoom: 19,
-          subdomains: 'abcd',
-          attribution: '&copy; OpenStreetMap &copy; CARTO'
+          referrerPolicy: 'origin',
+          attribution: '&copy; OpenStreetMap'
         }).addTo(map);
       }
     });
@@ -1607,10 +1605,10 @@ export function buildLeafletPickerMapHtml({ latitude, longitude, titulo, mapboxT
         attribution: '&copy; Mapbox &copy; OpenStreetMap'
       }).addTo(map);
     } else {
-      pickerTiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      pickerTiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
-        subdomains: 'abcd',
-        attribution: '&copy; OpenStreetMap &copy; CARTO'
+        referrerPolicy: 'origin',
+        attribution: '&copy; OpenStreetMap'
       }).addTo(map);
     }
 
@@ -1618,10 +1616,10 @@ export function buildLeafletPickerMapHtml({ latitude, longitude, titulo, mapboxT
     pickerTiles.on('tileerror', function() {
       if (!fallbackAdded) {
         fallbackAdded = true;
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
           maxZoom: 19,
-          subdomains: 'abcd',
-          attribution: '&copy; OpenStreetMap &copy; CARTO'
+          referrerPolicy: 'origin',
+          attribution: '&copy; OpenStreetMap'
         }).addTo(map);
       }
     });

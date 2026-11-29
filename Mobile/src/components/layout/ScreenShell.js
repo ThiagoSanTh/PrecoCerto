@@ -21,7 +21,7 @@ export default function ScreenShell({ children, variant = 'default', fullBleed =
     authCardMaxWidth,
     contentFullWidth,
   } = useLayoutProfile();
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
 
   const shellVariant = fullBleed ? 'fullBleed' : variant;
   const isAuth = shellVariant === 'auth';

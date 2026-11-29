@@ -6,6 +6,7 @@ import {
   Pressable,
   Share,
   ActivityIndicator,
+  Platform,
   StyleSheet,
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
