@@ -13,7 +13,6 @@ import { listarProdutos } from '../../services/productService';
 import { listarOfertas } from '../../services/ofertaService';
 import { obterLoja } from '../../services/lojaService';
 import { obterRelatorioPesquisasLoja } from '../../services/historicoService';
-import { enviarPerguntaIA } from '../../services/iaService';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useLayoutProfile } from '../../hooks/useLayoutProfile';
@@ -41,8 +40,6 @@ export default function MerchantDashboardScreen({ navigation }) {
   const [todasOfertas, setTodasOfertas] = useState([]);
   const [relatorioTermos, setRelatorioTermos] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [iaInsights, setIaInsights] = useState([]);
-  const [carregandoIa, setCarregandoIa] = useState(false);
 
   const carregarDados = useCallback(async () => {
     if (!lojaId) {
@@ -67,41 +64,6 @@ export default function MerchantDashboardScreen({ navigation }) {
       setLoading(false);
     }
   }, [lojaId]);
-
-  const consultarInsightsIA = useCallback(async () => {
-    if (!lojaId || carregandoIa) return;
-    setCarregandoIa(true);
-    try {
-      const data = await enviarPerguntaIA(
-        'Analise meus preços frente à concorrência e indique oportunidades de estoque',
-        {
-          incluirLocalizacao: false,
-          usuarioId: session?.perfil?.id || null,
-          lojaId,
-          modoOperacional: 'loja',
-        }
-      );
-
-      const linhas = [];
-      if (data?.resposta) {
-        const partes = String(data.resposta)
-          .split(/\n+/)
-          .map((s) => s.replace(/^[-•*]\s*/, '').trim())
-          .filter((s) => s.length > 10);
-        linhas.push(...partes.slice(0, 3));
-      }
-      if (Array.isArray(data?.motivos) && linhas.length < 3) {
-        data.motivos.forEach((m) => {
-          if (m && linhas.length < 3 && !linhas.includes(m)) linhas.push(m);
-        });
-      }
-      setIaInsights(linhas);
-    } catch {
-      setIaInsights([]);
-    } finally {
-      setCarregandoIa(false);
-    }
-  }, [lojaId, session?.perfil?.id, carregandoIa]);
 
   useFocusEffect(
     useCallback(() => {
@@ -138,7 +100,6 @@ export default function MerchantDashboardScreen({ navigation }) {
   );
 
   const insightsDerivados = useMemo(() => {
-    if (iaInsights.length > 0) return iaInsights;
     const list = [];
     const semCadastro = termosCruzados.find((t) => !t.emCatalogo);
     if (semCadastro) {
@@ -163,7 +124,7 @@ export default function MerchantDashboardScreen({ navigation }) {
       );
     }
     return list.slice(0, 3);
-  }, [iaInsights, termosCruzados, competitividade, indicadores]);
+  }, [termosCruzados, competitividade, indicadores]);
 
   if (!lojaId) {
     const podeCriar = podeCriarLoja(session);
@@ -355,28 +316,11 @@ export default function MerchantDashboardScreen({ navigation }) {
               >
                 <View style={styles.aiHeaderRow}>
                   <View style={styles.aiHeaderLeft}>
-                    <Ionicons name="sparkles" size={16} color={colors.highlight} />
+                    <Ionicons name="analytics" size={16} color={colors.highlight} />
                     <Text style={[styles.aiEyebrow, { color: colors.highlight }]}>
-                      INSIGHTS DA IA
+                      INSIGHTS DO PAINEL
                     </Text>
                   </View>
-                  <Pressable
-                    accessibilityRole="button"
-                    disabled={carregandoIa}
-                    onPress={consultarInsightsIA}
-                    style={[
-                      styles.aiRefreshBtn,
-                      { backgroundColor: colors.sidebarAccent },
-                    ]}
-                  >
-                    {carregandoIa ? (
-                      <ActivityIndicator size="small" color={colors.highlight} />
-                    ) : (
-                      <Text style={[styles.aiRefreshText, { color: colors.inkForeground }]}>
-                        Analisar com IA
-                      </Text>
-                    )}
-                  </Pressable>
                 </View>
 
                 <View style={styles.aiInsightsList}>

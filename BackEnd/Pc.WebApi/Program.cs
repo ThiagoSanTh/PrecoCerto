@@ -524,7 +524,7 @@ builder.Services.AddScoped<IRegraIA, RegraPromocao>();
 builder.Services.AddScoped<IRegraIA, RegraQualidade>();
 builder.Services.AddScoped<IMotorRegrasIA, MotorRegrasIA>();
 builder.Services.AddScoped<IMotorPontuacaoIA, MotorPontuacaoIA>();
-builder.Services.AddScoped<IMotorRecomendacaoIA, MotorRecomendacaoIA>();
+builder.Services.AddScoped<IMotorRecomendacaoContextual, MotorRecomendacaoContextual>();
 builder.Services.AddScoped<IGeradorRespostaIA, GeradorRespostaIA>();
 builder.Services.AddScoped<IValidadorRespostaIA, ValidadorRespostaIA>();
 builder.Services.AddScoped<IRagConhecimentoIA, RagConhecimentoIA>();

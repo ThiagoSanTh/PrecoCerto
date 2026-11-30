@@ -135,13 +135,18 @@ export default function ProfileScreen({ navigation }) {
                 },
               ]
             : []),
-          {
-            key: 'ai-assistant',
-            icon: 'sparkles-outline',
-            label: 'Assistente Preço Certo',
-            value: 'Pesquisa com IA',
-            onPress: () => navigation.navigate('AiChat'),
-          },
+          // Assistente conversacional fora do fluxo principal: só admin (diagnóstico MotorIA).
+          ...(String(session?.tipo ?? '').toLowerCase() === 'admin'
+            ? [
+                {
+                  key: 'ai-assistant',
+                  icon: 'construct-outline',
+                  label: 'Diagnóstico MotorIA (admin)',
+                  value: 'Ferramenta interna',
+                  onPress: () => navigation.navigate('AiChat'),
+                },
+              ]
+            : []),
           {
             key: 'gps-privacy',
             icon: 'location-outline',
@@ -440,8 +445,8 @@ export default function ProfileScreen({ navigation }) {
 
         {String(session?.tipo ?? '').toLowerCase() === 'admin' ? (
           <Text style={[styles.adminHint, { color: colors.textMuted }]}>
-            Conta Administrador: o Assistente IA exibe diagnósticos avançados do
-            MotorIA.
+            Conta Administrador: diagnóstico do MotorIA disponível em
+            &quot;Diagnóstico MotorIA (admin)&quot;.
           </Text>
         ) : null}
 

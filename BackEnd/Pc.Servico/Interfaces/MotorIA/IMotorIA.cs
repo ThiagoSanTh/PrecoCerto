@@ -34,7 +34,8 @@ namespace Pc.Servico.Interfaces.MotorIA
         void Pontuar(ContextoIA contexto);
     }
 
-    public interface IMotorRecomendacaoIA
+    /// <summary>Recomendação contextual multicritério determinística. Não usa LLM.</summary>
+    public interface IMotorRecomendacaoContextual
     {
         DecisaoIA Recomendar(ContextoIA contexto);
     }

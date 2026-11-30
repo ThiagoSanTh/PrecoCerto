@@ -1,4 +1,4 @@
-import {
+﻿import {
   FlatList,
   ActivityIndicator,
   View,
@@ -66,11 +66,11 @@ const DEBOUNCE_HISTORICO_MS = 1200;
 const PAGE_SIZE = 20;
 const MAX_PRODUTOS_POR_PIN = 4;
 const DEFAULT_CHIPS = [
-  'Café',
+  'CafÃ©',
   'Arroz',
   'Leite',
   'Fralda',
-  'Ração',
+  'RaÃ§Ã£o',
   'Limpeza',
 ];
 
@@ -495,13 +495,13 @@ export default function SearchScreen() {
       origemLng: coordsClima?.longitude,
     });
     if (!url) {
-      Alert.alert('Rota', 'Endereço da loja não disponível para rota.');
+      Alert.alert('Rota', 'EndereÃ§o da loja nÃ£o disponÃ­vel para rota.');
       return;
     }
     try {
       await Linking.openURL(url);
     } catch {
-      Alert.alert('Rota', 'Não foi possível abrir o aplicativo de mapas.');
+      Alert.alert('Rota', 'NÃ£o foi possÃ­vel abrir o aplicativo de mapas.');
     }
   }
 
@@ -536,7 +536,7 @@ export default function SearchScreen() {
     if (!clienteId) {
       Alert.alert(
         'Chat',
-        'O chat é da conta de cliente. Troque para o modo cliente para conversar com a loja.'
+        'O chat Ã© da conta de cliente. Troque para o modo cliente para conversar com a loja.'
       );
       return;
     }
@@ -548,7 +548,7 @@ export default function SearchScreen() {
       item.lojaId;
 
     if (!lojaCodigo) {
-      Alert.alert('Chat', 'Loja não identificada para este produto.');
+      Alert.alert('Chat', 'Loja nÃ£o identificada para este produto.');
       return;
     }
 
@@ -561,7 +561,7 @@ export default function SearchScreen() {
       });
     } catch (error) {
       const detalhe = error?.response?.data?.message;
-      Alert.alert('Chat', detalhe || 'Não foi possível iniciar a conversa com a loja.');
+      Alert.alert('Chat', detalhe || 'NÃ£o foi possÃ­vel iniciar a conversa com a loja.');
     } finally {
       setAbrindoChatId(null);
     }
@@ -603,8 +603,8 @@ export default function SearchScreen() {
       Alert.alert(
         'Favoritos',
         status === 403
-          ? 'Não foi possível favoritar neste modo. Entre de novo e tente outra vez.'
-          : 'Não foi possível atualizar os favoritos.'
+          ? 'NÃ£o foi possÃ­vel favoritar neste modo. Entre de novo e tente outra vez.'
+          : 'NÃ£o foi possÃ­vel atualizar os favoritos.'
       );
     }
   }
@@ -683,7 +683,7 @@ export default function SearchScreen() {
                 {item.lojaNome || 'Loja parceira'}
               </Text>
               {item.melhorPreco ? (
-                <PillBadge label="MELHOR PREÇO" variant="highlight" />
+                <PillBadge label="MELHOR PREÃ‡O" variant="highlight" />
               ) : null}
             </View>
 
@@ -741,7 +741,7 @@ export default function SearchScreen() {
                   },
                 ]}
               >
-                {item.disponivel === false ? 'Indisponível' : 'Disponível'}
+                {item.disponivel === false ? 'IndisponÃ­vel' : 'DisponÃ­vel'}
               </Text>
 
               <Pressable
@@ -755,7 +755,7 @@ export default function SearchScreen() {
                 style={styles.verDetalhesBtn}
               >
                 <Text style={[styles.verDetalhesLink, { color: colors.primary }]}>
-                  Ver produto →
+                  Ver produto â†’
                 </Text>
               </Pressable>
             </View>
@@ -823,7 +823,7 @@ export default function SearchScreen() {
       selectedItem.caminhadaFormatada,
     ]
       .filter(Boolean)
-      .join(' · ');
+      .join(' Â· ');
 
     if (!useSplitView && cardMapaRecolhido) {
       return (
@@ -864,7 +864,7 @@ export default function SearchScreen() {
         <View style={styles.floatingHeader}>
           <View style={{ flex: 1, minWidth: 0 }}>
             <Text style={[styles.floatingEyebrow, { color: colors.primary }]} numberOfLines={1}>
-              {distanciaTrilha || 'Disponível na região'}
+              {distanciaTrilha || 'DisponÃ­vel na regiÃ£o'}
             </Text>
             <Pressable
               onPress={() =>
@@ -889,7 +889,7 @@ export default function SearchScreen() {
                 style={[styles.floatingProductSub, { color: colors.textMuted }]}
                 numberOfLines={1}
               >
-                {selectedItem.nome} · ver detalhes
+                {selectedItem.nome} Â· ver detalhes
               </Text>
             </Pressable>
           </View>
@@ -1060,7 +1060,7 @@ export default function SearchScreen() {
                   </Text>
                 </View>
                 <Text style={[styles.heroTitle, { color: colors.text }]}>
-                  O que você procura hoje?
+                  O que vocÃª procura hoje?
                 </Text>
               </View>
             ) : (
@@ -1079,7 +1079,7 @@ export default function SearchScreen() {
                 { backgroundColor: colors.card, borderColor: colors.border },
               ]}
               accessibilityRole="button"
-              accessibilityLabel="Alertas de preço nos favoritos"
+              accessibilityLabel="Alertas de preÃ§o nos favoritos"
             >
               <Ionicons name="notifications-outline" size={18} color={colors.text} />
               {favoritosIds.size > 0 ? (
@@ -1140,7 +1140,7 @@ export default function SearchScreen() {
               },
             ]}
             accessibilityRole="button"
-            accessibilityLabel="Opções de ordenação e filtros"
+            accessibilityLabel="OpÃ§Ãµes de ordenaÃ§Ã£o e filtros"
           >
             <Ionicons
               name="options-outline"
@@ -1179,7 +1179,7 @@ export default function SearchScreen() {
                   },
                 ]}
               >
-                Menor preço
+                Menor preÃ§o
               </Text>
             </Pressable>
 
@@ -1204,7 +1204,7 @@ export default function SearchScreen() {
                   },
                 ]}
               >
-                Mais próximo
+                Mais prÃ³ximo
               </Text>
             </Pressable>
 
@@ -1228,7 +1228,7 @@ export default function SearchScreen() {
                   },
                 ]}
               >
-                Só promoções
+                SÃ³ promoÃ§Ãµes
               </Text>
             </Pressable>
           </View>
@@ -1295,9 +1295,10 @@ export default function SearchScreen() {
           </View>
         ) : null}
 
-        {/* AI Savings Banner */}
+        {/* Banner de economia (cálculo determinístico, sem IA) */}
         {!compactMapMode && economiaInfo && economiaInfo.economia > 0 ? (
           <AiBannerCard
+            icon="pricetag"
             onPress={() => {
               if (economiaInfo.melhorItem?.id) {
                 setSelectedId(economiaInfo.melhorItem.id);
@@ -1310,7 +1311,7 @@ export default function SearchScreen() {
               </Text>{' '}
               comprando em {economiaInfo.melhorLojaNome}
               {economiaInfo.melhorCaminhada
-                ? ` — a ${economiaInfo.melhorCaminhada} de você.`
+                ? ` â€” a ${economiaInfo.melhorCaminhada} de vocÃª.`
                 : '.'}
             </Text>
           </AiBannerCard>
@@ -1327,7 +1328,7 @@ export default function SearchScreen() {
             </Text>
             <Pressable onPress={alternarOrdenacao} hitSlop={8}>
               <Text style={[styles.sortTrigger, { color: colors.primary }]}>
-                {ordenarPor === 'preco' ? 'Menor preço ▾' : 'Mais perto ▾'}
+                {ordenarPor === 'preco' ? 'Menor preÃ§o â–¾' : 'Mais perto â–¾'}
               </Text>
             </Pressable>
           </View>
@@ -1390,7 +1391,7 @@ export default function SearchScreen() {
                 style={[styles.emptyText, { color: colors.textMuted }]}
               >
                 {catalogoIndisponivel
-                  ? 'Não foi possível carregar os produtos agora. Você pode continuar no mapa ou tentar de novo em instantes.'
+                  ? 'NÃ£o foi possÃ­vel carregar os produtos agora. VocÃª pode continuar no mapa ou tentar de novo em instantes.'
                   : termoAtivo
                     ? 'Nenhuma oferta encontrada para essa busca.'
                     : 'Nenhum produto cadastrado ainda.'}

@@ -288,7 +288,7 @@ export default function AiChatScreen({ navigation, route }) {
     const pergunta = String(perguntaBruta || '').trim();
     if (!pergunta || enviando) return;
     if (!session) {
-      setPendingAuthAction({ type: 'route', name: route?.name === 'AiChat' ? 'AiChat' : 'IA' });
+      setPendingAuthAction({ type: 'route', name: 'AiChat' });
       irParaLogin(navigation);
       return;
     }
@@ -331,7 +331,7 @@ export default function AiChatScreen({ navigation, route }) {
       const status = error?.response?.status;
       let msg = 'Não foi possível falar com o assistente. Tente novamente.';
       if (status === 401) {
-        setPendingAuthAction({ type: 'route', name: route?.name === 'AiChat' ? 'AiChat' : 'IA' });
+        setPendingAuthAction({ type: 'route', name: 'AiChat' });
         irParaLogin(navigation);
         return;
       }
