@@ -12,9 +12,7 @@ import {
   sanitizeHttpImageUrl,
 } from './securityUtils.js';
 
-export const MAPBOX_PUBLIC_TOKEN =
-  (typeof process !== 'undefined' && process.env?.EXPO_PUBLIC_MAPBOX_TOKEN) ||
-  '';
+export const MAPBOX_PUBLIC_TOKEN = process.env.EXPO_PUBLIC_MAPBOX_TOKEN || '';
 
 /** Minúsculas, sem acento, espaços colapsados. */
 export function normalizarEnderecoMapa(texto) {
@@ -306,15 +304,21 @@ export function buildLeafletMapHtml(dadosMapa) {
     } else {
       tileLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
+        referrerPolicy: 'origin',
         attribution: '&copy; OpenStreetMap'
       }).addTo(map);
     }
 
+    var fallbackAdded = false;
     tileLayer.on('tileerror', function() {
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; OpenStreetMap'
-      }).addTo(map);
+      if (!fallbackAdded) {
+        fallbackAdded = true;
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          referrerPolicy: 'origin',
+          attribution: '&copy; OpenStreetMap'
+        }).addTo(map);
+      }
     });
 
     function popupHtml(m) {
@@ -902,6 +906,7 @@ export function buildLojasMapHtml(dadosMapa) {
     } else {
       mainTiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
+        referrerPolicy: 'origin',
         attribution: '&copy; OpenStreetMap'
       }).addTo(map);
     }
@@ -912,6 +917,7 @@ export function buildLojasMapHtml(dadosMapa) {
         fallbackAdded = true;
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
           maxZoom: 19,
+          referrerPolicy: 'origin',
           attribution: '&copy; OpenStreetMap'
         }).addTo(map);
       }
@@ -1602,15 +1608,21 @@ export function buildLeafletPickerMapHtml({ latitude, longitude, titulo, mapboxT
     } else {
       pickerTiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
+        referrerPolicy: 'origin',
         attribution: '&copy; OpenStreetMap'
       }).addTo(map);
     }
 
+    var fallbackAdded = false;
     pickerTiles.on('tileerror', function() {
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; OpenStreetMap'
-      }).addTo(map);
+      if (!fallbackAdded) {
+        fallbackAdded = true;
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          referrerPolicy: 'origin',
+          attribution: '&copy; OpenStreetMap'
+        }).addTo(map);
+      }
     });
 
     map.setView(DATA.view.center, DATA.view.zoom);
