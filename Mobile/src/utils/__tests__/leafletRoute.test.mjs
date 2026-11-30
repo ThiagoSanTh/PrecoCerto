@@ -110,3 +110,38 @@ test('regressao erro 403 Leaflet: MAPBOX_PUBLIC_TOKEN usa process.env.EXPO_PUBLI
     );
   }
 });
+
+test('scripts inline gerados pelos builders do Leaflet compilam sem SyntaxError e validam safeImgUrl corretamente', () => {
+  for (const [nome, builder] of [
+    ['buildLeafletMapHtml', buildLeafletMapHtml],
+    ['buildLeafletPickerMapHtml', buildLeafletPickerMapHtml],
+    ['buildLojasMapHtml', buildLojasMapHtml],
+  ]) {
+    const html = builder({});
+    const blocos = [...html.matchAll(/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/gi)];
+    assert.ok(blocos.length > 0, `${nome} deve gerar ao menos um bloco <script>`);
+
+    for (const [idx, match] of blocos.entries()) {
+      assert.doesNotThrow(
+        () => new vm.Script(match[1], { filename: `${nome}_${idx}.js` }),
+        `${nome} bloco #${idx} possui erro de sintaxe JS`
+      );
+    }
+
+    if (nome !== 'buildLeafletPickerMapHtml') {
+      const codigo = blocos[0][1];
+      const matchFn = codigo.match(/function safeImgUrl\(url\)\s*\{[\s\S]*?\n\s*\}/);
+      assert.ok(matchFn, `${nome} deve definir safeImgUrl`);
+      const ctx = vm.createContext({});
+      vm.runInContext(`${matchFn[0]}; this.safeImgUrl = safeImgUrl;`, ctx);
+      assert.equal(
+        ctx.safeImgUrl('https://cdn.exemplo.com/imagens/produto.webp'),
+        'https://cdn.exemplo.com/imagens/produto.webp',
+        `${nome}: safeImgUrl deve aceitar URL https:// válida com letra s`
+      );
+      assert.equal(ctx.safeImgUrl('javascript:alert(1)'), null);
+      assert.equal(ctx.safeImgUrl('https://malicioso.com/a" onerror="alert(1)'), null);
+      assert.equal(ctx.safeImgUrl('https://malicioso.com/a\\b'), null);
+    }
+  }
+});

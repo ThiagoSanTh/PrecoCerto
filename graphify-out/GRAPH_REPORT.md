@@ -1,17 +1,17 @@
 # Graph Report - PrecoCerto-Cursor  (2026-11-29)
 
 ## Corpus Check
-- 1012 files · ~1,014,496 words
+- 1016 files · ~1,018,064 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 19 file(s) not represented in the graph (top: .toml 6, (none) 6, .css 3)
 
 ## Summary
-- 10242 nodes · 22653 edges · 687 communities (510 shown, 177 thin omitted)
-- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 1600 edges (avg confidence: 0.86)
+- 10127 nodes · 22903 edges · 690 communities (524 shown, 166 thin omitted)
+- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 1727 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `dc3d786f`
+- Built from commit: `399b7491`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -22,85 +22,85 @@
 - SearchScreen.js
 - verify-claim.mjs
 - ContextoIA
-- Pc.Servico.Interfaces
+- microsoft_aspnetcore_mvc
 - useTheme
 - assets.mjs
-- Loja
+- Task
 - ProductDetailScreen.js
 - server.cjs
+- system
+- navigation/index.js
 - MigrationBuilder
-- ObjetivoIA
-- IAChatResponseDto
-- IIdCodificador.Codificar
-- Pc.Dominio.Enums
-- Pc.Repositorio.Interfaces
-- CandidatoIA
-- AuthContext.js
 - ResultadoAnaliseIA
+- Pc.Servico.Interfaces
+- Pc.Repositorio.Interfaces
+- MotorIA
+- AuthContext.js
+- ResultadoItemAnaliseIA
 - LlmRouterService
 - CnpjConsultaResultado
 - connectSSE
 - compress.py
 - IntencaoIA
-- package.json
+- noUndefFrontend.test.mjs
 - brandkit/SKILL.md
 - leafletMapHtml.js
 - Fact
 - LojistaRespostaDto
-- ChatScreen.js
+- useAuth
 - setLiveState
-- Loja
+- List
 - RagDlqItemResponseDto
-- CancellationToken
+- IActionResult
 - lib/render-report.mjs
-- Pc.WebApi/Program.cs
-- CancellationToken
+- Oferta
+- DocumentoRag
 - el
-- Program.ConfigureServices
+- GeminiEmbeddingService
 - Usuario
 - Skill Creator
 - CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE
 - CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION
-- ExtratorEntidadesIA
+- TextoNormalizador.Normalizar
 - expo
-- IAAnalisarRequestDto
+- workspace-resolver.mjs
 - OfertaRespostaDto
 - High-Agency Frontend Skill
 - Test-Driven Development (TDD)
 - ChatEstadoUsuarioTests
-- MotorPontuacaoIA
-- RagReindexResultado
+- CandidatoIA
+- RagSettings
 - Executing Plans
-- ClimaResposta
+- ClimaServico.ObterPorCoordenadasAsync
 - Process
 - generate_review.py
 - ContextoOperacional.ResolverPapel
 - OpenMeteoClimaProvedor.ConsultarAsync
 - modern-screenshot.umd.js
 - support-topics.mjs
-- Fact
-- MotorIATests.cs
+- CancellationToken
+- Pc.WebApi/Program.cs
 - FeedItem
-- ILogger
-- CestaLojaAcumulador
+- RagDocumentoConstruido
+- RagIndexadorServicoTests
 - OpenMeteoClimaProvedor
 - vercel.mjs
 - AppDbContext
-- run_loop.py
+- json
 - Visual Companion Guide
 - Design Audit
 - Creation Log: Systematic Debugging Skill
 - Analysis & Synthesis Instructions
-- EmailSettings
+- AuthLoginTests
 - syncPageChatFocus
 - Agent Skill: Principal UI/UX Architect & Motion Choreographer (Awwwards-Tier)
 - CategoriaProduto
-- useAuth
+- FavoritosScreen
 - Grader Agent
 - sys
 - SKILL: Industrial Brutalism & Tactical Telemetry UI
 - ClienteRespostaDto
-- ChatEstadoApiFactory
+- chatPresencaRuntime.js
 - ProdutoRespostaDto
 - impeccable/SKILL.md
 - Root Cause Tracing
@@ -109,7 +109,7 @@
 - http
 - Process
 - aggregate_benchmark.py
-- sys
+- re
 - tasteskill: Anti-Slop Frontend Skill
 - Appendix B - Canonical Sources (read these before reinventing)
 - Design System: Taste Standard
@@ -118,15 +118,15 @@
 - Quick Reference
 - CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION
 - 2. THE COMBINATORIAL VARIATION ENGINE
-- PesosIA
+- Clima (Weather)
 - AdminCriarDto
-- RagIndexDlq
-- AuthLoginTests
+- AcessoAnonimoCatalogoTests
+- scan-codebase.mjs
 - FavoritoRespostaDto
 - Ferramentas e dependências — Preço Certo
 - queries.mjs
-- system_componentmodel_dataannotations
-- GeradorRespostaIA
+- RagIndexEvento
+- RagIndexDlq
 - Pc.Servico
 - draw.mjs
 - services
@@ -136,18 +136,17 @@
 - Writing Plans
 - FeedProdutoLinha
 - Pc.RagReindexCli
-- ProdutoRepositorio
 - ProdutoAtualizarDto
-- LojaMapaDto
-- PesosIA
+- AutorizacaoVinculoLojaTests
+- lib/budget-summary.mjs
 - ChatEstadoUsuarioTests.cs
 - ProdutoFeedDto
 - 3. Server-Side Performance
 - React Best Practices
-- cost-coverage.mjs
+- scenes.mjs
 - investigation-brief.mjs
 - EmailValidator
-- IAController
+- CnpjValidoAttribute
 - Pc.Servico.Tests
 - ProdutoResumoDto
 - Brainstorming
@@ -160,25 +159,28 @@
 - Sections
 - Verification Before Completion
 - Pc.Infraestrutura
-- platform-fluid-compute.mjs
-- TipoUsuario
+- NominatimAddressDto
+- JwtSettings
 - documentRefForElement
 - AdminRespostaDto
-- CpfValidator
+- ClimaResposta
 - EnderecoDto
-- PresencaChatTests
-- BcryptPasswordHasher
-- CreateStoreScreen
+- ValidadorRespostaIA
+- RagReindexResponseDto
+- CreateStoreScreen.js
 - createLiveBrowserSessionState
 - 11. COMPONENT EXECUTION GUIDELINES
 - 18. EXTRA CREATIVITY & IMPLEMENTATION EDGE
-- Endereco
+- handleRequest
 - ProdutoCriarDto
 - manifest.json
 - 9. AI TELLS (Forbidden Patterns)
 - 12. THE COMBINATORIAL VARIATION ENGINE
 - 8. ANTI-AI-SLOP RULES
 - Gemini CLI Tool Mapping
+- OpenMeteoCurrentDto
+- startServer
+- Pc.Dominio.Validacoes
 - Avaliacao
 - stop-server.sh
 - Frontend Design
@@ -194,24 +196,24 @@
 - 1. Eliminating Waterfalls
 - 2. Bundle Size Optimization
 - Pc.Repositorio
-- CnpjValidoAttribute.cs
+- system_componentmodel_dataannotations
 - live.md
-- Pc.WebApi.DTOs.Usuarios
+- LojistaCriarDto
 - Pc.WebApi
 - scripts
-- vercel.json
+- RagDlqItemDto
 - 29. ANTI-AI-SLOP RULES
 - 5. IMAGE COUNT & PAGE SLICING
 - codex-tools.md
-- Muse Tool Mapping
+- EmailSettings
 - using-superpowers/SKILL.md
-- workspace-resolver.mjs
-- Task
+- package.json
+- RagSearchItemDto
 - inspect.mjs
-- AvaliacaoCriarDto
+- hard-gates.mjs
 - BrasilApiCnpj
 - ConsultaCnpjServico.ConsultarAsync
-- CustomTabBar.js
+- Program.ConfigureServices
 - 12. THE BLOCK LIBRARY (Contract - Implementations Land Here Iteratively)
 - 5. CONTEXT-AWARE PROACTIVITY
 - 8. DARK MODE PROTOCOL
@@ -222,14 +224,14 @@
 - 8. Advanced Patterns
 - Web Interface Guidelines
 - showToast
-- SessaoChat
-- AutorizacaoVinculoLojaTests
-- LojaRespostaDto
-- OfertaCriarDto
+- RagReindexResultado
+- Loja
+- maybeOpenBrowser
+- large-static-asset.mjs
 - 6. Recipes
 - extract-claims.mjs
-- DESIGN.md — Design System & Diretrizes Visuais (Preço Certo)
-- PRODUCT.md — Preço Certo (Saquarema · RJ)
+- Code Reviewer Prompt Template
+- use-cache-date-stamp.mjs
 - 7. DIAL DEFINITIONS (Technical Reference)
 - 33. DEFAULT SECTION PACKS
 - 14. HERO MINIMALISM RULES
@@ -242,15 +244,16 @@
 - async-cheap-condition-before-await.md
 - Prefer Statically Analyzable Paths
 - server-hoist-static-io.md
-- PaginacaoRespostaDto
-- MensagemRespostaDto
+- ClimaSettings
+- PaginacaoConsultaDto
+- ConversaRespostaDto
 - start-server.sh
 - imagegen-frontend-web/SKILL.md
 - Antigravity CLI (`agy`) Tool Mapping
 - Claude Code Tool Notes
 - entrypoint.sh
 - Como rodar o Preço Certo
-- Pc.WebApi.DTOs.Catalogo
+- ProdutoBuscarDto
 - service-worker.js
 - arquitetura.md
 - builder-check-prompt.md
@@ -320,28 +323,32 @@
 - server-parallel-fetching.md
 - server-parallel-nested-fetching.md
 - server-serialization.md
-- _template.md
+- vercel-react-best-practices/rules/_template.md
 - scripts/README.md
-- HistoricoPesquisaCriarDto
-- LojaAcessoSqliteTests.Dono_e_vendedor_pertencem_no_mesmo_dbcontext
-- ConversaRespostaDto
-- ClienteServico.ValidarLoginDetalhadoAsync
-- chatPresencaRuntime.js
-- scanners/index.mjs
+- RagSearchResult
+- PaginacaoRespostaDto
+- LojaMapaDto
+- ClienteCriarDto
+- Requesting Code Review
+- AvaliacaoCriarDto
+- lineOf
 - ai-application.md
-- PaginacaoInvalidaException
+- HistoricoPesquisaCriarDto
 - SessaoChatRepositorio
+- renderBranding
+- The Task Loop
 - React View Transitions
 - sanitizers/index.mjs
 - validate.py
-- PreferenciaClienteCriarDto
-- Estado do Projeto — Preço Certo
+- external-api-slow.mjs
+- criar-loja.spec.mjs
+- platform-fluid-compute.mjs
 - charts.js
 - Vercel CLI with Tokens
 - Native, managed, and packaged artifacts
 - gate-investigations.mjs
 - withRouteShapeWarnings
-- gates/index.mjs
+- ref_node_fs
 - React View Transitions
 - Responsive Design
 - initGlobalBar
@@ -353,19 +360,28 @@
 - verify-and-regen.mjs
 - caveman-compress/README.md
 - document.md
+- LoginErroCodigo
+- FavoritoCriarDto
+- PreferenciaClienteCriarDto
+- RelatorioPesquisaTermoDto
+- build-minutes-fanout.mjs
+- cold-start.mjs
+- isr-overrevalidation.mjs
 - handleManualEditActivity
 - Imagery
 - onboard.md
 - Rules
-- ref_node_fs
+- cdp.mjs
 - scripts/deep-dive.mjs
 - Operate mode depth (and Read notes)
 - The Toolkit
+- middleware-heavy.mjs
 - Step 2: Choose a Deploy Method
 - captureElementToBlob
 - createLiveBrowserDomHelpers
-- queries.mjs
+- Data collection
 - route-normalize.mjs
+- observability-events-attribution.mjs
 - Rules
 - debug-optimize-lcp/SKILL.md
 - Session diagnosis: <session-id>
@@ -408,6 +424,7 @@
 - Find Skills
 - New visual work
 - optimize.md
+- middleware-broad-matcher.mjs
 - Patterns and Guidelines
 - View Transitions in Next.js
 - View Transitions in Next.js
@@ -416,17 +433,18 @@
 - Impeccable Asset Producer
 - Troubleshooting Wizard
 - writing-skills/SKILL.md
-- LlmInterpretacaoResultado
+- missing-cache-headers.mjs
 - Caveman Compress
 - Colour
 - Scroll scenes
+- AlterarSenhaDto
 - reference/critique.md
 - Simplify the Design
 - Hardening Dimensions
 - REA analysis optimization
 - Doctrine
-- handleRequest
-- startServer
+- LocalizacaoDto
+- IdEncodingSettings
 - Workflow Patterns
 - App screens
 - Tells — the dated registry
@@ -448,11 +466,11 @@
 - Init flow
 - React Composition Patterns
 - vercel-optimize/SKILL.md
+- testes-regressao.md
 - count-correct.mjs
 - Pipeline
 - 9. User Interface
 - Skill structure
-- maybeOpenBrowser
 - Workflow Patterns
 - 2. The run for an app screen
 - Critique — judging the render
@@ -471,7 +489,6 @@
 - Persona-Based Design Testing
 - Extract Flow
 - Shape
-- rate-limit.mjs
 - docs-library.json
 - Implementation Workflow
 - Implementation Workflow
@@ -487,7 +504,6 @@
 - Impeccable Finish Reviewer
 - Impeccable Manual Edit Applier
 - live-browser-ignores.js
-- Code Reviewer Prompt Template
 - Connection and task recovery
 - REA
 - Subagent-Driven Development
@@ -505,7 +521,6 @@
 - bolder.md
 - Visualize: Direction Comps & Asset Production
 - Karpathy Guidelines
-- Requesting Code Review
 - JavaScript and Electron application artifacts
 - Runtime observation
 - The Task Loop
@@ -519,12 +534,10 @@
 - SvelteKit
 - Use Native Navigators for Navigation
 - React View Transitions Skill
-- renderBranding
 - kinds
 - 3. The shell
 - 4. The canvas and the page title
 - 6. Charts
-- The Task Loop
 - interface
 - Adaptation Strategies
 - Impeccable Documenter
@@ -581,7 +594,6 @@
 - Anti-Patterns
 - Testing All Skill Types
 - RED-GREEN-REFACTOR for Skills
-- FavoritoCriarDto
 - Largest Contentful Paint (LCP) Breakdown
 - builder
 - commerce
@@ -612,7 +624,6 @@
 - Core principles
 - File Organization
 - Skill Types
-- AppDbContextFactory
 - 11. Monorepo
 - 1. Core Rendering
 - 8. React Compiler
@@ -673,49 +684,49 @@
 - ui-styling.md
 
 ## God Nodes (most connected - your core abstractions)
-1. `Usuario` - 120 edges
-2. `ContextoIA` - 120 edges
-3. `useTheme()` - 96 edges
-4. `Pc.Servico.Interfaces` - 91 edges
-5. `react-native` - 61 edges
-6. `AppDbContext` - 58 edges
-7. `useAuth()` - 53 edges
-8. `Loja` - 52 edges
-9. `PedidoAnaliseIA` - 50 edges
-10. `SearchScreen()` - 50 edges
+1. `Usuario` - 116 edges
+2. `ContextoIA` - 113 edges
+3. `Loja` - 99 edges
+4. `useTheme()` - 96 edges
+5. `Pc.Servico.Interfaces` - 94 edges
+6. `Produto` - 74 edges
+7. `Pc.Dominio.Enums` - 70 edges
+8. `Oferta` - 61 edges
+9. `react-native` - 61 edges
+10. `AppDbContext` - 59 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `3.4. Novas Rotinas de Carga no `MotorIA.cs`` --references--> `CandidatoIA`  [INFERRED]
-  docs/superpowers/specs/2026-10-25-motor-ia-v3-omnirouter-design.md → BackEnd/Pc.Servico/Modelos/MotorIA/ContextoIA.cs
 - `1. Intent & Why` --references--> `MotorIA`  [INFERRED]
   docs/superpowers/specs/2026-10-25-motor-ia-v3-omnirouter-design.md → BackEnd/Pc.Servico/Implementacoes/MotorIA/MotorIA.cs
-- `Etapa 4 — AppShell e Navegação (Desktop Sidebar Ink + Pílula Mobile)` --references--> `setAppMode()`  [INFERRED]
-  TAREFAS.md → Mobile/src/context/AuthContext.js
+- `3.4. Novas Rotinas de Carga no `MotorIA.cs`` --references--> `CandidatoIA`  [INFERRED]
+  docs/superpowers/specs/2026-10-25-motor-ia-v3-omnirouter-design.md → BackEnd/Pc.Servico/Modelos/MotorIA/ContextoIA.cs
 - `3.6. Frontend (`Mobile/src/services/iaService.js` & `Mobile/src/screens/user/AiChatScreen.js`)` --references--> `AdminDebugPanel()`  [INFERRED]
   docs/superpowers/specs/2026-10-25-motor-ia-v3-omnirouter-design.md → Mobile/src/screens/user/AiChatScreen.js
 - `What Elements are Considered?` --references--> `url()`  [INFERRED]
   .agents/skills/debug-optimize-lcp/references/elements-and-size.md → Mobile/src/services/chatPresencaRuntime.js
+- `Etapa 7 — Assistente IA (`AiChatScreen`)` --references--> `Admin`  [INFERRED]
+  TAREFAS.md → BackEnd/Pc.Dominio/Entities/Usuarios/Admin.cs
 
 ## Import Cycles
 - None detected.
 
-## Communities (687 total, 177 thin omitted)
+## Communities (690 total, 166 thin omitted)
 
 ### Community 0 - "Guid"
-Cohesion: 0.03
-Nodes (23): Conversa, Cliente, ClienteId, Loja, LojaId, Mensagens, UltimaMensagemEm, Mensagem (+15 more)
+Cohesion: 0.04
+Nodes (32): Conversa, Cliente, ClienteId, Loja, LojaId, Mensagens, UltimaMensagemEm, Mensagem (+24 more)
 
 ### Community 1 - "live-browser.js"
 Cohesion: 0.03
 Nodes (139): applyGlobalBarLabelState(), applyLiveBarPreference(), applyParamDefaults(), applyParamValue(), applyPlaceholderSizingStyles(), applySavedParamValues(), bindEditBadgeProxy(), bufferToBase64() (+131 more)
 
 ### Community 2 - "api.js"
-Cohesion: 0.09
-Nodes (48): emitAuthFailure(), api, baseURL, redirecionarLoginSePrecisar(), caminhoDaRequisicao(), deveAbrirLoginNo401(), deveEncaminharAoLogin(), deveRepetirCatalogoSemToken() (+40 more)
+Cohesion: 0.06
+Nodes (67): conectar(), peekPendingAuthAction(), ChatThreadPanel(), carregarInicial(), carregarMensagens(), handleEnviar(), iniciarPoll(), pararPoll() (+59 more)
 
 ### Community 3 - "SearchScreen.js"
-Cohesion: 0.05
-Nodes (78): formatarAtualizacao(), formatarGraus(), WeatherCard(), AiBannerCard(), SegmentedControl(), redirecionarParaCadastro(), consumeCompraPendente(), peekCompraPendente() (+70 more)
+Cohesion: 0.04
+Nodes (81): Task 6: Frontend Interactive Cards, Quick Suggestion Chips & Multi-turn Context (`AiChatScreen` & `iaService`), ABAS_COM_SESSAO, CustomTabBar(), entrar(), handleLogout(), handleRoutePress(), HIDDEN_MOBILE_NESTED_ROUTES, ICONS (+73 more)
 
 ### Community 4 - "verify-claim.mjs"
 Cohesion: 0.06
@@ -723,91 +734,91 @@ Nodes (85): findRecContradictions(), asArray(), buildScriptHasMigrationSideEffec
 
 ### Community 5 - "ContextoIA"
 Cohesion: 0.04
-Nodes (55): Regras, RegraChuva, Nome, RegraEconomizar, Nome, RegraEntrega, Nome, RegraProximidade (+47 more)
+Nodes (57): Como estender, Regras, RegraChuva, Nome, RegraEconomizar, Nome, RegraEntrega, Nome (+49 more)
 
-### Community 6 - "Pc.Servico.Interfaces"
-Cohesion: 0.10
-Nodes (12): CnpjConsultaIndisponivelException, AuthPolicies, PapelClaims, PaginacaoConsultaDto, Page, PageSize, Pc.WebApi.Controllers, Pc.WebApi.Helpers (+4 more)
+### Community 6 - "microsoft_aspnetcore_mvc"
+Cohesion: 0.13
+Nodes (12): AuthPolicies, Pc.WebApi.DTOs.Usuarios, Pc.WebApi.Controllers, Pc.WebApi.Helpers, Pc.WebApi.Services, Pc.WebApi.DTOs.Estabelecimentos, Pc.WebApi.DTOs.Interacoes, Pc.WebApi.Hubs (+4 more)
 
 ### Community 7 - "useTheme"
-Cohesion: 0.05
-Nodes (92): App(), styles, ThemedApp(), ThemedStatusBar(), ICONES, styles, WEATHER_CARD_SLOT_HEIGHT, SecondaryButton() (+84 more)
+Cohesion: 0.06
+Nodes (98): 3. Contratos de Primitivos (`DesignPrimitives.js` & `FormScreen.js`), FavoritoListCard(), ProductGridCard(), ICONES, styles, WEATHER_CARD_SLOT_HEIGHT, PrimaryButton(), FormErrorBanner() (+90 more)
 
 ### Community 8 - "assets.mjs"
 Cohesion: 0.07
 Nodes (85): AIC_FIELDS, AIC_HEADERS, applyThumb(), ARCHIVE_LICENCE, args, argv, base(), clock() (+77 more)
 
-### Community 9 - "Loja"
-Cohesion: 0.02
-Nodes (68): PaginacaoParametros, Page, PageSize, Skip, PaginacaoResultado, HasNext, Items, Page (+60 more)
+### Community 9 - "Task"
+Cohesion: 0.04
+Nodes (40): PaginacaoParametros, Page, PageSize, Skip, PaginacaoResultado, HasNext, Items, Page (+32 more)
 
 ### Community 10 - "ProductDetailScreen.js"
-Cohesion: 0.07
-Nodes (42): CategoriaPicker(), styles, navegarParaChat(), preencherFormularioProduto(), ProductDetailScreen(), aplicarFormulario(), carregar(), confirmarExclusao() (+34 more)
+Cohesion: 0.06
+Nodes (58): CategoriaPicker(), styles, ProductActionBar(), ProductImageGallery(), aplicarMascaraDataBr(), PromocaoSection(), navegarParaChat(), preencherFormularioProduto() (+50 more)
 
 ### Community 11 - "server.cjs"
 Cohesion: 0.08
 Nodes (24): clients, CONTENT_DIR, crypto, debounceTimers, frameTemplate, fs, helperScript, http (+16 more)
 
-### Community 12 - "MigrationBuilder"
+### Community 12 - "system"
+Cohesion: 0.12
+Nodes (4): AppDbContextModelSnapshot, Pc.Repositorio.Implementacoes, Pc.Infraestrutura, Pc.Infraestrutura.Migrations
+
+### Community 13 - "navigation/index.js"
+Cohesion: 0.04
+Nodes (68): expo-location@~19.0.8, MAP_SEARCH_OVERLAY_HEIGHT, MapSearchOverlay(), styles, ViewModeToggle(), FieldLabel(), FormField, GuardedAiChat (+60 more)
+
+### Community 14 - "MigrationBuilder"
 Cohesion: 0.05
-Nodes (28): InitialCreate, FixLojaLojistaId, RemoveCategoriaFromProduto, RemoveCategoria, AddPrecoToProduto, ConsolidateAuthenticationLayer, OptionalLojistaStoreFlow, AddLojaIdToProduto (+20 more)
+Nodes (22): InitialCreate, FixLojaLojistaId, RemoveCategoriaFromProduto, RemoveCategoria, AddPrecoToProduto, ConsolidateAuthenticationLayer, OptionalLojistaStoreFlow, AddLojaIdToProduto (+14 more)
 
-### Community 13 - "ObjetivoIA"
-Cohesion: 0.13
-Nodes (14): Objetivos (`ObjetivoIA`), NivelPreferenciaIA, Alta, Baixa, Media, Neutro, ObjetivoIA, Conveniencia (+6 more)
+### Community 15 - "ResultadoAnaliseIA"
+Cohesion: 0.05
+Nodes (44): TextoNormalizador, IMotorIA, ResultadoAnaliseIA, Confianca, Fallbacks, Intencao, Motivos, Objetivo (+36 more)
 
-### Community 14 - "IAChatResponseDto"
-Cohesion: 0.12
-Nodes (14): IAChatRequestDto, Latitude, Longitude, Mensagem, SessaoId, IAChatResponseDto, Dados, Fallbacks (+6 more)
-
-### Community 15 - "IIdCodificador.Codificar"
-Cohesion: 0.12
-Nodes (5): IdCodificadorServico, IIdCodificador, ConversasController, ChatNotificacaoHelper, LojaMapper
-
-### Community 16 - "Pc.Dominio.Enums"
-Cohesion: 0.08
-Nodes (14): IdEncodingSettings, Alphabet, MinLength, ValidadorEmailServico, IValidadorEmail, Pc.Servico.Implementacoes.Rag, Pc.Servico.Modelos, Pc.RagReindexCli (+6 more)
+### Community 16 - "Pc.Servico.Interfaces"
+Cohesion: 0.06
+Nodes (15): Pc.Servico.Implementacoes.Rag, Pc.Servico.Tests, Pc.Servico.Modelos, Pc.RagReindexCli, Pc.Servico.Excecoes, Pc.WebApi.DTOs.Catalogo, Pc.WebApi.DTOs.IA, Pc.Dominio.Enums (+7 more)
 
 ### Community 17 - "Pc.Repositorio.Interfaces"
 Cohesion: 0.10
-Nodes (9): ProdutoMapper, Pc.Dominio.Comum, Pc.Repositorio.Interfaces, Pc.Dominio.Entities.Usuarios, Pc.Dominio.Entities.Catalogo, Pc.Dominio.Entities.Interacoes, Pc.Dominio.Entities.Base, Pc.Dominio.Entities.Estabelecimentos (+1 more)
+Nodes (8): Pc.Dominio.Comum, Pc.Repositorio.Interfaces, Pc.Dominio.Entities.Usuarios, Pc.Dominio.Entities.Catalogo, Pc.Dominio.Entities.Interacoes, Pc.Dominio.Entities.Base, Pc.Dominio.Entities.Estabelecimentos, Pc.Dominio.Entities.MotorIA
 
-### Community 18 - "CandidatoIA"
-Cohesion: 0.07
-Nodes (27): ValidadorRespostaIA, IMotorRecomendacaoIA, IValidadorRespostaIA, CandidatoIA, Criterios, Disponivel, DistanciaKm, EmPromocao (+19 more)
+### Community 18 - "MotorIA"
+Cohesion: 0.08
+Nodes (24): RAG, GeoHelper, ISessaoChatRepositorio, InterpretadorIA, MotorIA, CestaLojaAcumulador, Encontrados, Loja (+16 more)
 
 ### Community 19 - "AuthContext.js"
-Cohesion: 0.12
-Nodes (37): aplicarModo(), AuthContext, AuthProvider(), atualizarPerfilSessao(), carregarSessao(), gravarSessaoEmMemoria(), logout(), salvarSessao() (+29 more)
+Cohesion: 0.13
+Nodes (34): aplicarModo(), AuthContext, AuthProvider(), atualizarPerfilSessao(), carregarSessao(), gravarSessaoEmMemoria(), logout(), salvarSessao() (+26 more)
 
-### Community 20 - "ResultadoAnaliseIA"
+### Community 20 - "ResultadoItemAnaliseIA"
 Cohesion: 0.04
-Nodes (51): MensagemHistoricoIA, Papel, Texto, ResultadoAnaliseIA, Confianca, Fallbacks, Intencao, Motivos (+43 more)
+Nodes (48): MensagemHistoricoIA, Papel, Texto, ResultadoItemAnaliseIA, DistanciaKm, EmPromocao, Loja, LojaId (+40 more)
 
 ### Community 21 - "LlmRouterService"
-Cohesion: 0.08
-Nodes (16): LlmRouterService, GeminiCandidate, Content, GeminiContent, Parts, GeminiGenerateResponse, Candidates, GeminiPart (+8 more)
+Cohesion: 0.05
+Nodes (38): LlmRouterService, GeminiCandidate, Content, GeminiContent, Parts, GeminiGenerateResponse, Candidates, GeminiPart (+30 more)
 
 ### Community 22 - "CnpjConsultaResultado"
-Cohesion: 0.09
-Nodes (19): CnpjConsultaResultado, Ativo, Cnpj, Email, Endereco, NomeFantasia, RazaoSocial, SituacaoCadastral (+11 more)
+Cohesion: 0.08
+Nodes (20): CnpjConsultaIndisponivelException, CnpjConsultaResultado, Ativo, Cnpj, Email, Endereco, NomeFantasia, RazaoSocial (+12 more)
 
 ### Community 23 - "connectSSE"
 Cohesion: 0.06
 Nodes (83): applyPlaceholderDimensions(), applySavedSessionMeta(), buildParamsPanel(), checkpointPayload(), clampVariantIndex(), closedClipPath(), commitAcceptedVariantToDom(), completeParameterGenerationIfReady() (+75 more)
 
 ### Community 24 - "compress.py"
-Cohesion: 0.05
-Nodes (32): AnthropicSdkUnavailable, backup_dir_for(), build_compress_prompt(), build_fix_prompt(), call_anthropic_sdk(), call_claude(), call_claude_cli(), call_openai_compat() (+24 more)
+Cohesion: 0.07
+Nodes (23): AnthropicSdkUnavailable, build_compress_prompt(), build_fix_prompt(), call_anthropic_sdk(), call_claude(), call_claude_cli(), call_openai_compat(), call_opencode_cli() (+15 more)
 
 ### Community 25 - "IntencaoIA"
-Cohesion: 0.10
-Nodes (20): IntencaoIA, AnalisarConcorrenciaLojista, BuscarLoja, BuscarLojaMaisProxima, BuscarOferta, BuscarProduto, BuscarProdutoMaisBarato, BuscarProdutosRelacionados (+12 more)
+Cohesion: 0.05
+Nodes (44): API, Arquitetura, Confiança, ContextoIA, Evolução LLM (futuro), Fallbacks, Fórmula de pontuação, Intenções (`IntencaoIA`) (+36 more)
 
-### Community 26 - "package.json"
-Cohesion: 0.06
-Nodes (47): dependencies, axios@^1.15.0, expo@54.0.33, expo-file-system@~19.0.23, expo-image-picker@~17.0.11, expo-location@~19.0.8, expo-secure-store@~15.0.7, expo-status-bar@~3.0.9 (+39 more)
+### Community 26 - "noUndefFrontend.test.mjs"
+Cohesion: 0.20
+Nodes (6): ALLOWED_GLOBALS, babel, __dirname, listarArquivosJs(), MOBILE_ROOT, require
 
 ### Community 27 - "brandkit/SKILL.md"
 Cohesion: 0.05
@@ -815,51 +826,59 @@ Nodes (43): 1. Logo Cover, 1. Monogram + Meaning, 2 × 3 REFERENCE-STYLE LAYOUT,
 
 ### Community 28 - "leafletMapHtml.js"
 Cohesion: 0.06
-Nodes (56): LeafletMapFrame, formatarDistancia(), haversineKm(), LojasMapView(), renderCard(), PinLoja(), REGIAO_INICIAL, styles (+48 more)
+Nodes (53): LeafletMapFrame, LojasMapView(), handleMessage(), styles, StoreLocationMapView(), handleMessage(), styles, resolveBaseUrl() (+45 more)
 
 ### Community 29 - "Fact"
-Cohesion: 0.09
-Nodes (13): TextoNormalizador, PedidoAnaliseIA, Historico, Latitude, LojaIdUsuario, Longitude, Mensagem, ModoOperacional (+5 more)
+Cohesion: 0.05
+Nodes (20): PaginacaoInvalidaException, IInterpretadorIA, PedidoAnaliseIA, Historico, Latitude, LojaIdUsuario, Longitude, Mensagem (+12 more)
 
 ### Community 30 - "LojistaRespostaDto"
 Cohesion: 0.12
 Nodes (16): LojistaRespostaDto, Ativo, Cargo, CodigoPublico, DataCriacao, Email, Id, LatitudeAtual (+8 more)
 
-### Community 31 - "ChatScreen.js"
+### Community 31 - "useAuth"
 Cohesion: 0.07
-Nodes (41): useChatBadge(), usePresencaChat(), AppRoutes(), BuscarStack(), Stack, ConversasListaGate(), MensagensFocusEffect(), MensagensStack() (+33 more)
+Nodes (42): Decisões Recentes, setAppMode(), useAuth(), useChatBadge(), AppRoutes(), ConversasListaGate(), MensagensFocusEffect(), MensagensStack() (+34 more)
 
 ### Community 32 - "setLiveState"
 Cohesion: 0.09
 Nodes (67): abortSvelteComponentInjection(), applyEditing(), beginNewLiveConfiguration(), buildLocatorForLeaf(), cancelEditing(), cancelEditingToPicking(), cancelInsertConfigure(), cleanup() (+59 more)
 
-### Community 34 - "RagDlqItemResponseDto"
-Cohesion: 0.05
-Nodes (41): RagDlqItemResponseDto, Acao, CriadoEmUtc, EntidadeId, Id, ReprocessadoEmUtc, Status, Tentativas (+33 more)
+### Community 33 - "List"
+Cohesion: 0.06
+Nodes (19): HistoricoPesquisa, Cliente, ClienteId, DataPesquisa, Loja, LojaId, Produto, ProdutoId (+11 more)
 
-### Community 35 - "CancellationToken"
-Cohesion: 0.04
-Nodes (28): Authz, AdminsController, AuthController, AvaliacoesController, ClientesController, FavoritosController, HealthController, HistoricoPesquisaController (+20 more)
+### Community 34 - "RagDlqItemResponseDto"
+Cohesion: 0.11
+Nodes (18): RagDlqItemResponseDto, Acao, CriadoEmUtc, EntidadeId, Id, ReprocessadoEmUtc, Status, Tentativas (+10 more)
+
+### Community 35 - "IActionResult"
+Cohesion: 0.03
+Nodes (38): IEmailService, ILojaAcesso, LoginValidacaoResult, Erro, Sucesso, Usuario, PresencaChatTests, HttpDoHub (+30 more)
 
 ### Community 36 - "lib/render-report.mjs"
-Cohesion: 0.10
-Nodes (50): formatCandidateLabel(), formatKind(), formatPublicText(), formatRoute(), asArray(), assertValidObservations(), candidateForDisplay(), compactFinalText() (+42 more)
+Cohesion: 0.09
+Nodes (55): classifyService(), computeCostCoverage(), escapeCell(), renderCostCoverageMarkdown(), SERVICE_DIMENSION, formatCandidateLabel(), asArray(), assertValidObservations() (+47 more)
 
-### Community 38 - "CancellationToken"
-Cohesion: 0.03
-Nodes (59): DocumentoRag, Ativo, Conteudo, DataAtualizacao, DataCriacao, Embedding, EntidadeId, HashConteudo (+51 more)
+### Community 37 - "Oferta"
+Cohesion: 0.06
+Nodes (24): Oferta, DataAtualizacaoPreco, DataFimPromocao, DataInicioPromocao, Disponivel, EmPromocao, Loja, LojaId (+16 more)
+
+### Community 38 - "DocumentoRag"
+Cohesion: 0.10
+Nodes (21): DocumentoRag, Ativo, Conteudo, DataAtualizacao, DataCriacao, Embedding, EntidadeId, HashConteudo (+13 more)
 
 ### Community 39 - "el"
 Cohesion: 0.07
 Nodes (57): actionLabel(), applyConfigureBarChrome(), bindConfigureCountPillTooltip(), bindConfigureInlineControlHover(), bindConfigureModifierPillHover(), buildConfigureActionControl(), buildConfigureCountControl(), buildConfigureRow() (+49 more)
 
-### Community 40 - "Program.ConfigureServices"
-Cohesion: 0.04
-Nodes (38): RAG, Program, LogFile, RagConhecimentoIA, GeminiEmbeddingService, GeminiEmbeddingValues, Values, GeminiEmbedResponse (+30 more)
+### Community 40 - "GeminiEmbeddingService"
+Cohesion: 0.11
+Nodes (8): GeminiEmbeddingService, GeminiEmbeddingValues, Values, GeminiEmbedResponse, Embedding, RagEmbeddingAuthException, StatusCode, IEmbeddingService
 
 ### Community 41 - "Usuario"
-Cohesion: 0.03
-Nodes (44): Admin, Email, NivelAcesso, NomeUsuario, Permissoes, SenhaHash, Telefone, Tipo (+36 more)
+Cohesion: 0.02
+Nodes (63): Admin, Email, NivelAcesso, NomeUsuario, Permissoes, SenhaHash, Telefone, Tipo (+55 more)
 
 ### Community 42 - "Skill Creator"
 Cohesion: 0.06
@@ -873,13 +892,17 @@ Nodes (34): 10. IMAGE-FIRST CODEX WEBSITE WORKFLOW, 11. WHEN TO TRIGGER IMAGE GE
 Cohesion: 0.06
 Nodes (34): 10. DEVICE MOCKUP FRAME RULE, 11. ONBOARDING FLOW RULE, 12. FIRST SCREEN CLEANLINESS RULE, 13. SAFE AREA AND SYSTEM REGION RULE, 14. NAVIGATION RULE, 15. CLEAN LAYOUT RULE, 16. CREATIVE IMAGE DIRECTION RULE, 17. BACKGROUND TEXTURE AND SURFACE RULE (+26 more)
 
+### Community 45 - "TextoNormalizador.Normalizar"
+Cohesion: 0.13
+Nodes (7): Vocabulário, ClassificadorIntencaoIA, ExtratorEntidadesIA, VocabularioIA, IClassificadorIntencaoIA, IExtratorEntidadesIA, 3.3. Correções no Extrator e Classificador Determinísticos (Fallback Garantido)
+
 ### Community 46 - "expo"
 Cohesion: 0.06
 Nodes (34): backgroundColor, foregroundImage, adaptiveIcon, edgeToEdgeEnabled, permissions, expo, android, icon (+26 more)
 
-### Community 47 - "IAAnalisarRequestDto"
-Cohesion: 0.18
-Nodes (11): IAAnalisarRequestDto, Historico, Latitude, LojaIdUsuario, Longitude, Mensagem, ModoOperacional, SessaoId (+3 more)
+### Community 47 - "workspace-resolver.mjs"
+Cohesion: 0.10
+Nodes (40): DEFAULT_RESOLVE_OPTIONS, detectMonorepoRoot(), escapeRegExp(), expandParts(), expandResolvedSpecifier(), expandPureBarrel(), expandSuffixFanout(), expandWorkspaceGlob() (+32 more)
 
 ### Community 48 - "OfertaRespostaDto"
 Cohesion: 0.12
@@ -894,40 +917,40 @@ Cohesion: 0.06
 Nodes (29): Common Rationalizations, Debugging Integration, Example: Bug Fix, Final Rule, Good Tests, GREEN - Minimal Code, Overview, Red Flags - STOP and Start Over (+21 more)
 
 ### Community 51 - "ChatEstadoUsuarioTests"
-Cohesion: 0.23
-Nodes (3): ChatEstadoUsuarioTests, EstadoChatDto, RelogioMutavel
-
-### Community 52 - "MotorPontuacaoIA"
 Cohesion: 0.11
-Nodes (11): InterpretadorIA, MotorPontuacaoIA, MotorRecomendacaoIA, MotorRegrasIA, RegraPromocao, Nome, IClassificadorIntencaoIA, IExtratorEntidadesIA (+3 more)
+Nodes (8): ChatEstadoApiFactory, ContextoChatSqlite, Conversas, Relogio, Remetentes, ChatEstadoUsuarioTests, EstadoChatDto, RelogioMutavel
 
-### Community 53 - "RagReindexResultado"
-Cohesion: 0.20
-Nodes (10): RagReindexResultado, AvaliacoesIndexadas, Erros, IgnoradosPorHash, LojasIndexadas, OfertasIndexadas, ProdutosIndexados, TempoMs (+2 more)
+### Community 52 - "CandidatoIA"
+Cohesion: 0.05
+Nodes (47): GeradorRespostaIA, MotorPontuacaoIA, MotorRecomendacaoIA, IGeradorRespostaIA, IMotorPontuacaoIA, IMotorRecomendacaoIA, CandidatoIA, Criterios (+39 more)
+
+### Community 53 - "RagSettings"
+Cohesion: 0.09
+Nodes (23): RagConhecimentoIA, RagServico, IRagServico, RagSettings, ApiBaseUrl, ApiKey, BatchSize, DelayEntreEmbeddingsMs (+15 more)
 
 ### Community 54 - "Executing Plans"
 Cohesion: 0.25
 Nodes (8): Common Rationalizations, Example Workflow, Executing Plans, Final Review, Finish, Setup, The Process, When to Use
 
-### Community 55 - "ClimaResposta"
-Cohesion: 0.03
-Nodes (62): Cache, Clima (Weather), Configuração, Endpoint, Frontend, Futuro (não implementado), Provedor, ClimaCacheEntry (+54 more)
+### Community 55 - "ClimaServico.ObterPorCoordenadasAsync"
+Cohesion: 0.14
+Nodes (9): Provedor, ClimaIndisponivelException, ClimaCacheEntry, Dados, FrescoAteUtc, ClimaServico, IClimaProvedor, Nome (+1 more)
 
 ### Community 56 - "Process"
 Cohesion: 0.07
 Nodes (27): Analyzing Benchmark Results, Categories for Suggestions, Guidelines, Guidelines, Inputs, Inputs, Output Format, Post-hoc Analyzer Agent (+19 more)
 
 ### Community 57 - "generate_review.py"
-Cohesion: 0.11
+Cohesion: 0.10
 Nodes (10): build_run(), embed_file(), find_runs(), _find_runs_recursive(), generate_html(), get_mime_type(), _kill_port(), load_previous_iteration() (+2 more)
 
 ### Community 58 - "ContextoOperacional.ResolverPapel"
-Cohesion: 0.14
-Nodes (7): PapelUsuario, Cliente, Lojista, Vendedor, ContextoOperacionalTests, ContextoOperacional, ClaimsPrincipalExtensions
+Cohesion: 0.20
+Nodes (3): ContextoOperacionalTests, ContextoOperacional, ClaimsPrincipalExtensions
 
 ### Community 59 - "OpenMeteoClimaProvedor.ConsultarAsync"
-Cohesion: 0.17
-Nodes (5): ClimaIndisponivelException, OpenMeteoClimaProvedorTests, ScriptHttpHandler, Responder, FakeEmbedHttpHandler
+Cohesion: 0.26
+Nodes (4): OpenMeteoClimaProvedorTests, ScriptHttpHandler, Responder, FakeEmbedHttpHandler
 
 ### Community 60 - "modern-screenshot.umd.js"
 Cohesion: 0.09
@@ -937,40 +960,36 @@ Nodes (53): ae(), be(), bt(), Ce(), Ct(), de(), dt(), _e() (+45 more)
 Cohesion: 0.06
 Nodes (51): compareVersion(), HERE, isKnownUrl(), LIBRARY_PATH, libraryForStack(), loadLibrary(), lookupSkillRule(), lookupUrl() (+43 more)
 
-### Community 62 - "Fact"
-Cohesion: 0.06
-Nodes (9): AcessoAnonimoCatalogoTests, CatalogoApiFactory, ChatHubLimiteTests, ChatHubTokenTests, DiagnosticoProxyTests, LimitePorFaixaTests, LimitePorIpTests, XForwardedForTests (+1 more)
+### Community 62 - "CancellationToken"
+Cohesion: 0.05
+Nodes (21): MensagemChat, Papel, SessaoChat, SessaoChatId, Texto, RagIndexadorServico, RagIndexDlqServico, RagIndexWorker (+13 more)
 
-### Community 63 - "MotorIATests.cs"
+### Community 63 - "Pc.WebApi/Program.cs"
 Cohesion: 0.12
-Nodes (8): IMotorIA, Pc.Servico.Modelos.MotorIA, Pc.Servico.Implementacoes.IA, Pc.Servico.Implementacoes.MotorIA, Pc.Servico.Implementacoes.MotorIA.Vocabulario, Pc.Dominio.Enums.MotorIA, Pc.Servico.Implementacoes.MotorIA.Regras, Pc.Servico.Interfaces.MotorIA
+Nodes (9): SqlLikeHelper, RagHashHelper, Pc.Servico.Modelos.MotorIA, Pc.Servico.Implementacoes.IA, Pc.Servico.Implementacoes.MotorIA, Pc.Servico.Implementacoes.MotorIA.Vocabulario, Pc.Dominio.Enums.MotorIA, Pc.Repositorio.Comum (+1 more)
 
 ### Community 64 - "FeedItem"
-Cohesion: 0.13
+Cohesion: 0.14
 Nodes (12): FeedItem, Categoria, EmPromocao, ImagemUrl, LojaId, LojaNome, Nome, PrecoAnterior (+4 more)
 
-### Community 65 - "ILogger"
-Cohesion: 0.09
-Nodes (8): RagIndexFila, Reader, RagInitialIndexHostedService, RagIndexFilaTests, WeatherControllerTests, WeatherController, AdminSeedHostedService, MigracaoStartupHostedService
-
-### Community 66 - "CestaLojaAcumulador"
-Cohesion: 0.33
-Nodes (6): CestaLojaAcumulador, Encontrados, Loja, NomesItens, TemPromo, Total
+### Community 65 - "RagDocumentoConstruido"
+Cohesion: 0.21
+Nodes (9): RagDocumentBuilder, IRagDocumentBuilder, RagDocumentoConstruido, Conteudo, DeveIndexar, EntidadeId, Metadata, Tipo (+1 more)
 
 ### Community 67 - "OpenMeteoClimaProvedor"
-Cohesion: 0.04
-Nodes (46): ClimaWmo, OpenMeteoClimaProvedor, Nome, NominatimAddressDto, City, Country, CountryCode, Hamlet (+38 more)
+Cohesion: 0.06
+Nodes (28): ClimaWmo, OpenMeteoClimaProvedor, Nome, NominatimReverseDto, Address, OpenMeteoDailyDto, ApparentTemperatureMax, PrecipitationProbabilityMax (+20 more)
 
 ### Community 68 - "vercel.mjs"
-Cohesion: 0.09
-Nodes (51): isDailyQuotaExceeded(), aggregateServicesByName(), baselineStack(), categorizeError(), checkAuth(), checkCliVersion(), checkObservabilityPlusConfiguration(), classifyObservabilityPlusConfiguration() (+43 more)
+Cohesion: 0.10
+Nodes (48): isDailyQuotaExceeded(), aggregateServicesByName(), baselineStack(), categorizeError(), checkAuth(), checkCliVersion(), checkObservabilityPlusConfiguration(), classifyObservabilityPlusConfiguration() (+40 more)
 
 ### Community 69 - "AppDbContext"
-Cohesion: 0.07
-Nodes (17): AppDbContext, Admins, Avaliacoes, Conversas, DocumentosRag, Enderecos, Favoritos, HistoricosPesquisa (+9 more)
+Cohesion: 0.04
+Nodes (41): BaseEntity, Ativo, DataAtualizacao, DataCriacao, Id, Endereco, Bairro, Cep (+33 more)
 
-### Community 70 - "run_loop.py"
-Cohesion: 0.08
+### Community 70 - "json"
+Cohesion: 0.09
 Nodes (13): generate_html(), main(), _call_claude(), improve_description(), main(), find_project_root(), main(), run_eval() (+5 more)
 
 ### Community 71 - "Visual Companion Guide"
@@ -989,9 +1008,9 @@ Nodes (19): Bulletproofing Elements, Creation Log: Systematic Debugging Skill, E
 Cohesion: 0.11
 Nodes (18): 1. Define the Atmosphere, 2. Map the Color Palette, 3. Establish Typography Rules, 4. Define the Hero Section, 5. Describe Component Stylings, 6. Define Layout Principles, 7. Define Responsive Rules, 8. Encode Motion Philosophy (+10 more)
 
-### Community 75 - "EmailSettings"
-Cohesion: 0.18
-Nodes (10): EmailSettings, AppBaseUrl, Configurado, EnableSsl, From, FromName, Host, Password (+2 more)
+### Community 75 - "AuthLoginTests"
+Cohesion: 0.13
+Nodes (10): AuthLoginTests, AuthLoginDto, Email, Senha, Tipo, EsqueciSenhaDto, Email, LoginDto (+2 more)
 
 ### Community 76 - "syncPageChatFocus"
 Cohesion: 0.09
@@ -1005,29 +1024,29 @@ Nodes (17): 1. Meta Information & Core Directive, 2. THE "ABSOLUTE ZERO" DIRECTI
 Cohesion: 0.11
 Nodes (17): CategoriaProduto, Acougue, Alimentos, Bebes, Bebidas, Casa, Congelados, Eletronicos (+9 more)
 
-### Community 79 - "useAuth"
-Cohesion: 0.11
-Nodes (42): 3. Contratos de Primitivos (`DesignPrimitives.js` & `FormScreen.js`), FavoritoListCard(), ProductGridCard(), PageHeader(), PillBadge(), SurfaceCard(), useAuth(), Tab (+34 more)
+### Community 79 - "FavoritosScreen"
+Cohesion: 0.15
+Nodes (26): FavoritosScreen(), abrirLojaFavorita(), abrirProdutoFavorito(), handleRemoverFavorito(), obterDistanciaLoja(), renderLojaCard(), renderProdutoCard(), removerFavorito() (+18 more)
 
 ### Community 80 - "Grader Agent"
 Cohesion: 0.12
 Nodes (16): Field Descriptions, Grader Agent, Grading Criteria, Guidelines, Inputs, Output Format, Process, Role (+8 more)
 
 ### Community 81 - "sys"
-Cohesion: 0.19
-Nodes (4): main(), package_skill(), should_exclude(), validate_skill()
+Cohesion: 0.14
+Nodes (8): benchmark_pair(), count_tokens(), main(), print_table(), main(), package_skill(), should_exclude(), validate_skill()
 
 ### Community 82 - "SKILL: Industrial Brutalism & Tactical Telemetry UI"
 Cohesion: 0.12
 Nodes (16): 1. Skill Meta, 2.1 Swiss Industrial Print, 2.2 Tactical Telemetry & CRT Terminal, 2. Visual Archetypes, 3.1 Macro-Typography (Structural Headers), 3.2 Micro-Typography (Data & Telemetry), 3.3 Textural Contrast (Artistic Disruption), 3. Typographic Architecture (+8 more)
 
 ### Community 83 - "ClienteRespostaDto"
-Cohesion: 0.15
+Cohesion: 0.14
 Nodes (13): ClienteRespostaDto, Ativo, CodigoPublico, DataCriacao, Email, Id, LatitudeAtual, LongitudeAtual (+5 more)
 
-### Community 84 - "ChatEstadoApiFactory"
-Cohesion: 0.19
-Nodes (5): ChatEstadoApiFactory, ContextoChatSqlite, Conversas, Relogio, Remetentes
+### Community 84 - "chatPresencaRuntime.js"
+Cohesion: 0.15
+Nodes (28): ChatBadgeContext, ChatBadgeProvider(), calcularDesde(), enviarFecharKeepalive(), enviarPresenca(), HEARTBEAT_MS, instanteValido(), abrirChat() (+20 more)
 
 ### Community 85 - "ProdutoRespostaDto"
 Cohesion: 0.12
@@ -1061,9 +1080,9 @@ Nodes (14): Blind Comparator Agent, Field Descriptions, Guidelines, Inputs, Outp
 Cohesion: 0.20
 Nodes (6): aggregate_results(), calculate_stats(), generate_benchmark(), generate_markdown(), load_run_results(), main()
 
-### Community 93 - "sys"
-Cohesion: 0.13
-Nodes (10): benchmark_pair(), count_tokens(), main(), print_table(), main(), detect_file_type(), _is_code_line(), _is_json_content() (+2 more)
+### Community 93 - "re"
+Cohesion: 0.09
+Nodes (15): main(), backup_dir_for(), compress_file(), file_lock(), is_sensitive_path(), lock_path_for(), LockTimeoutError, _state_base_dir() (+7 more)
 
 ### Community 94 - "tasteskill: Anti-Slop Frontend Skill"
 Cohesion: 0.13
@@ -1097,25 +1116,25 @@ Nodes (14): 10. SECTION RHYTHM RULE, 12. DENSITY & SPACING DISCIPLINE, 14. IMAGE
 Cohesion: 0.14
 Nodes (14): 2. THE COMBINATORIAL VARIATION ENGINE, Background Character, Background Mode (per-section), Composition Anchor (per-section), CTA Variation, Hero Architecture, Hero Scale (per-page), Motion-Implied Language (+6 more)
 
-### Community 102 - "PesosIA"
-Cohesion: 0.22
-Nodes (8): PesosIA, Avaliacao, Conveniencia, Disponibilidade, Distancia, Entrega, Preco, Promocao
+### Community 102 - "Clima (Weather)"
+Cohesion: 0.29
+Nodes (6): Cache, Clima (Weather), Configuração, Endpoint, Frontend, Futuro (não implementado)
 
 ### Community 103 - "AdminCriarDto"
-Cohesion: 0.12
-Nodes (11): LojistaCriarDto, Cargo, Email, NomeUsuario, Senha, Telefone, PromoverVendedorDto, Cargo (+3 more)
+Cohesion: 0.33
+Nodes (6): AdminCriarDto, Email, NivelAcesso, NomeUsuario, Senha, Telefone
 
-### Community 104 - "RagIndexDlq"
-Cohesion: 0.08
-Nodes (24): RagDlqStatus, Discarded, Pending, Reprocessed, RagIndexDlq, Acao, CriadoEmUtc, EntidadeId (+16 more)
+### Community 104 - "AcessoAnonimoCatalogoTests"
+Cohesion: 0.13
+Nodes (6): OpenAIEmbeddingService, OpenAiEmbeddingItem, Embedding, OpenAiEmbeddingResponse, Data, AcessoAnonimoCatalogoTests
 
-### Community 105 - "AuthLoginTests"
-Cohesion: 0.24
-Nodes (5): AuthLoginTests, AuthLoginDto, Email, Senha, Tipo
+### Community 105 - "scan-codebase.mjs"
+Cohesion: 0.22
+Nodes (14): buildPackageLookup(), buildResolver(), pickConditionalTarget(), collectFiles(), enumerateRoutes(), filterApplicable(), globMatch(), main() (+6 more)
 
 ### Community 106 - "FavoritoRespostaDto"
-Cohesion: 0.07
-Nodes (26): AvaliacaoRespostaDto, ClienteId, Comentario, DataAvaliacao, Id, LojaId, NomeLoja, Nota (+18 more)
+Cohesion: 0.14
+Nodes (13): FavoritoRespostaDto, ClienteId, DataCriacao, EmPromocao, Id, ImagemUrl, LojaId, NomeLoja (+5 more)
 
 ### Community 107 - "Ferramentas e dependências — Preço Certo"
 Cohesion: 0.15
@@ -1125,13 +1144,17 @@ Nodes (12): 1. Ferramentas obrigatórias (instalar uma vez no PC), 2. Instalar d
 Cohesion: 0.36
 Nodes (7): defaultNormalize(), normalizeColdStart(), normalizerFor(), QUERIES, TIME_WINDOW, normalizeSummary(), `vercel metrics <id> --format json`
 
-### Community 109 - "system_componentmodel_dataannotations"
-Cohesion: 0.08
-Nodes (17): AlterarSenhaDto, NovaSenha, SenhaAtual, EsqueciSenhaDto, Email, LocalizacaoDto, Latitude, Longitude (+9 more)
+### Community 109 - "RagIndexEvento"
+Cohesion: 0.19
+Nodes (8): RagIndexFila, Reader, RagIndexEvento, Acao, EntidadeId, Tentativas, Tipo, RagIndexFilaTests
+
+### Community 110 - "RagIndexDlq"
+Cohesion: 0.14
+Nodes (14): RagDlqStatus, Discarded, Pending, Reprocessed, RagIndexDlq, Acao, CriadoEmUtc, EntidadeId (+6 more)
 
 ### Community 111 - "Pc.Servico"
 Cohesion: 0.15
-Nodes (12): net8.0, Microsoft.EntityFrameworkCore.Relational (8.0.5), Microsoft.Extensions.Caching.Memory (8.0.1), Microsoft.Extensions.Http (8.0.1), Microsoft.Extensions.Logging.Abstractions (8.0.2), Microsoft.Extensions.Options (8.0.2), Pgvector (0.3.1), Microsoft.NET.Sdk (+4 more)
+Nodes (13): Pc.Servico, net8.0, Microsoft.EntityFrameworkCore.Relational (8.0.5), Microsoft.Extensions.Caching.Memory (8.0.1), Microsoft.Extensions.Http (8.0.1), Microsoft.Extensions.Logging.Abstractions (8.0.2), Microsoft.Extensions.Options (8.0.2), Pgvector (0.3.1) (+5 more)
 
 ### Community 112 - "draw.mjs"
 Cohesion: 0.10
@@ -1158,7 +1181,7 @@ Cohesion: 0.17
 Nodes (11): Execution Handoff, File Structure, Overview, Plan Document Header, Scope Check, Self-Review, Step Granularity, Task Right-Sizing (+3 more)
 
 ### Community 118 - "FeedProdutoLinha"
-Cohesion: 0.17
+Cohesion: 0.18
 Nodes (11): FeedProdutoLinha, Categoria, EmPromocao, ImagemUrl, LojaId, LojaNome, Nome, PrecoAnterior (+3 more)
 
 ### Community 119 - "Pc.RagReindexCli"
@@ -1169,17 +1192,17 @@ Nodes (12): Pc.RagReindexCli, net8.0, Microsoft.Extensions.Configuration.Environ
 Cohesion: 0.22
 Nodes (9): ProdutoAtualizarDto, Categoria, CodigoBarras, Descricao, ImagemUrl, LojaId, Marca, NomeProduto (+1 more)
 
-### Community 122 - "LojaMapaDto"
-Cohesion: 0.29
-Nodes (6): LojaMapaDto, CodigoPublico, Id, Latitude, Longitude, NomeFantasia
+### Community 122 - "AutorizacaoVinculoLojaTests"
+Cohesion: 0.06
+Nodes (11): IdCodificadorServico, AutorizacaoVinculoLojaTests, IdsFixos, Ids, ConversasController, PromoverVendedorDto, Cargo, Email (+3 more)
 
-### Community 123 - "PesosIA"
-Cohesion: 0.08
-Nodes (23): API, Arquitetura, Como estender, Confiança, ContextoIA, Evolução LLM (futuro), Fallbacks, Fórmula de pontuação (+15 more)
+### Community 123 - "lib/budget-summary.mjs"
+Cohesion: 0.31
+Nodes (10): buildBudgetSummary(), buildChatPreview(), buildExactChatMessage(), buildOptions(), buildPrintCheck(), buildQuestionPayload(), buildQuestionText(), renderBudgetSummaryMarkdown() (+2 more)
 
 ### Community 124 - "ChatEstadoUsuarioTests.cs"
-Cohesion: 0.07
-Nodes (6): Pc.WebApi.Configuration, Pc.Servico.Tests, Pc.WebApi.Services, Pc.WebApi.Extensions, Pc.Dominio.Entities.MotorIA, Pc.Servico.Tests.MotorIA
+Cohesion: 0.13
+Nodes (4): AppDbContextFactory, DiagnosticoProxyTests, Program, Pc.WebApi.Configuration
 
 ### Community 125 - "ProdutoFeedDto"
 Cohesion: 0.17
@@ -1193,29 +1216,29 @@ Nodes (10): 3.10 Use after() for Non-Blocking Operations, 3.1 Authenticate Serve
 Cohesion: 0.18
 Nodes (10): Acknowledgments, Contributing, Creating a New Rule, File Naming Convention, Getting Started, Impact Levels, React Best Practices, Rule File Structure (+2 more)
 
-### Community 128 - "cost-coverage.mjs"
-Cohesion: 0.47
-Nodes (5): classifyService(), computeCostCoverage(), escapeCell(), renderCostCoverageMarkdown(), SERVICE_DIMENSION
+### Community 128 - "scenes.mjs"
+Cohesion: 0.21
+Nodes (9): args, go(), only, outDir, problems, rel(), run(), sheet() (+1 more)
 
 ### Community 129 - "investigation-brief.mjs"
-Cohesion: 0.11
-Nodes (39): absoluteBriefPath(), briefRoots(), buildBrief(), cachePolicyGuidance(), capBriefFiles(), citationSubset(), closestAncestorLayoutFiles(), inferFrameworkPlaybook() (+31 more)
+Cohesion: 0.12
+Nodes (38): absoluteBriefPath(), briefRoots(), buildBrief(), cachePolicyGuidance(), capBriefFiles(), citationSubset(), closestAncestorLayoutFiles(), inferFrameworkPlaybook() (+30 more)
 
 ### Community 130 - "EmailValidator"
-Cohesion: 0.16
-Nodes (6): EmailValidator, EmailInvalidoException, Conexao, Conversas, Lojas, UsuarioId
+Cohesion: 0.22
+Nodes (3): EmailValidator, EmailInvalidoException, ValidadorEmailServico
 
-### Community 131 - "IAController"
-Cohesion: 0.15
-Nodes (10): IaChatLegadoFacadeTests, SecurityHardeningTests, IAController, 1. Intent & Why, 2. Goals, Non-Goals & Anti-Goals, Anti-Goals (O que seria uma falha mesmo funcionando), Goals, MotorIA v3 + OmniRouter (Gemini/NVIDIA) + Lojista BI + UI Cards — Design Spec (+2 more)
+### Community 131 - "CnpjValidoAttribute"
+Cohesion: 0.18
+Nodes (4): TelefoneValidator, CnpjValidoAttribute, EmailValidoAttribute, TelefoneValidoAttribute
 
 ### Community 132 - "Pc.Servico.Tests"
 Cohesion: 0.15
-Nodes (12): net8.0, Microsoft.AspNetCore.Mvc.Testing (8.0.11), Microsoft.EntityFrameworkCore.InMemory (8.0.11), Microsoft.EntityFrameworkCore.Sqlite (8.0.11), Microsoft.Extensions.Caching.Memory (8.0.1), Microsoft.Extensions.Logging.Abstractions (8.0.2), Microsoft.Extensions.Options (8.0.2), Microsoft.NET.Test.Sdk (17.11.1) (+4 more)
+Nodes (13): Pc.Servico.Tests, net8.0, Microsoft.Extensions.Caching.Memory (8.0.1), Microsoft.Extensions.Logging.Abstractions (8.0.2), Microsoft.Extensions.Options (8.0.2), Microsoft.NET.Sdk, Microsoft.AspNetCore.Mvc.Testing (8.0.11), Microsoft.EntityFrameworkCore.InMemory (8.0.11) (+5 more)
 
 ### Community 133 - "ProdutoResumoDto"
-Cohesion: 0.18
-Nodes (11): ProdutoResumoDto, Categoria, CategoriaNome, Descricao, Id, ImagemUrl, LojaId, LojaNomeFantasia (+3 more)
+Cohesion: 0.15
+Nodes (12): ProdutoResumoDto, Categoria, CategoriaNome, Descricao, Id, ImagemUrl, LojaId, LojaNomeFantasia (+4 more)
 
 ### Community 134 - "Brainstorming"
 Cohesion: 0.20
@@ -1257,33 +1280,37 @@ Nodes (9): Common Failures, Key Patterns, Overview, Rationalization Prevention, 
 Cohesion: 0.20
 Nodes (10): Pc.Infraestrutura, net8.0, Microsoft.EntityFrameworkCore.Design (8.0.5), Microsoft.Extensions.Configuration.EnvironmentVariables (8.0.0), Microsoft.Extensions.Configuration.Json (8.0.1), Npgsql.EntityFrameworkCore.PostgreSQL (8.0.4), Pgvector.EntityFrameworkCore (0.2.2), Microsoft.NET.Sdk (+2 more)
 
-### Community 144 - "platform-fluid-compute.mjs"
-Cohesion: 0.60
-Nodes (4): extractHighColdRoutes(), extractSlowHotRoutes(), gate(), metadata
+### Community 144 - "NominatimAddressDto"
+Cohesion: 0.20
+Nodes (10): NominatimAddressDto, City, Country, CountryCode, Hamlet, Iso3166, Municipality, State (+2 more)
 
-### Community 145 - "TipoUsuario"
-Cohesion: 0.09
-Nodes (15): TipoUsuario, Admin, Cliente, Lojista, Vendedor, JwtTokenServiceModoClienteTests, LoginLojaResolverTests, PapelClaimsTests (+7 more)
+### Community 145 - "JwtSettings"
+Cohesion: 0.16
+Nodes (8): ChatHubTokenTests, JwtTokenServiceModoClienteTests, JwtSettings, Audience, ExpirationHours, Issuer, Secret, JwtTokenService
 
 ### Community 146 - "documentRefForElement"
 Cohesion: 0.06
 Nodes (39): addManualContextText(), canRestoreManualEditElement(), collectEditableTextRows(), visit(), collectManualContextPieces(), walk(), contextElementForManualEdit(), copyEditContainerContext() (+31 more)
 
 ### Community 147 - "AdminRespostaDto"
-Cohesion: 0.18
+Cohesion: 0.17
 Nodes (11): AdminRespostaDto, Ativo, DataCriacao, Email, Id, NivelAcesso, NomeUsuario, Permissoes (+3 more)
 
+### Community 148 - "ClimaResposta"
+Cohesion: 0.06
+Nodes (37): ClimaAtual, CodigoClima, Descricao, Icone, Momento, Precipitacao, ProbabilidadePrecipitacao, SensacaoTermica (+29 more)
+
 ### Community 149 - "EnderecoDto"
-Cohesion: 0.10
+Cohesion: 0.09
 Nodes (20): EnderecoDto, Bairro, Cep, Cidade, Complemento, Estado, Latitude, Logradouro (+12 more)
 
-### Community 150 - "PresencaChatTests"
-Cohesion: 0.10
-Nodes (7): PresencaChatTests, HttpDoHub, HttpContext, Ids, LojistasController, ChatHub, PresencaChat
+### Community 151 - "RagReindexResponseDto"
+Cohesion: 0.17
+Nodes (12): RagReindexResponseDto, AvaliacoesIndexadas, Erros, IgnoradosPorHash, LojasIndexadas, Mensagem, OfertasIndexadas, ProdutosIndexados (+4 more)
 
-### Community 152 - "CreateStoreScreen"
-Cohesion: 0.04
-Nodes (93): MAP_SEARCH_OVERLAY_HEIGHT, MapSearchOverlay(), styles, ViewModeToggle(), PrimaryButton(), FieldLabel(), FormField, ForgotPasswordScreen() (+85 more)
+### Community 152 - "CreateStoreScreen.js"
+Cohesion: 0.08
+Nodes (57): SecondaryButton(), StoreLocationMapView(), CreateStoreScreen(), aplicarCampos(), avancar(), buscarDadosCnpj(), garantirCnpjNaReceita(), handleBuscarCep() (+49 more)
 
 ### Community 153 - "createLiveBrowserSessionState"
 Cohesion: 0.14
@@ -1297,12 +1324,12 @@ Nodes (9): 11. COMPONENT EXECUTION GUIDELINES, 3D Cascading Card Deck, Diagonal 
 Cohesion: 0.22
 Nodes (9): 18. EXTRA CREATIVITY & IMPLEMENTATION EDGE, Composition variety check, Conversion focus, Cross-section contrast, CTA specificity, Cultural / tonal alignment, Data-viz restraint, Image variety inside one comp (+1 more)
 
-### Community 156 - "Endereco"
-Cohesion: 0.12
-Nodes (15): Endereco, Bairro, Cep, Cidade, Estado, Latitude, Logradouro, Longitude (+7 more)
+### Community 156 - "handleRequest"
+Cohesion: 0.22
+Nodes (11): bootstrapPage(), getNewestScreen(), handleRequest(), isAuthorized(), isFullDocument(), isRegularFileInsideContentDir(), parseCookies(), pathnameOf() (+3 more)
 
 ### Community 157 - "ProdutoCriarDto"
-Cohesion: 0.22
+Cohesion: 0.20
 Nodes (9): ProdutoCriarDto, Categoria, CodigoBarras, Descricao, ImagemUrl, LojaId, Marca, NomeProduto (+1 more)
 
 ### Community 158 - "manifest.json"
@@ -1325,9 +1352,17 @@ Nodes (8): 8. ANTI-AI-SLOP RULES, Carousel / marquee slop (layout), Content slop
 Cohesion: 0.25
 Nodes (7): Additional Gemini CLI tools, Gemini CLI Tool Mapping, Instructions file, Parallel dispatch, Personal skills directory, Prompt filling, Subagent support
 
+### Community 163 - "OpenMeteoCurrentDto"
+Cohesion: 0.25
+Nodes (8): OpenMeteoCurrentDto, ApparentTemperature, Precipitation, RelativeHumidity2m, Temperature2m, Time, WeatherCode, WindSpeed10m
+
+### Community 164 - "startServer"
+Cohesion: 0.22
+Nodes (9): broadcast(), computeAcceptKey(), decodeFrame(), encodeFrame(), handleMessage(), handleUpgrade(), isAllowedWebSocketOrigin(), startServer() (+1 more)
+
 ### Community 166 - "Avaliacao"
-Cohesion: 0.10
-Nodes (13): Avaliacao, Cliente, ClienteId, Comentario, DataAvaliacao, Loja, LojaId, Nota (+5 more)
+Cohesion: 0.06
+Nodes (23): Avaliacao, Cliente, ClienteId, Comentario, DataAvaliacao, Loja, LojaId, Nota (+15 more)
 
 ### Community 167 - "stop-server.sh"
 Cohesion: 0.52
@@ -1385,29 +1420,29 @@ Nodes (7): 2.1 Avoid Barrel File Imports, 2.2 Conditional Module Loading, 2.3 De
 Cohesion: 0.17
 Nodes (12): Pc.Dominio, net8.0, Pgvector (0.3.1), Microsoft.NET.Sdk, Pc.Repositorio, net8.0, Microsoft.EntityFrameworkCore.Relational (8.0.5), Microsoft.Extensions.Caching.Memory (8.0.1) (+4 more)
 
-### Community 181 - "CnpjValidoAttribute.cs"
-Cohesion: 0.13
-Nodes (5): TelefoneValidator, CnpjValidoAttribute, EmailValidoAttribute, TelefoneValidoAttribute, Pc.Dominio.Validacoes
+### Community 181 - "system_componentmodel_dataannotations"
+Cohesion: 0.14
+Nodes (9): AlterarEmailDto, NovoEmail, SenhaAtual, PreferenciaValorDto, Valor, RedefinirSenhaDto, NovaSenha, Token (+1 more)
 
 ### Community 182 - "live.md"
 Cohesion: 0.06
 Nodes (33): Apply at system scale, Audit before choosing, Choose a strategy, Contrast and perception, Live-mode signature params, Verify, Visitor mode, Step 1: Parse the request (+25 more)
 
-### Community 183 - "Pc.WebApi.DTOs.Usuarios"
-Cohesion: 0.10
-Nodes (17): AlterarEmailDto, NovoEmail, SenhaAtual, AdminCriarDto, Email, NivelAcesso, NomeUsuario, Senha (+9 more)
+### Community 183 - "LojistaCriarDto"
+Cohesion: 0.33
+Nodes (6): LojistaCriarDto, Cargo, Email, NomeUsuario, Senha, Telefone
 
 ### Community 184 - "Pc.WebApi"
 Cohesion: 0.29
-Nodes (6): net8.0, Microsoft.AspNetCore.Authentication.JwtBearer (8.0.5), Microsoft.EntityFrameworkCore.Design (8.0.5), Serilog.AspNetCore (8.0.3), Swashbuckle.AspNetCore (10.1.7), Microsoft.NET.Sdk.Web
+Nodes (7): Pc.WebApi, net8.0, Microsoft.EntityFrameworkCore.Design (8.0.5), Microsoft.AspNetCore.Authentication.JwtBearer (8.0.5), Serilog.AspNetCore (8.0.3), Swashbuckle.AspNetCore (10.1.7), Microsoft.NET.Sdk.Web
 
 ### Community 185 - "scripts"
-Cohesion: 0.29
-Nodes (7): scripts, android, build:web, ios, preview:web, start, web
+Cohesion: 0.25
+Nodes (8): scripts, android, build:web, ios, preview:web, start, test:unit, web
 
-### Community 186 - "vercel.json"
-Cohesion: 0.29
-Nodes (6): buildCommand, framework, headers, installCommand, outputDirectory, rewrites
+### Community 186 - "RagDlqItemDto"
+Cohesion: 0.18
+Nodes (10): RagDlqItemDto, Acao, CriadoEmUtc, EntidadeId, Id, ReprocessadoEmUtc, Status, Tentativas (+2 more)
 
 ### Community 187 - "29. ANTI-AI-SLOP RULES"
 Cohesion: 0.33
@@ -1421,41 +1456,37 @@ Nodes (6): 5. IMAGE COUNT & PAGE SLICING, Continuity Rule, Counting rule, Format
 Cohesion: 0.33
 Nodes (5): Codex App Finishing, Environment Detection, Model routing on spawns, Subagent dispatch requires multi-agent support, Waiting on children
 
-### Community 190 - "Muse Tool Mapping"
-Cohesion: 0.33
-Nodes (5): Instructions file, Muse Tool Mapping, Skill invocation, Subagent dispatch, Task tracking
+### Community 190 - "EmailSettings"
+Cohesion: 0.18
+Nodes (10): EmailSettings, AppBaseUrl, Configurado, EnableSsl, From, FromName, Host, Password (+2 more)
 
 ### Community 191 - "using-superpowers/SKILL.md"
 Cohesion: 0.33
 Nodes (5): Platform Adaptation, Red Flags, Skill Priority, The Rule, User Instructions
 
-### Community 192 - "workspace-resolver.mjs"
-Cohesion: 0.07
-Nodes (54): buildPackageLookup(), buildResolver(), DEFAULT_RESOLVE_OPTIONS, detectMonorepoRoot(), escapeRegExp(), expandParts(), expandResolvedSpecifier(), expandPureBarrel() (+46 more)
+### Community 192 - "package.json"
+Cohesion: 0.05
+Nodes (57): App(), styles, ThemedApp(), ThemedStatusBar(), dependencies, axios@^1.15.0, expo@54.0.33, expo-file-system@~19.0.23 (+49 more)
 
-### Community 193 - "Task"
-Cohesion: 0.03
-Nodes (39): Favorito, Cliente, ClienteId, Loja, LojaId, Produto, ProdutoId, HistoricoPesquisa (+31 more)
+### Community 193 - "RagSearchItemDto"
+Cohesion: 0.18
+Nodes (11): RagSearchItemDto, Conteudo, EntidadeId, Metadata, Score, Tipo, Titulo, RagSearchResponseDto (+3 more)
 
 ### Community 194 - "inspect.mjs"
 Cohesion: 0.07
 Nodes (26): allow, appMode, args, asJson, dealtFonts, fails, film, HEIGHT (+18 more)
 
-### Community 195 - "AvaliacaoCriarDto"
+### Community 195 - "hard-gates.mjs"
 Cohesion: 0.33
-Nodes (5): AvaliacaoCriarDto, ClienteId, Comentario, LojaId, Nota
+Nodes (9): applyHardGates(), FLAGS_ENDPOINT, flagsEndpointReason(), isFlagsEndpointCandidate(), isWorkflowRuntimeEndpointCandidate(), normalizeRoute(), VERCEL_FLAGS_PACKAGES, WORKFLOW_ENDPOINT_PREFIXES (+1 more)
 
 ### Community 196 - "BrasilApiCnpj"
 Cohesion: 0.14
 Nodes (14): BrasilApiCnpj, Bairro, Cep, Complemento, DddTelefone1, DescricaoSituacaoCadastral, DescricaoTipoDeLogradouro, Email (+6 more)
 
 ### Community 197 - "ConsultaCnpjServico.ConsultarAsync"
-Cohesion: 0.14
+Cohesion: 0.17
 Nodes (6): CnpjValidator, ConsultaCnpjServico, ConsultaCnpjSettings, BrasilApiBaseUrl, CacheMinutos, ConsultaCnpjServicoTests
-
-### Community 198 - "CustomTabBar.js"
-Cohesion: 0.05
-Nodes (55): Task 6: Frontend Interactive Cards, Quick Suggestion Chips & Multi-turn Context (`AiChatScreen` & `iaService`), ABAS_COM_SESSAO, CustomTabBar(), entrar(), handleLogout(), handleRoutePress(), HIDDEN_MOBILE_NESTED_ROUTES, ICONS (+47 more)
 
 ### Community 199 - "12. THE BLOCK LIBRARY (Contract - Implementations Land Here Iteratively)"
 Cohesion: 0.40
@@ -1497,21 +1528,21 @@ Nodes (4): Guidelines Source, How It Works, Usage, Web Interface Guidelines
 Cohesion: 0.09
 Nodes (34): abandonForeignSession(), abandonSupersededGo(), applyOriginalAttrsToSvelteAnchor(), clearMountErrorCard(), commitAcceptedSvelteComponentToDom(), componentModuleCandidates(), describeMountFailure(), detectDevServerBase() (+26 more)
 
-### Community 209 - "SessaoChat"
-Cohesion: 0.18
-Nodes (10): MensagemChat, Papel, SessaoChat, SessaoChatId, Texto, SessaoChat, Mensagens, UltimaInteracaoEm (+2 more)
-
-### Community 210 - "AutorizacaoVinculoLojaTests"
-Cohesion: 0.05
-Nodes (11): LojaAcesso, StatusCode, IClienteServico, IConsultaCnpjServico, ILojaAcesso, AutorizacaoPosseTests, AutorizacaoVinculoLojaTests, IdsFixos (+3 more)
-
-### Community 211 - "LojaRespostaDto"
-Cohesion: 0.18
-Nodes (10): LojaRespostaDto, Cnpj, CodigoPublico, Email, Endereco, Id, MediaAvaliacoes, NomeFantasia (+2 more)
-
-### Community 212 - "OfertaCriarDto"
+### Community 209 - "RagReindexResultado"
 Cohesion: 0.20
-Nodes (10): OfertaCriarDto, DataFimPromocao, DataInicioPromocao, Disponivel, EmPromocao, LojaId, Preco, PrecoAnterior (+2 more)
+Nodes (10): RagReindexResultado, AvaliacoesIndexadas, Erros, IgnoradosPorHash, LojasIndexadas, OfertasIndexadas, ProdutosIndexados, TempoMs (+2 more)
+
+### Community 210 - "Loja"
+Cohesion: 0.06
+Nodes (40): Loja, Cnpj, Descricao, Email, Endereco, EnderecoId, NomeFantasia, Ofertas (+32 more)
+
+### Community 211 - "maybeOpenBrowser"
+Cohesion: 0.22
+Nodes (8): browserLauncherForPlatform(), chmodOwnerOnly(), companionUrl(), generateToken(), initialToken(), maybeOpenBrowser(), onListen(), urlHostForHttp()
+
+### Community 212 - "large-static-asset.mjs"
+Cohesion: 0.36
+Nodes (7): formatBytes(), metadata, scan(), shouldSkip(), SKIP_EXTENSIONS, SKIP_PATH_PREFIXES, walk()
 
 ### Community 213 - "6. Recipes"
 Cohesion: 0.06
@@ -1521,13 +1552,13 @@ Nodes (31): 10. Rules for motion, 1. The budget, 2. What strong pages do with mo
 Cohesion: 0.18
 Nodes (31): asArray(), cacheRecommendationFiles(), extractClaims(), isCacheCandidate(), mentionsAuthSensitiveParallelization(), mentionsCachedNotFoundOr404(), mentionsCacheLifeCdnHeaderClaim(), mentionsCacheLifetimeChange() (+23 more)
 
-### Community 215 - "DESIGN.md — Design System & Diretrizes Visuais (Preço Certo)"
-Cohesion: 0.22
-Nodes (4): 1. Identidade & Direção Estética, 2. Tokens Semânticos de Cor (`Mobile/src/theme/index.js`), 4. Adaptação por Aparelho & Ergonomia (`deviceProfile.js`), DESIGN.md — Design System & Diretrizes Visuais (Preço Certo)
+### Community 215 - "Code Reviewer Prompt Template"
+Cohesion: 0.29
+Nodes (7): Assessment, Code Reviewer Prompt Template, Important, Issues, Minor, Recommendations, Strengths
 
-### Community 216 - "PRODUCT.md — Preço Certo (Saquarema · RJ)"
-Cohesion: 0.40
-Nodes (4): Diferenciação e Adaptação por Aparelho (`deviceProfile.js` / `useLayoutProfile.js`), Personas Principais, PRODUCT.md — Preço Certo (Saquarema · RJ), Visão do Produto
+### Community 216 - "use-cache-date-stamp.mjs"
+Cohesion: 0.48
+Nodes (6): classifySubtype(), collectRanges(), findMatchingParen(), isInsideAnyRange(), metadata, scan()
 
 ### Community 217 - "7. DIAL DEFINITIONS (Technical Reference)"
 Cohesion: 0.50
@@ -1569,73 +1600,93 @@ Nodes (3): Pi Tool Mapping, Subagents, Task lists
 Cohesion: 0.50
 Nodes (3): File-System Paths, Import Paths, Prefer Statically Analyzable Paths
 
-### Community 230 - "PaginacaoRespostaDto"
+### Community 229 - "ClimaSettings"
+Cohesion: 0.18
+Nodes (10): ClimaSettings, ApiKey, CacheMinutos, CacheStaleHoras, DiasPrevisao, ForecastBaseUrl, GeocodingBaseUrl, HorasPrevisao (+2 more)
+
+### Community 230 - "PaginacaoConsultaDto"
+Cohesion: 0.50
+Nodes (3): PaginacaoConsultaDto, Page, PageSize
+
+### Community 231 - "ConversaRespostaDto"
+Cohesion: 0.10
+Nodes (19): ConversaRespostaDto, CodigoCliente, CodigoLoja, CodigoPublico, NaoLidas, NomeContato, UltimaMensagemEm, UltimaMensagemTexto (+11 more)
+
+### Community 237 - "Como rodar o Preço Certo"
+Cohesion: 0.06
+Nodes (28): 1. Identidade & Direção Estética, 2. Tokens Semânticos de Cor (`Mobile/src/theme/index.js`), 4. Adaptação por Aparelho & Ergonomia (`deviceProfile.js`), DESIGN.md — Design System & Diretrizes Visuais (Preço Certo), Arquitetura Resumida, Estado do Projeto — Preço Certo, Próximos Passos, Skills Instaladas (.agents/skills) (+20 more)
+
+### Community 238 - "ProdutoBuscarDto"
+Cohesion: 0.33
+Nodes (5): ProdutoBuscarDto, LojaId, Nome, Page, PageSize
+
+### Community 316 - "RagSearchResult"
+Cohesion: 0.29
+Nodes (7): RagSearchResult, Conteudo, EntidadeId, Metadata, Score, Tipo, Titulo
+
+### Community 317 - "PaginacaoRespostaDto"
 Cohesion: 0.29
 Nodes (6): PaginacaoRespostaDto, HasNext, Items, Page, PageSize, Total
 
-### Community 231 - "MensagemRespostaDto"
-Cohesion: 0.18
-Nodes (10): MensagemCriarDto, Texto, MensagemRespostaDto, CodigoPublico, CodigoRemetente, EnviadaEm, Lida, RecebidaEm (+2 more)
+### Community 318 - "LojaMapaDto"
+Cohesion: 0.29
+Nodes (6): LojaMapaDto, CodigoPublico, Id, Latitude, Longitude, NomeFantasia
 
-### Community 237 - "Como rodar o Preço Certo"
-Cohesion: 0.20
-Nodes (10): Como contribuir, Como rodar o Preço Certo, Como rodar os testes, Como subir a API, Como subir o app, O que instalar antes, O que o produto faz, Onde está cada pasta (+2 more)
+### Community 319 - "ClienteCriarDto"
+Cohesion: 0.29
+Nodes (7): ClienteCriarDto, Email, LatitudeAtual, LongitudeAtual, NomeUsuario, Senha, Telefone
 
-### Community 238 - "Pc.WebApi.DTOs.Catalogo"
-Cohesion: 0.17
-Nodes (6): ProdutoBuscarDto, LojaId, Nome, Page, PageSize, Pc.WebApi.DTOs.Catalogo
-
-### Community 316 - "HistoricoPesquisaCriarDto"
+### Community 320 - "Requesting Code Review"
 Cohesion: 0.33
-Nodes (5): HistoricoPesquisaCriarDto, ClienteId, LojaId, ProdutoId, TermoPesquisa
+Nodes (6): Common Rationalizations, Example, How to Request, Red Flags, Requesting Code Review, When to Request Review
 
-### Community 317 - "LojaAcessoSqliteTests.Dono_e_vendedor_pertencem_no_mesmo_dbcontext"
-Cohesion: 0.20
-Nodes (3): LojaAcessoSqliteTests, ContextoSqlite, SeguraLeitura
+### Community 321 - "AvaliacaoCriarDto"
+Cohesion: 0.33
+Nodes (5): AvaliacaoCriarDto, ClienteId, Comentario, LojaId, Nota
 
-### Community 318 - "ConversaRespostaDto"
-Cohesion: 0.22
-Nodes (9): ConversaRespostaDto, CodigoCliente, CodigoLoja, CodigoPublico, NaoLidas, NomeContato, UltimaMensagemEm, UltimaMensagemTexto (+1 more)
-
-### Community 320 - "ClienteServico.ValidarLoginDetalhadoAsync"
-Cohesion: 0.25
-Nodes (8): LoginErroCodigo, EmailNaoEncontrado, None, SenhaIncorreta, LoginValidacaoResult, Erro, Sucesso, Usuario
-
-### Community 321 - "chatPresencaRuntime.js"
-Cohesion: 0.14
-Nodes (30): ChatBadgeContext, ChatBadgeProvider(), conectar(), calcularDesde(), enviarFecharKeepalive(), enviarPresenca(), HEARTBEAT_MS, instanteValido() (+22 more)
-
-### Community 322 - "scanners/index.mjs"
-Cohesion: 0.05
-Nodes (47): apply(), metadata, apply(), metadata, MODE_PATTERNS, countMatches(), findRepeated(), metadata (+39 more)
+### Community 322 - "lineOf"
+Cohesion: 0.08
+Nodes (33): apply(), metadata, apply(), metadata, MODE_PATTERNS, countMatches(), findRepeated(), metadata (+25 more)
 
 ### Community 323 - "ai-application.md"
 Cohesion: 0.06
 Nodes (25): AI application, Cross-references, Frequent gotchas, Priority patterns, Typical billing shape, Do Not Recommend When, Evidence To Check, Investigation Brief (+17 more)
 
+### Community 324 - "HistoricoPesquisaCriarDto"
+Cohesion: 0.33
+Nodes (5): HistoricoPesquisaCriarDto, ClienteId, LojaId, ProdutoId, TermoPesquisa
+
 ### Community 325 - "SessaoChatRepositorio"
-Cohesion: 0.25
+Cohesion: 0.33
 Nodes (4): SessaoChatRepositorio, SessaoChatRepositorioTests, TestAppDbContext, TestAppDbContext
+
+### Community 326 - "renderBranding"
+Cohesion: 0.40
+Nodes (5): brandMarkup(), escapeHtmlText(), renderBranding(), waitingPage(), wrapInFrame()
+
+### Community 327 - "The Task Loop"
+Cohesion: 0.40
+Nodes (5): 1. Take the task, 2. Work the steps, 3. The completion contract, 4. Complete the task, The Task Loop
 
 ### Community 328 - "React View Transitions"
 Cohesion: 0.06
 Nodes (31): Accessibility, Animation Triggers, Availability, Choosing Animation Style, Common Patterns, Composing Shared Elements with List Identity, Core Concepts, Critical Placement Rule (+23 more)
 
 ### Community 329 - "sanitizers/index.mjs"
-Cohesion: 0.09
-Nodes (20): sanitizeCitations(), applyDollarStrip(), stripDollarLiterals(), metadata, STRING_FIELDS, metadata, STRING_FIELDS, metadata (+12 more)
+Cohesion: 0.07
+Nodes (27): sanitizeCitations(), applyDollarStrip(), stripDollarLiterals(), metadata, STRING_FIELDS, metadata, STRING_FIELDS, metadata (+19 more)
 
 ### Community 330 - "validate.py"
-Cohesion: 0.11
-Nodes (17): count_bullets(), extract_code_blocks(), extract_fenced_spans(), extract_headings(), extract_indented_code_blocks(), extract_inline_codes(), extract_paths(), extract_urls() (+9 more)
+Cohesion: 0.09
+Nodes (22): count_bullets(), extract_code_blocks(), extract_fenced_spans(), extract_headings(), extract_indented_code_blocks(), extract_inline_codes(), extract_paths(), extract_urls() (+14 more)
 
-### Community 331 - "PreferenciaClienteCriarDto"
-Cohesion: 0.40
-Nodes (4): PreferenciaClienteCriarDto, Chave, ClienteId, Valor
+### Community 331 - "external-api-slow.mjs"
+Cohesion: 0.60
+Nodes (4): extractCallCounts(), extractExternalApis(), gate(), metadata
 
-### Community 333 - "Estado do Projeto — Preço Certo"
-Cohesion: 0.40
-Nodes (5): Arquitetura Resumida, Decisões Recentes, Estado do Projeto — Preço Certo, Próximos Passos, Skills Instaladas (.agents/skills)
+### Community 333 - "platform-fluid-compute.mjs"
+Cohesion: 0.60
+Nodes (4): extractHighColdRoutes(), extractSlowHotRoutes(), gate(), metadata
 
 ### Community 334 - "charts.js"
 Cohesion: 0.21
@@ -1650,16 +1701,16 @@ Cohesion: 0.07
 Nodes (28): Apple app resources, Apple IPS crash reports, Bridge request ceiling, CPython pyc files, Desktop installation directories, DOS MZ with Ghidra, ELF note tables, Erlang BEAM files (+20 more)
 
 ### Community 337 - "gate-investigations.mjs"
-Cohesion: 0.09
-Nodes (32): applyAuthDisqualifier(), AUTH_ROUTE_REGEX, isAuthRoute(), CandidateContractError, candidateLabel(), nonEmptyString(), VALID_SCOPES, validateCandidate() (+24 more)
+Cohesion: 0.13
+Nodes (22): applyAuthDisqualifier(), AUTH_ROUTE_REGEX, isAuthRoute(), CandidateContractError, candidateLabel(), nonEmptyString(), VALID_SCOPES, validateCandidate() (+14 more)
 
 ### Community 338 - "withRouteShapeWarnings"
 Cohesion: 0.11
 Nodes (23): byRoute(), gate(), metadata, ratioOverThreshold(), round2(), sumRows(), extractErrors(), extractFromStatusRows() (+15 more)
 
-### Community 339 - "gates/index.mjs"
-Cohesion: 0.06
-Nodes (35): gate(), metadata, unique(), extractColdStarts(), gate(), metadata, extractCallCounts(), extractExternalApis() (+27 more)
+### Community 339 - "ref_node_fs"
+Cohesion: 0.09
+Nodes (22): DEFAULT_MAX_CODE_CANDIDATES, GATE_VERSION, gates, MAX_CODE_CANDIDATES, metadata, scanners, metadata, HERE (+14 more)
 
 ### Community 340 - "React View Transitions"
 Cohesion: 0.07
@@ -1694,8 +1745,8 @@ Cohesion: 0.08
 Nodes (24): Accessibility (WCAG 2.1 AA), ARIA Labels, Avoid the AI Aesthetic, Color, Common Rationalizations, Component Architecture, Component Patterns, Design System Adherence (+16 more)
 
 ### Community 348 - "verify-and-regen.mjs"
-Cohesion: 0.18
-Nodes (22): summarizeClaimResults(), applyQualityFloor(), grade(), gradeRecommendation(), isAccountScope(), roundTo(), scoreActionability(), scoreEvidence() (+14 more)
+Cohesion: 0.17
+Nodes (23): summarizeClaimResults(), applyQualityFloor(), grade(), gradeRecommendation(), isAccountScope(), roundTo(), scoreActionability(), scoreEvidence() (+15 more)
 
 ### Community 349 - "caveman-compress/README.md"
 Cohesion: 0.08
@@ -1704,6 +1755,34 @@ Nodes (22): Before / After, Benchmarks, How It Work, <img src="../../docs/assets
 ### Community 350 - "document.md"
 Cohesion: 0.08
 Nodes (23): Component translation rules, Narrative mapping, Pitfalls, Scan mode (approach C: auto-extract, then confirm descriptive language), Schema, Seed mode, Step 1: Find the design assets, Step 1: Route through new-work's workshop (+15 more)
+
+### Community 351 - "LoginErroCodigo"
+Cohesion: 0.40
+Nodes (4): LoginErroCodigo, EmailNaoEncontrado, None, SenhaIncorreta
+
+### Community 352 - "FavoritoCriarDto"
+Cohesion: 0.40
+Nodes (4): FavoritoCriarDto, ClienteId, LojaId, ProdutoId
+
+### Community 353 - "PreferenciaClienteCriarDto"
+Cohesion: 0.40
+Nodes (4): PreferenciaClienteCriarDto, Chave, ClienteId, Valor
+
+### Community 354 - "RelatorioPesquisaTermoDto"
+Cohesion: 0.40
+Nodes (4): RelatorioPesquisaTermoDto, Quantidade, Termo, UltimaPesquisa
+
+### Community 355 - "build-minutes-fanout.mjs"
+Cohesion: 0.67
+Nodes (3): gate(), metadata, unique()
+
+### Community 356 - "cold-start.mjs"
+Cohesion: 0.67
+Nodes (3): extractColdStarts(), gate(), metadata
+
+### Community 357 - "isr-overrevalidation.mjs"
+Cohesion: 0.67
+Nodes (3): extractRows(), gate(), metadata
 
 ### Community 358 - "handleManualEditActivity"
 Cohesion: 0.19
@@ -1721,13 +1800,13 @@ Nodes (22): Assess Onboarding Needs, Context Over Ceremony, Contextual Help, Des
 Cohesion: 0.09
 Nodes (20): caveman, Example output, How to invoke, See also, What it does, 1. Answer first, 2. Kill ceremony, 3. Short word (+12 more)
 
-### Community 362 - "ref_node_fs"
-Cohesion: 0.08
-Nodes (22): alive(), Browser, findChrome(), Page, sleep(), sweepProfiles(), args, go() (+14 more)
+### Community 362 - "cdp.mjs"
+Cohesion: 0.16
+Nodes (6): alive(), Browser, findChrome(), Page, sleep(), sweepProfiles()
 
 ### Community 363 - "scripts/deep-dive.mjs"
-Cohesion: 0.17
-Nodes (17): escapeODataString(), mergeIntoEvidence(), odataEq(), SCANNER_KINDS, simplify(), SPEC_GENERATORS, specsForCandidate(), readProjectJson() (+9 more)
+Cohesion: 0.16
+Nodes (18): escapeODataString(), mergeIntoEvidence(), odataEq(), SCANNER_KINDS, simplify(), SPEC_GENERATORS, specsForCandidate(), getTeamInfo() (+10 more)
 
 ### Community 364 - "Operate mode depth (and Read notes)"
 Cohesion: 0.10
@@ -1736,6 +1815,10 @@ Nodes (18): Craft floor, Refuse, Verify, Constraints, Failure modes, Flow, $impe
 ### Community 365 - "The Toolkit"
 Cohesion: 0.10
 Nodes (20): Animate complex properties, Assess What "Extraordinary" Means Here, For data-heavy interfaces, For functional UI, For performance-critical UI, For visual/marketing surfaces, Implement with Discipline, Interact with the device (+12 more)
+
+### Community 366 - "middleware-heavy.mjs"
+Cohesion: 0.67
+Nodes (3): gate(), metadata, sumRows()
 
 ### Community 367 - "Step 2: Choose a Deploy Method"
 Cohesion: 0.10
@@ -1749,13 +1832,17 @@ Nodes (19): averageRgb01(), captureAndEmit(), captureElementFromRenderedAncestor
 Cohesion: 0.16
 Nodes (15): createLiveBrowserDomHelpers(), activeElementDeep(), cloneWithoutChrome(), copyTextViaSelection(), cssId(), liveUiRoot(), makeFrozenAnchor(), raiseHitModal() (+7 more)
 
-### Community 370 - "queries.mjs"
-Cohesion: 0.18
-Nodes (11): Data collection, Error states and fallbacks, Real JSON shapes, Table of contents, The `signals.json` shape, `vercel api /v9/projects/<id>` / `?teamId=<orgId>`, `vercel contract --format json`, `vercel metrics <id> --filter "<bad>"` (+3 more)
+### Community 370 - "Data collection"
+Cohesion: 0.17
+Nodes (13): inferPlan(), Data collection, Error states and fallbacks, Per-signal source matrix, Real JSON shapes, Table of contents, The `signals.json` shape, `vercel api /v9/projects/<id>` / `?teamId=<orgId>` (+5 more)
 
 ### Community 371 - "route-normalize.mjs"
-Cohesion: 0.19
-Nodes (20): canonicalRefOf(), enrichRecFromCandidates(), candidateKey(), canonicalizeBranchPrefix(), canonicalizeRoute(), decodeSegmentToken(), dedupeCandidates(), firstRouteSegment() (+12 more)
+Cohesion: 0.21
+Nodes (18): candidateKey(), canonicalizeBranchPrefix(), canonicalizeRoute(), decodeSegmentToken(), dedupeCandidates(), firstRouteSegment(), isBase64FlagState(), isDynamicPlaceholder() (+10 more)
+
+### Community 372 - "observability-events-attribution.mjs"
+Cohesion: 0.67
+Nodes (3): gate(), metadata, sumBilled()
 
 ### Community 373 - "Rules"
 Cohesion: 0.10
@@ -1810,8 +1897,8 @@ Cohesion: 0.12
 Nodes (16): 1.1 Avoid Boolean Prop Proliferation, 1.2 Use Compound Components, 1. Component Architecture, 2.1 Decouple State Management from UI, 2.2 Define Generic Context Interfaces for Dependency Injection, 2.3 Lift State into Provider Components, 2. State Management, 3.1 Create Explicit Component Variants (+8 more)
 
 ### Community 386 - "display-labels.mjs"
-Cohesion: 0.12
-Nodes (25): buildBudgetSummary(), buildChatPreview(), buildExactChatMessage(), buildOptions(), buildPrintCheck(), buildQuestionPayload(), buildQuestionText(), renderBudgetSummaryMarkdown() (+17 more)
+Cohesion: 0.15
+Nodes (20): formatCandidateLine(), formatKind(), formatNumberLike(), formatPublicText(), formatRoute(), formatSignal(), formatSignalPart(), formatSignalValue() (+12 more)
 
 ### Community 387 - "observation-safety.mjs"
 Cohesion: 0.31
@@ -1826,8 +1913,8 @@ Cohesion: 0.23
 Nodes (16): annotateCodebaseScan(), annotateFinding(), assertObject(), bestRouteSummary(), buildRouteMetricIndex(), exists(), formatRouteSignal(), hasTraffic() (+8 more)
 
 ### Community 390 - "scripts/render-report.mjs"
-Cohesion: 0.19
-Nodes (20): hasUnsupportedCacheLifeCdnText(), buildFinalReportMessage(), extractCoverageLine(), stripDetailsLink(), buildDebugArtifact(), candidateFamily(), candidateMatchesRef(), candidateTarget() (+12 more)
+Cohesion: 0.23
+Nodes (17): hasUnsupportedCacheLifeCdnText(), buildDebugArtifact(), candidateFamily(), candidateMatchesRef(), candidateTarget(), coerceOptionalString(), flattenObservations(), HARD_REGEN_TRIGGERS (+9 more)
 
 ### Community 391 - "Testing CLAUDE.md Skills Documentation"
 Cohesion: 0.12
@@ -1870,8 +1957,8 @@ Cohesion: 0.12
 Nodes (16): Bulletproofing Against Rationalization, Code Examples, Common Rationalizations for Skipping Testing, Directory Structure, Discovery Workflow, Flowcharts, Match the Form to the Failure, Overview (+8 more)
 
 ### Community 401 - "createPresencaCiclo"
-Cohesion: 0.24
-Nodes (14): Elements and Size for LCP, Heuristics to Exclude Non-Contentful Elements, How is an Element's Size Determined?, What Elements are Considered?, createPresencaCiclo(), agendarFechar(), cancelarFecharAdiado(), deveEstarAberto() (+6 more)
+Cohesion: 0.26
+Nodes (13): Elements and Size for LCP, Heuristics to Exclude Non-Contentful Elements, How is an Element's Size Determined?, What Elements are Considered?, createPresencaCiclo(), agendarFechar(), cancelarFecharAdiado(), deveEstarAberto() (+5 more)
 
 ### Community 402 - "Finishing a Development Branch"
 Cohesion: 0.13
@@ -1925,6 +2012,10 @@ Nodes (14): 1. Decide what is already true, 2. Ask what will change the work, 3.
 Cohesion: 0.14
 Nodes (13): Animation Performance, Assess Performance Issues, Core Web Vitals Optimization, Cumulative Layout Shift (CLS < 0.1), Interaction to Next Paint (INP < 200ms), Largest Contentful Paint (LCP < 2.5s), Loading Performance, Network Optimization (+5 more)
 
+### Community 415 - "middleware-broad-matcher.mjs"
+Cohesion: 0.67
+Nodes (3): isApplicable(), metadata, scan()
+
 ### Community 416 - "Patterns and Guidelines"
 Cohesion: 0.14
 Nodes (14): Animation Timing, Card Expand/Collapse with `startTransition`, Composing with Activity, Cross-Fade Without Remount, Exclude Elements with `useOptimistic`, Isolate Elements from Parent Animations, Layout Displacement Morph, Patterns and Guidelines (+6 more)
@@ -1957,9 +2048,9 @@ Nodes (12): Error: `Could not find DevToolsActivePort`, Other Common Errors, Ste
 Cohesion: 0.15
 Nodes (9): Address "Spirit vs Letter" Arguments, Build Rationalization Table, Bulletproofing Skills Against Rationalization, Bulletproofing Skills Against Rationalization, Close Every Loophole Explicitly, Create Red Flags List, Update SDO for Violation Symptoms, Flowchart Usage (+1 more)
 
-### Community 424 - "LlmInterpretacaoResultado"
-Cohesion: 0.06
-Nodes (32): ILlmRouterService, LlmInterpretacaoResultado, Categoria, DistanciaMaxKm, Intencao, ItensBusca, LojaReferenciaTermo, LojaTermo (+24 more)
+### Community 424 - "missing-cache-headers.mjs"
+Cohesion: 0.67
+Nodes (3): isApplicable(), metadata, scan()
 
 ### Community 425 - "Caveman Compress"
 Cohesion: 0.17
@@ -1972,6 +2063,10 @@ Nodes (11): 1. What the study measured, 2. The roles, 3. Proportion, 4. Surfaces
 ### Community 427 - "Scroll scenes"
 Cohesion: 0.17
 Nodes (11): 1. What a scene is, 2. Putting a scene on a page, 3. Filling it, 4. Fitting it to the page, 5. The phone, reduced motion, no script, 6. Checking it, 7. Rules for scenes, 8. When no scene in the library fits (+3 more)
+
+### Community 428 - "AlterarSenhaDto"
+Cohesion: 0.50
+Nodes (3): AlterarSenhaDto, NovaSenha, SenhaAtual
 
 ### Community 429 - "reference/critique.md"
 Cohesion: 0.17
@@ -1993,13 +2088,13 @@ Nodes (10): Applying the reasoning elsewhere, Exact-address lookup: a measured, 
 Cohesion: 0.17
 Nodes (12): Cost framing is magnitude, never precise, Doctrine, Four-check first-pass (Enterprise), Out of scope, Performance citations cite observed data, Rule 1: Observability before investigation, Rule 2: Deterministic gate before every sub-agent investigation, Rule 3: Candidate-bound investigation scope (+4 more)
 
-### Community 434 - "handleRequest"
-Cohesion: 0.22
-Nodes (11): bootstrapPage(), getNewestScreen(), handleRequest(), isAuthorized(), isFullDocument(), isRegularFileInsideContentDir(), parseCookies(), pathnameOf() (+3 more)
+### Community 434 - "LocalizacaoDto"
+Cohesion: 0.50
+Nodes (3): LocalizacaoDto, Latitude, Longitude
 
-### Community 435 - "startServer"
-Cohesion: 0.22
-Nodes (9): broadcast(), computeAcceptKey(), decodeFrame(), encodeFrame(), handleMessage(), handleUpgrade(), isAllowedWebSocketOrigin(), startServer() (+1 more)
+### Community 435 - "IdEncodingSettings"
+Cohesion: 0.67
+Nodes (3): IdEncodingSettings, Alphabet, MinLength
 
 ### Community 436 - "Workflow Patterns"
 Cohesion: 0.18
@@ -2097,10 +2192,6 @@ Nodes (10): 9.1 Measuring View Dimensions, 9.2 Modern React Native Styling Patte
 Cohesion: 0.20
 Nodes (10): Avoid deeply nested references, Naming conventions, Pattern 1: High-level guide with references, Pattern 2: Domain-specific organization, Pattern 3: Conditional details, Progressive disclosure patterns, Skill structure, Structure longer reference files with table of contents (+2 more)
 
-### Community 462 - "maybeOpenBrowser"
-Cohesion: 0.22
-Nodes (8): browserLauncherForPlatform(), chmodOwnerOnly(), companionUrl(), generateToken(), initialToken(), maybeOpenBrowser(), onListen(), urlHostForHttp()
-
 ### Community 463 - "Workflow Patterns"
 Cohesion: 0.22
 Nodes (8): Before interacting with a page, Core Concepts, Efficient data retrieval, Parallel execution, Testing an extension, Tool selection, Troubleshooting, Workflow Patterns
@@ -2165,10 +2256,6 @@ Nodes (7): Extract Flow, Step 1: Discover the Design System, Step 2: Identify Pa
 Cohesion: 0.25
 Nodes (8): Cadence, Confirm and stop, Phase 1: Discovery interview, Phase 2: Resolve the design direction, Phase 3: Write the brief, Round 1: purpose, people, and outcome, Round 2: material, behavior, and boundaries, Shape
 
-### Community 482 - "rate-limit.mjs"
-Cohesion: 0.36
-Nodes (7): apply(), collectText(), matchConcurrency(), matchProviders(), metadata, PROVIDER_LIMITS, PROVIDER_RE
-
 ### Community 483 - "docs-library.json"
 Cohesion: 0.25
 Nodes (7): applicableFrameworksSyntax, lastVerified, ruleSkillRefs, $schema, schemaVersion, urls, version
@@ -2228,10 +2315,6 @@ Nodes (6): Checks, Entry Atomicity, Impeccable Manual Edit Applier, Input Contra
 ### Community 499 - "live-browser-ignores.js"
 Cohesion: 0.52
 Nodes (6): globToRegex(), matchesScope(), normalizeIgnoreRule(), normalizeIgnoreValue(), pageCandidates(), resolveDetectIgnores()
-
-### Community 500 - "Code Reviewer Prompt Template"
-Cohesion: 0.29
-Nodes (7): Assessment, Code Reviewer Prompt Template, Important, Issues, Minor, Recommendations, Strengths
 
 ### Community 501 - "Connection and task recovery"
 Cohesion: 0.29
@@ -2293,10 +2376,6 @@ Nodes (5): After approval: the comp becomes a spec, Generate three compositional
 Cohesion: 0.33
 Nodes (5): 1. Think Before Coding, 2. Simplicity First, 3. Surgical Changes, 4. Goal-Driven Execution, Karpathy Guidelines
 
-### Community 521 - "Requesting Code Review"
-Cohesion: 0.33
-Nodes (6): Common Rationalizations, Example, How to Request, Red Flags, Requesting Code Review, When to Request Review
-
 ### Community 522 - "JavaScript and Electron application artifacts"
 Cohesion: 0.33
 Nodes (6): Inventory route candidates without returning the application graph, JavaScript and Electron application artifacts, Read a module without repeating analysis, Recover an oversized display, Reusing application Evidence, Trace only the remaining question
@@ -2349,10 +2428,6 @@ Nodes (5): Prefer Native Header Options Over Custom Components, Stack Navigation
 Cohesion: 0.33
 Nodes (5): Installation, React View Transitions Skill, Resources, Skill Structure, What This Skill Covers
 
-### Community 538 - "renderBranding"
-Cohesion: 0.40
-Nodes (5): brandMarkup(), escapeHtmlText(), renderBranding(), waitingPage(), wrapInFrame()
-
 ### Community 539 - "kinds"
 Cohesion: 0.40
 Nodes (5): note, screens, styles, kinds, analytics
@@ -2368,10 +2443,6 @@ Nodes (5): 4.1 Width and gutters, 4.2 One left edge, one right edge, 4.3 The tit
 ### Community 542 - "6. Charts"
 Cohesion: 0.40
 Nodes (5): 6.1 Which chart for which question, 6.2 One question, one series, 6.3 Axes and gridlines, 6.4 Marks, 6. Charts
-
-### Community 543 - "The Task Loop"
-Cohesion: 0.40
-Nodes (5): 1. Take the task, 2. Work the steps, 3. The completion contract, 4. Complete the task, The Task Loop
 
 ### Community 544 - "interface"
 Cohesion: 0.40
@@ -2597,10 +2668,6 @@ Nodes (5): Discipline-Enforcing Skills (rules/requirements), Pattern Skills (men
 Cohesion: 0.40
 Nodes (5): GREEN: Write Minimal Skill, Micro-Test Wording Before Full Scenarios, RED-GREEN-REFACTOR for Skills, RED: Write Failing Test (Baseline), REFACTOR: Close Loopholes
 
-### Community 602 - "FavoritoCriarDto"
-Cohesion: 0.40
-Nodes (4): FavoritoCriarDto, ClienteId, LojaId, ProdutoId
-
 ### Community 603 - "Largest Contentful Paint (LCP) Breakdown"
 Cohesion: 0.50
 Nodes (3): Largest Contentful Paint (LCP) Breakdown, The Four Subparts of LCP, Why the Breakdown Matters
@@ -2742,24 +2809,24 @@ Cohesion: 0.67
 Nodes (3): Technical notes, Token budgets, YAML frontmatter requirements
 
 ## Knowledge Gaps
-- **993 isolated node(s):** `Cliente`, `ClienteId`, `Loja`, `LojaId`, `Mensagens` (+988 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4757 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **177 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **994 isolated node(s):** `RFC-6455`, `ProdutoId`, `Nome`, `ImagemUrl`, `LojaId` (+989 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4723 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **166 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `parseValidSession()` connect `AuthContext.js` to `leafletMapHtml.js`?**
-  _High betweenness centrality (0.099) - this node is a cross-community bridge._
-- **What connects `Cliente`, `ClienteId`, `Loja` to the rest of the system?**
-  _993 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `Decisões Recentes` connect `useAuth` to `MotorIA`, `IActionResult`, `Como rodar o Preço Certo`, `ConversaRespostaDto`?**
+  _High betweenness centrality (0.098) - this node is a cross-community bridge._
+- **What connects `RFC-6455`, `ProdutoId`, `Nome` to the rest of the system?**
+  _994 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Guid` be split into smaller, more focused modules?**
-  _Cohesion score 0.03499153430621624 - nodes in this community are weakly interconnected._
-- **Why does `Decisões Recentes` connect `Estado do Projeto — Preço Certo` to `AuthContext.js`, `Loja`, `CancellationToken`, `ConversaRespostaDto`?**
+  _Cohesion score 0.03854511100614077 - nodes in this community are weakly interconnected._
+- **Why does `setAppMode()` connect `useAuth` to `AuthContext.js`, `SearchScreen.js`?**
   _High betweenness centrality (0.097) - this node is a cross-community bridge._
 - **Should `live-browser.js` be split into smaller, more focused modules?**
   _Cohesion score 0.027874902874902876 - nodes in this community are weakly interconnected._
-- **Why does `setAppMode()` connect `AuthContext.js` to `SearchScreen.js`, `Estado do Projeto — Preço Certo`, `CustomTabBar.js`, `useAuth`?**
+- **Why does `AuthProvider()` connect `AuthContext.js` to `package.json`, `navigation/index.js`, `useAuth`?**
   _High betweenness centrality (0.097) - this node is a cross-community bridge._
 - **Should `api.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.08531073446327683 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06037000973709834 - nodes in this community are weakly interconnected._

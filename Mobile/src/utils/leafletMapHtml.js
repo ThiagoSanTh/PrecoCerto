@@ -866,6 +866,7 @@ export function buildLojasMapHtml(dadosMapa) {
         .replace(/'/g, '&#39;');
     }
 
+    // Barras invertidas dobradas para preservar a regex literal no HTML gerado e bloquear esquemas/atributos inseguros.
     function safeImgUrl(url) {
       if (typeof url !== 'string') return null;
       var trimmed = url.trim();
