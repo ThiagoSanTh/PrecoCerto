@@ -50,6 +50,13 @@ Sempre que um bug ou comportamento incorreto for corrigido, registrar nesta seÃ
 - **Teste Automatizado:** `BackEnd/Pc.Servico.Tests/MotorIA/MotorRecomendacaoContextualPr01Tests.cs`, `Mobile/src/utils/__tests__/pr01SemAssistenteNavegacao.test.mjs`, `Mobile/src/navigation/__tests__/linking.test.mjs` e `Mobile/e2e/pr01-sem-assistente.spec.mjs`.
 - **MÃ³dulo/Arquivo Afetado:** `BackEnd/Pc.Servico/Implementacoes/MotorIA/MotorRecomendacaoContextual.cs`, `BackEnd/Pc.Servico/Interfaces/MotorIA/IMotorIA.cs`, `Mobile/src/navigation/*`, `Mobile/src/components/CustomTabBar.js`, `Mobile/src/components/ui/AuthSplitLayout.js`, `Mobile/src/screens/store/MerchantDashboardScreen.js`, `Mobile/src/screens/user/ProfileScreen.js`.
 
+### 5.3. Desalinhamento da fÃ³rmula de pontuaÃ§Ã£o com a equaÃ§Ã£o multicritÃ©rio da SeÃ§Ã£o 4.5.4 do PFC (PR 02)
+- **DescriÃ§Ã£o do Bug:** `MotorPontuacaoIA` no BackEnd usava normalizaÃ§Ã£o min-max invertida (0..1, maior = melhor) e `insights.js` no Mobile ordenava apenas por preÃ§o bruto ou distÃ¢ncia bruta, divergindo da equaÃ§Ã£o oficial do PFC 4.5.4 `S = (P * wp) + (D * fc * wd)` (menor `S` = melhor posiÃ§Ã£o).
+- **CenÃ¡rio de Falha:** Para Oferta A (`P=50.00, D=4.0 km`) e Oferta B (`P=54.00, D=0.8 km`), o sistema nÃ£o produzia os scores exatos do PFC (CenÃ¡rio 1 EstÃ¡vel/Baixa: `A=36.20` 1Âº, `B=38.04` 2Âº; CenÃ¡rio 2 Chuva/Alta: `B=17.32` 1Âº, `A=20.60` 2Âº) nem isolava estritamente ofertas ativas, com estoque positivo e do mesmo produto.
+- **Regra AntirrecorrÃªncia:** Todo cÃ¡lculo de recomendaÃ§Ã£o contextual (BackEnd e Mobile) deve aplicar `S = (P * wp) + (D * fc * wd)` com aritmÃ©tica decimal exata (2 casas), `wp/wd` por urgÃªncia (`baixa: 0.7/0.3`, `alta: 0.3/0.7`), `fc` por clima (`estÃ¡vel: 1.0`, `chuva: 2.0`), distÃ¢ncia Haversine (`R=6371 km`, sem distÃ¢ncia artificial quando coordenadas ausentes/invÃ¡lidas), elegibilidade estrita (`Disponivel`, `Preco > 0`, `QuantidadeEstoque > 0`), isolamento de ofertas do mesmo produto e ordenaÃ§Ã£o crescente pelo menor `S`.
+- **Teste Automatizado:** `BackEnd/Pc.Servico.Tests/MotorIA/MotorRecomendacaoPfc454Tests.cs` e `Mobile/src/utils/__tests__/motorRecomendacaoPfc454.test.mjs`.
+- **MÃ³dulo/Arquivo Afetado:** `BackEnd/Pc.Servico/Implementacoes/MotorIA/MotorPontuacaoIA.cs`, `BackEnd/Pc.Servico/Implementacoes/MotorIA/MotorRecomendacaoContextual.cs`, `BackEnd/Pc.Servico/Implementacoes/ClimaWmo.cs`, `Mobile/src/utils/insights.js`, `Mobile/src/utils/geo.js`, `Mobile/src/screens/catalog/SearchScreen.js`.
+
 
 ## 6. CritÃ©rios de Aceite de PR
 - CÃ³digo implementado e escopo estrito respeitado.

@@ -1,11 +1,12 @@
 const RAIO_TERRA_KM = 6371;
 
-function coordenadaValida(lat, lng) {
+export function coordenadaValida(lat, lng) {
   const nLat = Number(lat);
   const nLng = Number(lng);
   if (!Number.isFinite(nLat) || !Number.isFinite(nLng)) return false;
   if (lat == null || lng == null || lat === '' || lng === '') return false;
   if (nLat === 0 && nLng === 0) return false;
+  if (nLat < -90 || nLat > 90 || nLng < -180 || nLng > 180) return false;
   return true;
 }
 

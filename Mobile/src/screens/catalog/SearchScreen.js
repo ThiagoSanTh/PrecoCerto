@@ -58,6 +58,7 @@ import { montarUrlRotaGoogleMaps } from '../../utils/geo';
 import {
   calcularEconomiaBusca,
   enriquecerEOrdenarResultadosBusca,
+  obterFatorClimatico,
 } from '../../utils/insights';
 import { fonts, inputFontSize, radii, shadows, tabularNums } from '../../theme';
 
@@ -82,7 +83,8 @@ export default function SearchScreen() {
   const [lojas, setLojas] = useState([]);
   const [localizacaoCliente, setLocalizacaoCliente] = useState(null);
   const [modoVisualizacao, setModoVisualizacao] = useState(MODO_LISTA);
-  const [ordenarPor, setOrdenarPor] = useState('preco');
+  const [ordenarPor, setOrdenarPor] = useState('contextual');
+  const [urgencia, setUrgencia] = useState('baixa');
   const [apenasPromocao, setApenasPromocao] = useState(false);
   const [mostrarFiltros, setMostrarFiltros] = useState(false);
   const [searchFocused, setSearchFocused] = useState(false);
@@ -360,6 +362,8 @@ export default function SearchScreen() {
       enriquecerEOrdenarResultadosBusca(produtos, lojas, coordsClima, {
         ordenarPor,
         apenasPromocao,
+        urgencia,
+        clima: clima.data,
       }),
     [produtos, lojas, coordsClima, ordenarPor, apenasPromocao]
   );
@@ -619,7 +623,9 @@ export default function SearchScreen() {
   }, [clima.data]);
 
   function alternarOrdenacao() {
-    setOrdenarPor((prev) => (prev === 'preco' ? 'distancia' : 'preco'));
+    setOrdenarPor((prev) =>
+      prev === 'contextual' ? 'preco' : prev === 'preco' ? 'distancia' : 'contextual'
+    );
   }
 
   function renderResultCard({ item }) {

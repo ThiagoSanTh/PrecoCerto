@@ -48,10 +48,14 @@ namespace Pc.Servico.Modelos.MotorIA
         public string? NomeLoja { get; set; }
         public decimal? Preco { get; set; }
         public decimal? DistanciaKm { get; set; }
+        public decimal? LatitudeLoja { get; set; }
+        public decimal? LongitudeLoja { get; set; }
+        public int? QuantidadeEstoque { get; set; }
         public bool EmPromocao { get; set; }
         public bool Disponivel { get; set; } = true;
         public double? MediaAvaliacao { get; set; }
         public int QuantidadeAvaliacoes { get; set; }
+        public decimal ScoreContextual { get; set; }
         public double Score { get; set; }
         public CriteriosNormalizadosIA Criterios { get; set; } = new();
         public List<string> Motivos { get; set; } = new();
@@ -103,6 +107,7 @@ namespace Pc.Servico.Modelos.MotorIA
         public string ProvedorLlm { get; set; } = "Deterministico";
 
         public bool? Chuva { get; set; }
+        public int? CodigoClimaWmo { get; set; }
         public string? ClimaDescricao { get; set; }
         public bool ClimaDisponivel { get; set; }
 

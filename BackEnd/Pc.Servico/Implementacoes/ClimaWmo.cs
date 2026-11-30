@@ -24,6 +24,15 @@ namespace Pc.Servico.Implementacoes
             };
         }
 
+        /// <summary>
+        /// Indica se o código WMO representa chuva, garoa ou tempestade (fc = 2.0 na Seção 4.5.4 do PFC).
+        /// </summary>
+        public static bool EhChuva(int? codigo) =>
+            codigo is 51 or 53 or 55 or 56 or 57
+                   or 61 or 63 or 65 or 66 or 67
+                   or 80 or 81 or 82
+                   or 95 or 96 or 99;
+
         public static string? UfBrasil(string? admin1)
         {
             if (string.IsNullOrWhiteSpace(admin1))
