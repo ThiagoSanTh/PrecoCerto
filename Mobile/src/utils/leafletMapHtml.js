@@ -1,6 +1,7 @@
 import {
   formatarPrecoBrl,
   inicialPlaceholder,
+  temCoordenadasValidas,
   COORDENADAS_SAQUAREMA,
   SAQUAREMA_CENTER,
   SAQUAREMA_ZOOM,
@@ -109,27 +110,27 @@ export function agruparLojasPorEndereco(lojas) {
 }
 
 export function prepararDadosMapaLeaflet(localizacaoCliente, produtos) {
-  const marcadores = (produtos || []).map((p) => {
-    const nome = nomeProduto(p);
-    return {
-      id: p.id,
-      lat: Number(p.latitude),
-      lng: Number(p.longitude),
-      nome,
-      preco: formatarPrecoBrl(p.preco),
-      loja: p.lojaNomeFantasia || '',
-      endereco: [p.logradouro, p.cidade].filter(Boolean).join(' — '),
-      imagemUrl: sanitizeHttpImageUrl(p.imagemUrl),
-      inicial: inicialPlaceholder(nome),
-    };
-  });
+  const marcadores = (produtos || [])
+    .filter(temCoordenadasValidas)
+    .map((p) => {
+      const nome = nomeProduto(p);
+      return {
+        id: p.id,
+        lat: Number(p.latitude),
+        lng: Number(p.longitude),
+        nome,
+        preco: formatarPrecoBrl(p.preco),
+        loja: p.lojaNomeFantasia || '',
+        endereco: [p.logradouro, p.cidade].filter(Boolean).join(' — '),
+        imagemUrl: sanitizeHttpImageUrl(p.imagemUrl),
+        inicial: inicialPlaceholder(nome),
+      };
+    });
 
   const pontos = marcadores.map((m) => [m.lat, m.lng]);
+  const clienteValido = temCoordenadasValidas(localizacaoCliente);
 
-  if (
-    localizacaoCliente?.latitude != null &&
-    localizacaoCliente?.longitude != null
-  ) {
+  if (clienteValido) {
     pontos.push([
       Number(localizacaoCliente.latitude),
       Number(localizacaoCliente.longitude),
@@ -139,7 +140,11 @@ export function prepararDadosMapaLeaflet(localizacaoCliente, produtos) {
   let view = { center: SAQUAREMA_CENTER, zoom: SAQUAREMA_ZOOM, bounds: null };
 
   if (pontos.length === 1) {
-    view = { center: pontos[0], zoom: 14, bounds: null };
+    const zoomUnico =
+      clienteValido && Number.isFinite(Number(localizacaoCliente?.zoom))
+        ? Number(localizacaoCliente.zoom)
+        : SAQUAREMA_ZOOM;
+    view = { center: pontos[0], zoom: zoomUnico, bounds: null };
   } else if (pontos.length > 1) {
     let minLat = pontos[0][0];
     let maxLat = pontos[0][0];
@@ -153,7 +158,7 @@ export function prepararDadosMapaLeaflet(localizacaoCliente, produtos) {
     });
     view = {
       center: [(minLat + maxLat) / 2, (minLng + maxLng) / 2],
-      zoom: 12,
+      zoom: SAQUAREMA_ZOOM,
       bounds: [
         [minLat, minLng],
         [maxLat, maxLng],
@@ -161,21 +166,26 @@ export function prepararDadosMapaLeaflet(localizacaoCliente, produtos) {
     };
   }
 
-  const cliente =
-    localizacaoCliente?.latitude != null &&
-    localizacaoCliente?.longitude != null
-      ? {
-          lat: Number(localizacaoCliente.latitude),
-          lng: Number(localizacaoCliente.longitude),
-        }
-      : null;
+  const cliente = clienteValido
+    ? {
+        lat: Number(localizacaoCliente.latitude),
+        lng: Number(localizacaoCliente.longitude),
+      }
+    : null;
 
   return { marcadores, cliente, view };
 }
 
 export function buildLeafletMapHtml(dadosMapa) {
+  const base =
+    dadosMapa?.view && Array.isArray(dadosMapa?.marcadores)
+      ? dadosMapa
+      : prepararDadosMapaLeaflet(
+          dadosMapa?.localizacaoCliente ?? dadosMapa?.cliente ?? null,
+          dadosMapa?.produtos ?? dadosMapa?.marcadores ?? []
+        );
   const mapboxToken = dadosMapa?.mapboxToken || MAPBOX_PUBLIC_TOKEN;
-  const payload = safeJsonForScript({ ...dadosMapa, mapboxToken });
+  const payload = safeJsonForScript({ ...base, ...dadosMapa, view: base.view, mapboxToken });
 
   return `<!DOCTYPE html>
 <html>
@@ -423,19 +433,32 @@ export function normalizarLojaParaMapa(loja) {
 export function prepararDadosMapaLojas(localizacaoCliente, lojas) {
   const marcadores = (lojas || []).filter(
     (l) =>
-      Number.isFinite(l.lat) && Number.isFinite(l.lng) && !(l.lat === 0 && l.lng === 0)
+      Number.isFinite(l.lat) &&
+      Number.isFinite(l.lng) &&
+      l.lat >= -90 &&
+      l.lat <= 90 &&
+      l.lng >= -180 &&
+      l.lng <= 180 &&
+      !(l.lat === 0 && l.lng === 0)
   );
 
-  const view = { center: SAQUAREMA_CENTER, zoom: SAQUAREMA_ZOOM, bounds: null };
+  const clienteValido = temCoordenadasValidas(localizacaoCliente);
+  const center = clienteValido
+    ? [Number(localizacaoCliente.latitude), Number(localizacaoCliente.longitude)]
+    : SAQUAREMA_CENTER;
+  const zoom =
+    clienteValido && Number.isFinite(Number(localizacaoCliente?.zoom))
+      ? Number(localizacaoCliente.zoom)
+      : SAQUAREMA_ZOOM;
 
-  const cliente =
-    localizacaoCliente?.latitude != null &&
-    localizacaoCliente?.longitude != null
-      ? {
-          lat: Number(localizacaoCliente.latitude),
-          lng: Number(localizacaoCliente.longitude),
-        }
-      : null;
+  const view = { center, zoom, bounds: null };
+
+  const cliente = clienteValido
+    ? {
+        lat: Number(localizacaoCliente.latitude),
+        lng: Number(localizacaoCliente.longitude),
+      }
+    : null;
 
   return { marcadores, cliente, view };
 }
@@ -456,14 +479,29 @@ export function sanitizarLojasParaHtml(marcadores) {
  * e motor de rotas integrado (OSRM + Polyline em camadas + resumo de trajeto).
  */
 export function buildLojasMapHtml(dadosMapa) {
+  const base =
+    dadosMapa?.view && Array.isArray(dadosMapa?.marcadores)
+      ? dadosMapa
+      : prepararDadosMapaLojas(
+          dadosMapa?.localizacaoCliente ?? dadosMapa?.cliente ?? null,
+          dadosMapa?.marcadores ?? dadosMapa?.lojas ?? []
+        );
   const mapboxToken = dadosMapa?.mapboxToken || MAPBOX_PUBLIC_TOKEN;
-  const marcadores = Array.isArray(dadosMapa?.marcadores) ? dadosMapa.marcadores : [];
+  const marcadores = Array.isArray(base.marcadores) ? base.marcadores : [];
   const grupos = agruparLojasPorEndereco(marcadores).map((g) => ({
     lat: g.lat,
     lng: g.lng,
     ids: g.lojas.map((l) => l.id),
   }));
-  const payload = safeJsonForScript({ ...dadosMapa, mapboxToken, marcadores, grupos });
+  const payload = safeJsonForScript({
+    ...base,
+    ...dadosMapa,
+    view: base.view,
+    cliente: base.cliente,
+    mapboxToken,
+    marcadores,
+    grupos,
+  });
 
   return `<!DOCTYPE html>
 <html>

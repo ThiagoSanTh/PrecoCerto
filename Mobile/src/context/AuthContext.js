@@ -1,7 +1,14 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { atualizarLocalizacao } from '../services/clienteService';
-import { obterLocalizacaoAtual } from '../services/locationService';
+import {
+  solicitarLocalizacaoGps,
+  STATUS_LOCALIZACAO,
+} from '../services/locationService';
+import {
+  obterBairroReferencia,
+  resolverLocalizacaoReferencia,
+  temCoordenadasValidas,
+} from '../utils/mapaUtils';
 import { onAuthFailure } from '../navigation/authIntent';
 import { clearToken, getToken } from '../services/tokenStorage';
 import { tokenInutilizavel } from '../utils/jwtSessao';
@@ -27,6 +34,25 @@ const GPS_THROTTLE_MS = 5 * 60 * 1000;
 
 export { podeUsarModoLoja };
 
+/**
+ * Remove coordenadas pessoais de GPS antes de persistir a sessão em disco (privacidade RF02/RF10).
+ */
+export function sanitizarSessaoParaDisco(sessao) {
+  if (!sessao || typeof sessao !== 'object') return sessao;
+  if (!sessao.perfil || typeof sessao.perfil !== 'object') return sessao;
+  const {
+    latitudeAtual: _lat,
+    longitudeAtual: _lng,
+    latitude: _lat2,
+    longitude: _lng2,
+    ...perfilSemGps
+  } = sessao.perfil;
+  return {
+    ...sessao,
+    perfil: perfilSemGps,
+  };
+}
+
 function aplicarModo(modo, session) {
   const modoFinal = modo === MODO_LOJA && podeUsarModoLoja(session) ? MODO_LOJA : MODO_CLIENTE;
   sincronizarContextoOperacional(modoFinal, session);
@@ -38,6 +64,9 @@ export function AuthProvider({ children }) {
   const [session, setSession] = useState(null);
   const [appMode, setAppModeState] = useState(MODO_CLIENTE);
   const [loading, setLoading] = useState(true);
+  const [userLocation, setUserLocation] = useState(null);
+  const [locationStatus, setLocationStatus] = useState(null);
+  const [locationMessage, setLocationMessage] = useState(null);
   const sessionRef = useRef(null);
   const ultimoGpsSyncEmRef = useRef(0);
 
@@ -66,10 +95,17 @@ export function AuthProvider({ children }) {
       const parsed = token && raw ? parseValidSession(raw) : null;
 
       if (token && parsed) {
-        gravarSessaoEmMemoria(parsed);
+        const sessaoLimpa = sanitizarSessaoParaDisco(parsed);
+        gravarSessaoEmMemoria(sessaoLimpa);
+        if (
+          parsed?.perfil?.latitudeAtual !== undefined ||
+          parsed?.perfil?.longitudeAtual !== undefined
+        ) {
+          await AsyncStorage.setItem(SESSION_KEY, JSON.stringify(sessaoLimpa));
+        }
 
-        const modoValido = resolverModoSalvo(savedMode, parsed);
-        setAppModeState(aplicarModo(modoValido, parsed));
+        const modoValido = resolverModoSalvo(savedMode, sessaoLimpa);
+        setAppModeState(aplicarModo(modoValido, sessaoLimpa));
         if (modoValido !== savedMode) {
           await AsyncStorage.setItem(MODE_KEY, modoValido);
         }
@@ -101,20 +137,21 @@ export function AuthProvider({ children }) {
     if (!isValidSessionObject(novaSessao)) {
       throw new Error('Sessão inválida.');
     }
-    await AsyncStorage.setItem(SESSION_KEY, JSON.stringify(novaSessao));
-    gravarSessaoEmMemoria(novaSessao);
+    const sessaoParaDisco = sanitizarSessaoParaDisco(novaSessao);
+    await AsyncStorage.setItem(SESSION_KEY, JSON.stringify(sessaoParaDisco));
+    gravarSessaoEmMemoria(sessaoParaDisco);
 
     if (modo !== undefined) {
       const modoFinal =
-        modo === MODO_LOJA && podeUsarModoLoja(novaSessao)
+        modo === MODO_LOJA && podeUsarModoLoja(sessaoParaDisco)
           ? MODO_LOJA
           : modo === MODO_CLIENTE
             ? MODO_CLIENTE
-            : modoPadraoParaSessao(novaSessao);
-      setAppModeState(aplicarModo(modoFinal, novaSessao));
+            : modoPadraoParaSessao(sessaoParaDisco);
+      setAppModeState(aplicarModo(modoFinal, sessaoParaDisco));
       await AsyncStorage.setItem(MODE_KEY, modoFinal);
     } else {
-      sincronizarContextoOperacional(appMode, novaSessao);
+      sincronizarContextoOperacional(appMode, sessaoParaDisco);
     }
   }
 
@@ -137,6 +174,9 @@ export function AuthProvider({ children }) {
     await clearToken();
     await AsyncStorage.multiRemove([SESSION_KEY, MODE_KEY]);
     gravarSessaoEmMemoria(null);
+    setUserLocation(null);
+    setLocationStatus(null);
+    setLocationMessage(null);
     setAppModeState(aplicarModo(MODO_CLIENTE, null));
     ultimoGpsSyncEmRef.current = 0;
   }
@@ -148,34 +188,87 @@ export function AuthProvider({ children }) {
     logoutRef.current();
   }), []);
 
-  const sincronizarGpsCliente = useCallback(async (clienteIdOverride = null, { force = false } = {}) => {
+  const selecionarLocalizacaoManual = useCallback((bairroOuCoords) => {
+    if (!bairroOuCoords) {
+      setUserLocation(null);
+      return null;
+    }
+
+    const resolvida = resolverLocalizacaoReferencia({
+      manualLocation: bairroOuCoords,
+      fallbackPadrao: false,
+    });
+
+    if (!resolvida || !temCoordenadasValidas(resolvida)) {
+      return null;
+    }
+
+    setUserLocation(resolvida);
+    setLocationStatus('manual');
+    setLocationMessage(null);
+
+    const id = sessionRef.current?.perfil?.id;
+    if (id) {
+      const sessAtual = sessionRef.current;
+      const novaSessao = aplicarGpsNaSessao(
+        sessAtual,
+        id,
+        resolvida.latitude,
+        resolvida.longitude
+      );
+      if (novaSessao && novaSessao !== sessAtual) {
+        gravarSessaoEmMemoria(novaSessao);
+      }
+    }
+
+    return resolvida;
+  }, []);
+
+  const sincronizarGpsCliente = useCallback(async (clienteIdOverride = null, { force = false, locationProvider } = {}) => {
     const id = clienteIdOverride ?? sessionRef.current?.perfil?.id;
-    if (!id) return null;
 
     const agora = Date.now();
     if (!force && ultimoGpsSyncEmRef.current && agora - ultimoGpsSyncEmRef.current < GPS_THROTTLE_MS) {
+      return userLocation;
+    }
+
+    const resultado = await solicitarLocalizacaoGps({
+      allowCached: true,
+      ...(locationProvider ? { locationProvider } : {}),
+    });
+
+    if (!resultado.ok) {
+      setLocationStatus(resultado.status);
+      setLocationMessage(resultado.mensagem);
       return null;
     }
 
-    try {
-      const { latitude, longitude } = await obterLocalizacaoAtual();
-      await atualizarLocalizacao(id, latitude, longitude);
-      ultimoGpsSyncEmRef.current = Date.now();
+    const { latitude, longitude } = resultado;
+    ultimoGpsSyncEmRef.current = Date.now();
 
+    const locGps = {
+      latitude,
+      longitude,
+      origem: 'gps',
+      bairroId: null,
+      bairroNome: null,
+      label: 'GPS atual',
+    };
+    setUserLocation(locGps);
+    setLocationStatus(STATUS_LOCALIZACAO.GRANTED);
+    setLocationMessage(null);
+
+    // Mantém coordenadas exclusivamente em memória (sem AsyncStorage.setItem nem persistência remota permanente).
+    if (id) {
       const sessAtual = sessionRef.current;
       const novaSessao = aplicarGpsNaSessao(sessAtual, id, latitude, longitude);
       if (novaSessao && novaSessao !== sessAtual) {
-        sessionRef.current = novaSessao;
-        await AsyncStorage.setItem(SESSION_KEY, JSON.stringify(novaSessao));
-        setSession(novaSessao);
+        gravarSessaoEmMemoria(novaSessao);
       }
-
-      return { latitude, longitude };
-    } catch (error) {
-      console.warn('GPS:', error.message);
-      return null;
     }
-  }, []);
+
+    return locGps;
+  }, [userLocation]);
 
   const temModoLoja = podeUsarModoLoja(session);
   const emModoLoja = resolverEmModoLoja(appMode, session);
@@ -190,6 +283,11 @@ export function AuthProvider({ children }) {
         emModoLoja,
         emModoCliente,
         temModoLoja,
+        userLocation,
+        locationStatus,
+        locationMessage,
+        selecionarLocalizacaoManual,
+        obterBairroReferencia,
         setAppMode,
         salvarSessao,
         atualizarPerfilSessao,

@@ -1650,15 +1650,15 @@
     "semantic_hash": ""
   },
   "BackEnd/Pc.Servico.Tests/MotorIA/MotorIAEvolucaoTests.cs": {
-    "mtime": 1794778971.6848104,
-    "seen": 1795999422.2315638,
-    "ast_hash": "6adc84619ac80a3fd37717e50f9cc020",
+    "mtime": 1796076300.3891582,
+    "seen": 1796080814.8657517,
+    "ast_hash": "ccadc546508ab08ea45ba8ae1044a77c",
     "semantic_hash": ""
   },
   "BackEnd/Pc.Servico.Tests/MotorIA/MotorIATests.cs": {
-    "mtime": 1794791285.9079528,
-    "seen": 1795999422.2315648,
-    "ast_hash": "b39f8e07214044b40819a825591cd464",
+    "mtime": 1796078730.8892274,
+    "seen": 1796080814.8657553,
+    "ast_hash": "3762bd69b08ee3e4ac4a78f5af095f13",
     "semantic_hash": ""
   },
   "BackEnd/Pc.Servico.Tests/MotorIA/SessaoChatRepositorioTests.cs": {
@@ -1692,9 +1692,9 @@
     "semantic_hash": ""
   },
   "BackEnd/Pc.Servico.Tests/SecurityHardeningTests.cs": {
-    "mtime": 1795742186.836175,
-    "seen": 1795999422.2315707,
-    "ast_hash": "082a4ae09852337fa6c3e169cb887490",
+    "mtime": 1796077703.3610153,
+    "seen": 1796080814.8667245,
+    "ast_hash": "89748b2730a974243a6f5dbfd9ca03f7",
     "semantic_hash": ""
   },
   "BackEnd/Pc.Servico.Tests/WeatherControllerTests.cs": {
@@ -1776,9 +1776,9 @@
     "semantic_hash": ""
   },
   "BackEnd/Pc.Servico/Implementacoes/ClimaWmo.cs": {
-    "mtime": 1792020084.0,
-    "seen": 1795999422.2315855,
-    "ast_hash": "b88e004958f718166a17beda9d29f125",
+    "mtime": 1796078670.2900329,
+    "seen": 1796080814.8698235,
+    "ast_hash": "c0d7651d895d88e5b6f3e94b288be366",
     "semantic_hash": ""
   },
   "BackEnd/Pc.Servico/Implementacoes/ConsultaCnpjServico.cs": {
@@ -1872,21 +1872,15 @@
     "semantic_hash": ""
   },
   "BackEnd/Pc.Servico/Implementacoes/MotorIA/MotorIA.cs": {
-    "mtime": 1794791260.675801,
-    "seen": 1795999422.2316022,
-    "ast_hash": "32db43eb127af7c52526593fafc36141",
+    "mtime": 1796078730.8620226,
+    "seen": 1796080814.8730085,
+    "ast_hash": "52e0045ac0bcc34cbc14d1df7b48d76f",
     "semantic_hash": ""
   },
   "BackEnd/Pc.Servico/Implementacoes/MotorIA/MotorPontuacaoIA.cs": {
-    "mtime": 1794778896.4789667,
-    "seen": 1795999422.2316031,
-    "ast_hash": "b9296d8497ee8127e2fb2d3635359366",
-    "semantic_hash": ""
-  },
-  "BackEnd/Pc.Servico/Implementacoes/MotorIA/MotorRecomendacaoIA.cs": {
-    "mtime": 1794778893.8106065,
-    "seen": 1795999422.2316043,
-    "ast_hash": "0485aea51326d22de016e9df6f828ae3",
+    "mtime": 1796078695.1274555,
+    "seen": 1796080814.873011,
+    "ast_hash": "0b0820332215e455ca072ab35cc34acc",
     "semantic_hash": ""
   },
   "BackEnd/Pc.Servico/Implementacoes/MotorIA/MotorRegrasIA.cs": {
@@ -2172,9 +2166,9 @@
     "semantic_hash": ""
   },
   "BackEnd/Pc.Servico/Interfaces/MotorIA/IMotorIA.cs": {
-    "mtime": 1792020084.0,
-    "seen": 1795999422.2316566,
-    "ast_hash": "0b14edd847119daec6b0b29b8976a58f",
+    "mtime": 1796076300.328341,
+    "seen": 1796080814.882858,
+    "ast_hash": "bf3b22c30df560a5ff17ebca200fdcd6",
     "semantic_hash": ""
   },
   "BackEnd/Pc.Servico/Interfaces/MotorIA/IValidadorRespostaIA.cs": {
@@ -2202,9 +2196,9 @@
     "semantic_hash": ""
   },
   "BackEnd/Pc.Servico/Modelos/MotorIA/ContextoIA.cs": {
-    "mtime": 1794791197.687024,
-    "seen": 1795999422.2316613,
-    "ast_hash": "5b3278173fe42b897c8c70386cb386e0",
+    "mtime": 1796078670.2704558,
+    "seen": 1796080814.8841302,
+    "ast_hash": "3f735cebdf449e2584683c9ac1bcb532",
     "semantic_hash": ""
   },
   "BackEnd/Pc.Servico/Modelos/MotorIA/LlmSettings.cs": {
@@ -2694,9 +2688,9 @@
     "semantic_hash": ""
   },
   "BackEnd/Pc.WebApi/Program.cs": {
-    "mtime": 1795742060.9049187,
-    "seen": 1795999422.231753,
-    "ast_hash": "178960737f45f8bd4e723d1e4ce73d36",
+    "mtime": 1796076300.3706353,
+    "seen": 1796080814.9021254,
+    "ast_hash": "5e1dfc8fc60a814c51a9ee076ef12cf9",
     "semantic_hash": ""
   },
   "BackEnd/Pc.WebApi/Properties/launchSettings.json": {
@@ -2838,9 +2832,9 @@
     "semantic_hash": ""
   },
   "Mobile/src/components/CustomTabBar.js": {
-    "mtime": 1795742170.1556025,
-    "seen": 1795999422.2317765,
-    "ast_hash": "2e9891d56fd29e5450015491cad1b887",
+    "mtime": 1796076343.4770322,
+    "seen": 1796080814.9072063,
+    "ast_hash": "bcd2487c33a1361687ab2cfd1ff4cf25",
     "semantic_hash": ""
   },
   "Mobile/src/components/LeafletMapFrame.js": {
@@ -2850,15 +2844,15 @@
     "semantic_hash": ""
   },
   "Mobile/src/components/LojasMapView.js": {
-    "mtime": 1795737328.4673407,
-    "seen": 1795999422.2317789,
-    "ast_hash": "b4085a8131bf98ee2676eb6280b22f8e",
+    "mtime": 1796079736.762379,
+    "seen": 1796080814.9073896,
+    "ast_hash": "6ec8c8786831d4008c4bea6186d8cc9e",
     "semantic_hash": ""
   },
   "Mobile/src/components/LojasMapView.web.js": {
-    "mtime": 1795739157.9629004,
-    "seen": 1795999422.2317798,
-    "ast_hash": "10cbb97be5398e3fdc0415913c727bff",
+    "mtime": 1796079736.8471727,
+    "seen": 1796080814.907392,
+    "ast_hash": "70a90c70a8f17bb6fd65745945fe187d",
     "semantic_hash": ""
   },
   "Mobile/src/components/StoreLocationMapView.js": {
@@ -2994,9 +2988,9 @@
     "semantic_hash": ""
   },
   "Mobile/src/components/ui/AuthSplitLayout.js": {
-    "mtime": 1795742171.491722,
-    "seen": 1795999422.2318034,
-    "ast_hash": "a69432f30f343e9a6fef19bc71469914",
+    "mtime": 1796076355.4695437,
+    "seen": 1796080814.9123487,
+    "ast_hash": "9c0bd8321d68b31689e3fff2ab553949",
     "semantic_hash": ""
   },
   "Mobile/src/components/ui/DesignPrimitives.js": {
@@ -3006,9 +3000,9 @@
     "semantic_hash": ""
   },
   "Mobile/src/context/AuthContext.js": {
-    "mtime": 1795742060.9175496,
-    "seen": 1795999422.231805,
-    "ast_hash": "d212e3e1636cb3859596854302814b9c",
+    "mtime": 1796079863.1990206,
+    "seen": 1796080814.9125373,
+    "ast_hash": "fa0d6eb0ad3e38a68982260e091a5c6d",
     "semantic_hash": ""
   },
   "Mobile/src/context/ChatBadgeContext.js": {
@@ -3054,9 +3048,9 @@
     "semantic_hash": ""
   },
   "Mobile/src/navigation/__tests__/linking.test.mjs": {
-    "mtime": 1795999306.9311392,
-    "seen": 1795999422.2318134,
-    "ast_hash": "f5bf27218e7a2fd91f947bd3614afb26",
+    "mtime": 1796077439.071129,
+    "seen": 1796080814.9143827,
+    "ast_hash": "66920e07e6ae0d4918b51c5781af9a2f",
     "semantic_hash": ""
   },
   "Mobile/src/navigation/authGate.js": {
@@ -3090,9 +3084,9 @@
     "semantic_hash": ""
   },
   "Mobile/src/navigation/linking.js": {
-    "mtime": 1795999306.9311392,
-    "seen": 1795999422.2318196,
-    "ast_hash": "3baf687cad32369df07322cfbadfed16",
+    "mtime": 1796076355.4965603,
+    "seen": 1796080814.9154909,
+    "ast_hash": "4ab1bdfcb990b83e0e75e5056f1793d8",
     "semantic_hash": ""
   },
   "Mobile/src/navigation/mensagensStack.routes.js": {
@@ -3108,15 +3102,15 @@
     "semantic_hash": ""
   },
   "Mobile/src/navigation/tabStore.routes.js": {
-    "mtime": 1793318869.8976378,
-    "seen": 1795999422.2318225,
-    "ast_hash": "b3f4b9f707e1ff182df172248e149510",
+    "mtime": 1796076314.0132127,
+    "seen": 1796080814.915849,
+    "ast_hash": "d469b271f97c5008dc64235fb2ce7e6b",
     "semantic_hash": ""
   },
   "Mobile/src/navigation/tabUser.routes.js": {
-    "mtime": 1793318868.6670182,
-    "seen": 1795999422.2318237,
-    "ast_hash": "b4e292a00418c1f693f0e9d771c08172",
+    "mtime": 1796076313.98797,
+    "seen": 1796080814.9158518,
+    "ast_hash": "e9b73f80484812eb87f0acd75d14b7e5",
     "semantic_hash": ""
   },
   "Mobile/src/screens/auth/ForgotPasswordScreen.js": {
@@ -3150,9 +3144,9 @@
     "semantic_hash": ""
   },
   "Mobile/src/screens/catalog/SearchScreen.js": {
-    "mtime": 1795742175.7997673,
-    "seen": 1795999422.2318292,
-    "ast_hash": "3f200bf8497aabc7d5837d4b13afb471",
+    "mtime": 1796079980.1900144,
+    "seen": 1796080814.9171183,
+    "ast_hash": "87b138bda5ac5c7d08d720a843ca6e39",
     "semantic_hash": ""
   },
   "Mobile/src/screens/catalog/StoreCatalogScreen.js": {
@@ -3180,9 +3174,9 @@
     "semantic_hash": ""
   },
   "Mobile/src/screens/store/MerchantDashboardScreen.js": {
-    "mtime": 1795737165.9477317,
-    "seen": 1795999422.2318344,
-    "ast_hash": "911035b83f3d18353edd3bc7904cfda4",
+    "mtime": 1796076304.232974,
+    "seen": 1796080814.9182992,
+    "ast_hash": "da92635e00f1a17fc9b017f302a9ab98",
     "semantic_hash": ""
   },
   "Mobile/src/screens/store/ProductsScreen.js": {
@@ -3204,9 +3198,9 @@
     "semantic_hash": ""
   },
   "Mobile/src/screens/user/AiChatScreen.js": {
-    "mtime": 1795742137.2019124,
-    "seen": 1795999422.231838,
-    "ast_hash": "b55aeb40c54788e797f9f44e2481f5af",
+    "mtime": 1796076369.0051334,
+    "seen": 1796080814.9191077,
+    "ast_hash": "183bad37b1964ca9e76d22e9e8a91083",
     "semantic_hash": ""
   },
   "Mobile/src/screens/user/ChangePasswordScreen.js": {
@@ -3252,9 +3246,9 @@
     "semantic_hash": ""
   },
   "Mobile/src/screens/user/ProfileScreen.js": {
-    "mtime": 1795742060.9319904,
-    "seen": 1795999422.2318459,
-    "ast_hash": "6f62867a7ffe7bdce61d920bcc53e097",
+    "mtime": 1796076362.2048345,
+    "seen": 1796080814.9203634,
+    "ast_hash": "7d4160f63f7ad58dca153db1c0f3f3d1",
     "semantic_hash": ""
   },
   "Mobile/src/services/__tests__/apiAccess.test.mjs": {
@@ -3360,9 +3354,9 @@
     "semantic_hash": ""
   },
   "Mobile/src/services/locationService.js": {
-    "mtime": 1792020084.0,
-    "seen": 1795999422.2318633,
-    "ast_hash": "9945f720d6b89e642d5e5eb624fcab99",
+    "mtime": 1796080130.3097582,
+    "seen": 1796080814.9244342,
+    "ast_hash": "8b5ffbad8983db9531208dc6ab931988",
     "semantic_hash": ""
   },
   "Mobile/src/services/lojaService.js": {
@@ -3528,15 +3522,15 @@
     "semantic_hash": ""
   },
   "Mobile/src/utils/geo.js": {
-    "mtime": 1793672186.6221159,
-    "seen": 1795999422.231891,
-    "ast_hash": "0229732aefed77daa080f90ffdbc6994",
+    "mtime": 1796078648.3184404,
+    "seen": 1796080814.9303365,
+    "ast_hash": "a693c2703bbb7f24c20e4852639ea2f2",
     "semantic_hash": ""
   },
   "Mobile/src/utils/insights.js": {
-    "mtime": 1793672193.5597565,
-    "seen": 1795999422.2318919,
-    "ast_hash": "b6e42f90840bc759a33e20c897435844",
+    "mtime": 1796078726.1271477,
+    "seen": 1796080814.930339,
+    "ast_hash": "df0e611e0c54f0ebeea55e5b7e1ddacc",
     "semantic_hash": ""
   },
   "Mobile/src/utils/jwtSessao.js": {
@@ -3546,9 +3540,9 @@
     "semantic_hash": ""
   },
   "Mobile/src/utils/leafletMapHtml.js": {
-    "mtime": 1795999306.9366472,
-    "seen": 1795999422.231894,
-    "ast_hash": "08ac19c5c8acd2445d0416cfc425bc02",
+    "mtime": 1796080163.2517047,
+    "seen": 1796080814.9305263,
+    "ast_hash": "c1190ee5d1e749a5a63d566e4223aeb0",
     "semantic_hash": ""
   },
   "Mobile/src/utils/mapaPinUtils.js": {
@@ -3558,9 +3552,9 @@
     "semantic_hash": ""
   },
   "Mobile/src/utils/mapaUtils.js": {
-    "mtime": 1792020084.0,
-    "seen": 1795999422.231896,
-    "ast_hash": "f6ae86391ecefa1294529f6f5f0cf47a",
+    "mtime": 1796079777.317415,
+    "seen": 1796080814.9307873,
+    "ast_hash": "31294a4d65c1f897b6d9ca98382c9e87",
     "semantic_hash": ""
   },
   "Mobile/src/utils/modoUsuario.js": {
@@ -6054,9 +6048,9 @@
     "semantic_hash": ""
   },
   "BackEnd/docs/MotorIA-v2.md": {
-    "mtime": 1792020084.0,
-    "seen": 1795999422.2323408,
-    "ast_hash": "508a30c5b076586b4adfe0ff071bc734",
+    "mtime": 1796076300.419255,
+    "seen": 1796080815.023318,
+    "ast_hash": "5331e51daf04aed0207772292cc6e97a",
     "semantic_hash": ""
   },
   "BackEnd/scripts/README.md": {
@@ -6135,6 +6129,54 @@
     "mtime": 1792020084.0,
     "seen": 1795999422.2323868,
     "ast_hash": "98dffb776c0b1d91e175cf33bc38e7e8",
+    "semantic_hash": ""
+  },
+  "BackEnd/Pc.Servico.Tests/MotorIA/MotorRecomendacaoContextualPr01Tests.cs": {
+    "mtime": 1796077703.3950183,
+    "seen": 1796080814.8657577,
+    "ast_hash": "da4cf1c475aee5ecaabd1ba50831a393",
+    "semantic_hash": ""
+  },
+  "BackEnd/Pc.Servico.Tests/MotorIA/MotorRecomendacaoPfc454Tests.cs": {
+    "mtime": 1796078898.330901,
+    "seen": 1796080814.8657594,
+    "ast_hash": "4751622a516d876b6b0deb4ef6ed3a02",
+    "semantic_hash": ""
+  },
+  "BackEnd/Pc.Servico/Implementacoes/MotorIA/MotorRecomendacaoContextual.cs": {
+    "mtime": 1796078769.7572434,
+    "seen": 1796080814.8730133,
+    "ast_hash": "c97227e95c0b7d0542c17161ffc8b7c3",
+    "semantic_hash": ""
+  },
+  "Mobile/e2e/pr01-sem-assistente.spec.mjs": {
+    "mtime": 1796077628.3034303,
+    "seen": 1796080814.9060915,
+    "ast_hash": "b6c61e55f1c57e47da80848398571f9a",
+    "semantic_hash": ""
+  },
+  "Mobile/src/utils/__tests__/geolocalizacaoFallbackPr03.test.mjs": {
+    "mtime": 1796080073.659607,
+    "seen": 1796080814.927905,
+    "ast_hash": "c13a1e5f734202d0ed95e0be5241c6e9",
+    "semantic_hash": ""
+  },
+  "Mobile/src/utils/__tests__/motorRecomendacaoPfc454.test.mjs": {
+    "mtime": 1796078939.9654028,
+    "seen": 1796080814.9284558,
+    "ast_hash": "b2a272533526253ba4333b74299154b6",
+    "semantic_hash": ""
+  },
+  "Mobile/src/utils/__tests__/pr01SemAssistenteNavegacao.test.mjs": {
+    "mtime": 1796077594.6998549,
+    "seen": 1796080814.928632,
+    "ast_hash": "37c698d06699e7cf4272bd32778cff7b",
+    "semantic_hash": ""
+  },
+  ".agents/rules/rules.md": {
+    "mtime": 1796080222.9867215,
+    "seen": 1796080814.933018,
+    "ast_hash": "a7aa722e1f12c26bf5a2db1927640997",
     "semantic_hash": ""
   },
   "Mobile/package-lock.json": {
