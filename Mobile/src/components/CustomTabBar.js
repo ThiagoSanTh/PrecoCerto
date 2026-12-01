@@ -20,7 +20,6 @@ import { fonts, radii, shadows } from '../theme';
 
 const ICONS = {
   Buscar: 'search',
-  IA: 'sparkles',
   Favoritos: 'heart',
   Histórico: 'time',
   Mensagens: 'chatbubble-ellipses',
@@ -31,11 +30,10 @@ const ICONS = {
   Conta: 'person',
 };
 
-const MOBILE_USER_ROUTES = new Set(['Buscar', 'IA', 'Favoritos', 'Mensagens', 'Perfil']);
-const MOBILE_STORE_ROUTES = new Set(['Painel', 'Produtos', 'IA', 'Mensagens', 'Conta']);
+const MOBILE_USER_ROUTES = new Set(['Buscar', 'Favoritos', 'Mensagens', 'Perfil']);
+const MOBILE_STORE_ROUTES = new Set(['Painel', 'Produtos', 'Mensagens', 'Conta']);
 const HIDDEN_MOBILE_NESTED_ROUTES = new Set(['Chat', 'ProductDetail', 'StoreCatalog']);
 const ABAS_COM_SESSAO = new Set([
-  'IA',
   'Favoritos',
   'Histórico',
   'Mensagens',
@@ -65,12 +63,8 @@ function retomarAcao(navigation, action) {
     return;
   }
 
-  const name = action.name || (action.type === 'ia' ? 'IA' : null);
+  const name = action.name === 'IA' || action.type === 'ia' ? 'AiChat' : action.name;
   if (!name) return;
-  if (name === 'IA' || name === 'AiChat') {
-    navigation.navigate('IA');
-    return;
-  }
   if (name === 'Mensagens' || name === 'ConversasLista') {
     navigation.navigate('Mensagens');
     return;
@@ -218,7 +212,6 @@ export default function CustomTabBar({ state, descriptors, navigation, badgeCoun
   if (useSidebarNav) {
     const clienteCrossLinks = [
       { key: 'c-buscar', route: 'Buscar', label: 'Buscar', icon: 'search' },
-      { key: 'c-ia', route: 'IA', label: 'Assistente IA', icon: 'sparkles', badge: 'Novo' },
       { key: 'c-fav', route: 'Favoritos', label: 'Favoritos', icon: 'heart' },
       { key: 'c-hist', route: 'Histórico', label: 'Histórico', icon: 'time' },
     ];
@@ -263,7 +256,6 @@ export default function CustomTabBar({ state, descriptors, navigation, badgeCoun
               const label = options.tabBarLabel ?? options.title ?? route.name;
               const iconName = ICONS[route.name] || 'ellipse';
               let badgeText = null;
-              if (route.name === 'IA') badgeText = 'Novo';
               if (route.name === 'Mensagens' && badgeCount > 0) {
                 badgeText = badgeCount > 99 ? '99+' : String(badgeCount);
               }
@@ -434,7 +426,6 @@ export default function CustomTabBar({ state, descriptors, navigation, badgeCoun
           const { options } = descriptors[route.key];
           const rawLabel = options.tabBarLabel ?? options.title ?? route.name;
           const shortLabel = String(rawLabel)
-            .replace('Assistente ', '')
             .replace('Meus ', '')
             .replace('Painel ', '');
           const iconName = ICONS[route.name] || 'ellipse';

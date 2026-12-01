@@ -21,7 +21,7 @@ IProdutoServico / IOfertaServico / ILojaServico / IAvaliacaoServico / IClimaServ
         ↓
 IRagConhecimentoIA → IRagServico (opcional)
         ↓
-IMotorRecomendacaoIA → IMotorPontuacaoIA
+IMotorRecomendacaoContextual → IMotorPontuacaoIA   (recomendação multicritério determinística, sem LLM)
         ↓
 IGeradorRespostaIA → ResultadoAnaliseIA
 ```

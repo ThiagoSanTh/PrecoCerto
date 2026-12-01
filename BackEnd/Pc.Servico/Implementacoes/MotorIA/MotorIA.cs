@@ -18,7 +18,7 @@ namespace Pc.Servico.Implementacoes.MotorIA
     {
         private readonly IInterpretadorIA _interpretador;
         private readonly IMotorRegrasIA _regras;
-        private readonly IMotorRecomendacaoIA _recomendacao;
+        private readonly IMotorRecomendacaoContextual _recomendacao;
         private readonly IGeradorRespostaIA _gerador;
         private readonly IRagConhecimentoIA _rag;
         private readonly IProdutoServico _produtos;
@@ -34,7 +34,7 @@ namespace Pc.Servico.Implementacoes.MotorIA
         public MotorIA(
             IInterpretadorIA interpretador,
             IMotorRegrasIA regras,
-            IMotorRecomendacaoIA recomendacao,
+            IMotorRecomendacaoContextual recomendacao,
             IGeradorRespostaIA gerador,
             IRagConhecimentoIA rag,
             IProdutoServico produtos,
@@ -295,11 +295,14 @@ namespace Pc.Servico.Implementacoes.MotorIA
                     (decimal)ctx.Longitude.Value,
                     ct);
                 ctx.ClimaDisponivel = true;
+                ctx.CodigoClimaWmo = clima.Atual.CodigoClima;
                 ctx.ClimaDescricao = clima.Atual.Descricao;
                 ctx.Chuva =
-                    (clima.Atual.Precipitacao ?? 0) > 0
+                    ClimaWmo.EhChuva(clima.Atual.CodigoClima)
+                    || (clima.Atual.Precipitacao ?? 0) > 0
                     || (clima.Atual.ProbabilidadePrecipitacao ?? 0) >= 50
                     || string.Equals(clima.Atual.Icone, "rain", StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(clima.Atual.Icone, "drizzle", StringComparison.OrdinalIgnoreCase)
                     || string.Equals(clima.Atual.Icone, "thunder", StringComparison.OrdinalIgnoreCase);
             }
             catch (Exception ex)
@@ -426,6 +429,9 @@ namespace Pc.Servico.Implementacoes.MotorIA
                                 NomeLoja = o.Loja?.NomeFantasia,
                                 Preco = o.Preco,
                                 DistanciaKm = dist,
+                                LatitudeLoja = o.Loja?.Endereco?.Latitude,
+                                LongitudeLoja = o.Loja?.Endereco?.Longitude,
+                                QuantidadeEstoque = o.QuantidadeEstoque,
                                 EmPromocao = o.EmPromocao,
                                 Disponivel = o.Disponivel,
                                 MediaAvaliacao = av.Qtd > 0 ? av.Media : null,

@@ -16,6 +16,7 @@ using Pc.Dominio.Enums.MotorIA;
 using Pc.Infraestrutura;
 using Pc.Repositorio.Comum;
 using Pc.Repositorio.Implementacoes;
+using Pc.Servico.Implementacoes.MotorIA;
 using Pc.Servico.Interfaces;
 using Pc.Servico.Interfaces.MotorIA;
 using Pc.Servico.Modelos.MotorIA;

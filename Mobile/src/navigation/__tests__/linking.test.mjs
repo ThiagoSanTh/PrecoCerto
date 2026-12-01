@@ -26,9 +26,7 @@ test('a vitrine fica em / e o refresh não cai no 404', () => {
   assert.equal(buscar.name, 'Buscar');
   assert.equal(buscar.state.routes[0].name, 'Search');
   assert.equal(routeName('/Buscar/Search'), 'NotFound');
-  const ia = getStateFromPath('/ia', { screens: linkingScreens });
-  assert.equal(ia.routes.at(-1).name, 'Home');
-  assert.equal(ia.routes.at(-1).state.routes.at(-1).name, 'IA');
+  assert.equal(routeName('/ia'), 'NotFound');
 });
 
 test('caminhos públicos legíveis e aliases', () => {

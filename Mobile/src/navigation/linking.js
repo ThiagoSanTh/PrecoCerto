@@ -26,7 +26,6 @@ export const linkingScreens = {
           StoreCatalog: 'vitrine/catalogo',
         },
       },
-      IA: 'ia',
       Favoritos: 'favoritos',
       Histórico: 'historico',
       // Mensagens usa MensagensStack (lista + conversa ativa), evitando URLs órfãs em /mensagens/ConversasLista.

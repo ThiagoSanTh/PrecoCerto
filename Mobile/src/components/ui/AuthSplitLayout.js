@@ -10,7 +10,7 @@ import { fonts, gradients, radii } from '../../theme';
 
 const FEATURES = [
   { icon: 'location-outline', text: 'Preços das lojas físicas da sua cidade' },
-  { icon: 'sparkles-outline', text: 'Assistente com IA que monta sua lista' },
+  { icon: 'options-outline', text: 'Recomendação por preço, distância e disponibilidade' },
   { icon: 'storefront-outline', text: 'Painel de inteligência para lojistas' },
 ];
 

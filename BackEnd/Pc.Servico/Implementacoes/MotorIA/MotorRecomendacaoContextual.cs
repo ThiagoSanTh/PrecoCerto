@@ -1,14 +1,14 @@
-using Pc.Dominio.Enums.MotorIA;
+﻿using Pc.Dominio.Enums.MotorIA;
 using Pc.Servico.Interfaces.MotorIA;
 using Pc.Servico.Modelos.MotorIA;
 
 namespace Pc.Servico.Implementacoes.MotorIA
 {
-    public class MotorRecomendacaoIA : IMotorRecomendacaoIA
+    public class MotorRecomendacaoContextual : IMotorRecomendacaoContextual
     {
         private readonly IMotorPontuacaoIA _pontuacao;
 
-        public MotorRecomendacaoIA(IMotorPontuacaoIA pontuacao)
+        public MotorRecomendacaoContextual(IMotorPontuacaoIA pontuacao)
         {
             _pontuacao = pontuacao;
         }

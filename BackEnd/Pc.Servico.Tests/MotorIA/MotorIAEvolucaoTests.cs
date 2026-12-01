@@ -33,7 +33,7 @@ namespace Pc.Servico.Tests.MotorIA
                 }
             };
 
-            var decisao = new MotorRecomendacaoIA(new MotorPontuacaoIA()).Recomendar(ctx);
+            var decisao = new MotorRecomendacaoContextual(new MotorPontuacaoIA()).Recomendar(ctx);
 
             Assert.Single(decisao.Ranking);
             Assert.Equal("No Limite", decisao.Ranking[0].Titulo);
@@ -58,7 +58,7 @@ namespace Pc.Servico.Tests.MotorIA
                 }
             };
 
-            var decisao = new MotorRecomendacaoIA(new MotorPontuacaoIA()).Recomendar(ctx);
+            var decisao = new MotorRecomendacaoContextual(new MotorPontuacaoIA()).Recomendar(ctx);
 
             Assert.Single(decisao.Ranking);
             Assert.Equal("Perto", decisao.Ranking[0].Titulo);
@@ -143,7 +143,7 @@ namespace Pc.Servico.Tests.MotorIA
                 new RegraPromocao(),
                 new RegraQualidade()
             });
-            var recomendacao = new MotorRecomendacaoIA(new MotorPontuacaoIA());
+            var recomendacao = new MotorRecomendacaoContextual(new MotorPontuacaoIA());
             var gerador = new GeradorRespostaIA();
 
             return new Pc.Servico.Implementacoes.MotorIA.MotorIA(
