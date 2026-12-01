@@ -108,6 +108,7 @@ namespace Pc.Servico.Modelos.MotorIA
 
         public bool? Chuva { get; set; }
         public int? CodigoClimaWmo { get; set; }
+        public decimal? PrecipitacaoMm { get; set; }
         public string? ClimaDescricao { get; set; }
         public bool ClimaDisponivel { get; set; }
 

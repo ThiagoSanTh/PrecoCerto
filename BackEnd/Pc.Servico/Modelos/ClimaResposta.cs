@@ -37,6 +37,9 @@ namespace Pc.Servico.Modelos
         public string Descricao { get; set; } = string.Empty;
         public string Icone { get; set; } = "cloudy";
         public DateTime? Momento { get; set; }
+        public bool ChuvaDetectada =>
+            Implementacoes.ClimaWmo.DetectarChuva(CodigoClima, Precipitacao, Icone);
+        public decimal FatorClimatico => ChuvaDetectada ? 2.0m : 1.0m;
     }
 
     public class ClimaPrevisao

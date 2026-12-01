@@ -27,10 +27,15 @@ namespace Pc.Servico.Implementacoes.MotorIA
                 ? (PesoPrecoAltaUrgencia, PesoDistanciaAltaUrgencia)
                 : (PesoPrecoBaixaUrgencia, PesoDistanciaBaixaUrgencia);
 
-        public static decimal ObterFatorClimatico(bool? chuva, int? codigoClimaWmo = null) =>
-            (chuva == true || ClimaWmo.EhChuva(codigoClimaWmo))
+        public static decimal ObterFatorClimatico(bool? chuva, int? codigoClimaWmo = null, decimal? precipitacaoMm = null) =>
+            (chuva == true || ClimaWmo.DetectarChuva(codigoClimaWmo, precipitacaoMm))
                 ? FatorClimaChuva
                 : FatorClimaEstavel;
+
+        public static decimal ObterFatorClimatico(ContextoIA? contexto) =>
+            contexto is null
+                ? FatorClimaEstavel
+                : ObterFatorClimatico(contexto.Chuva, contexto.CodigoClimaWmo, contexto.PrecipitacaoMm);
 
         public static bool CoordenadasValidas(decimal? lat, decimal? lon) =>
             lat.HasValue && lon.HasValue
@@ -102,7 +107,7 @@ namespace Pc.Servico.Implementacoes.MotorIA
             var precos = candidatos.Where(c => c.Preco.HasValue).Select(c => c.Preco!.Value).ToList();
             var (precoMin, precoMax) = CalcularLimitesRobusto(precos);
 
-            var chuva = contexto.Chuva == true || ClimaWmo.EhChuva(contexto.CodigoClimaWmo);
+            var chuva = ObterFatorClimatico(contexto) == FatorClimaChuva;
 
             foreach (var c in candidatos)
             {

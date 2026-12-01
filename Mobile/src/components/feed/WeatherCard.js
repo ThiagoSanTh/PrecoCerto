@@ -74,12 +74,20 @@ export default function WeatherCard({
     );
   }
 
-  if ((status === 'erro' || status === 'offline') && !dados) {
+  if (
+    (status === 'erro' ||
+      status === 'erro-http' ||
+      status === 'timeout' ||
+      status === 'cota-excedida' ||
+      status === 'resposta-invalida' ||
+      status === 'offline') &&
+    !dados
+  ) {
     if (compact) return null;
     return (
       <View style={cardStyle}>
         <Text style={[styles.muted, { color: colors.textMuted }]}>
-          {status === 'offline'
+          {status === 'offline' || status === 'timeout' || status === 'cota-excedida'
             ? 'Clima indisponível no momento.'
             : 'Não foi possível atualizar o clima.'}
         </Text>

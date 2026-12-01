@@ -349,10 +349,16 @@ export default function SearchScreen() {
         setClima({
           status: gpsResolvido ? 'sem-localizacao' : 'loading',
           data: null,
+          fatorClimatico: 1.0,
+          chuva: false,
         });
         return undefined;
       }
-      setClima((prev) => (prev.data ? prev : { status: 'loading', data: null }));
+      setClima((prev) =>
+        prev.data
+          ? prev
+          : { status: 'loading', data: null, fatorClimatico: 1.0, chuva: false }
+      );
       obterClima(coordsClima).then((res) => {
         if (climaReqRef.current === req) setClima(res);
       });
@@ -424,9 +430,9 @@ export default function SearchScreen() {
         ordenarPor,
         apenasPromocao,
         urgencia,
-        clima: clima.data,
+        clima,
       }),
-    [produtos, lojas, localizacaoAtiva, ordenarPor, apenasPromocao, urgencia, clima.data]
+    [produtos, lojas, localizacaoAtiva, ordenarPor, apenasPromocao, urgencia, clima]
   );
 
   const economiaInfo = useMemo(

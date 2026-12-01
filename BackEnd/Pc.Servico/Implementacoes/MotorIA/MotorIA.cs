@@ -296,14 +296,11 @@ namespace Pc.Servico.Implementacoes.MotorIA
                     ct);
                 ctx.ClimaDisponivel = true;
                 ctx.CodigoClimaWmo = clima.Atual.CodigoClima;
+                ctx.PrecipitacaoMm = clima.Atual.Precipitacao;
                 ctx.ClimaDescricao = clima.Atual.Descricao;
                 ctx.Chuva =
-                    ClimaWmo.EhChuva(clima.Atual.CodigoClima)
-                    || (clima.Atual.Precipitacao ?? 0) > 0
-                    || (clima.Atual.ProbabilidadePrecipitacao ?? 0) >= 50
-                    || string.Equals(clima.Atual.Icone, "rain", StringComparison.OrdinalIgnoreCase)
-                    || string.Equals(clima.Atual.Icone, "drizzle", StringComparison.OrdinalIgnoreCase)
-                    || string.Equals(clima.Atual.Icone, "thunder", StringComparison.OrdinalIgnoreCase);
+                    clima.Atual.ChuvaDetectada
+                    || (clima.Atual.ProbabilidadePrecipitacao ?? 0) >= 50;
             }
             catch (Exception ex)
             {

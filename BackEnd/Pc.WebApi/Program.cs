@@ -333,7 +333,17 @@ builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
 // ✉️ E-mail (boas-vindas, recuperação de senha)
 builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection(EmailSettings.SectionName));
 builder.Services.Configure<ConsultaCnpjSettings>(builder.Configuration.GetSection(ConsultaCnpjSettings.SectionName));
-builder.Services.Configure<ClimaSettings>(builder.Configuration.GetSection(ClimaSettings.SectionName));
+builder.Services.Configure<ClimaSettings>(options =>
+{
+    builder.Configuration.GetSection(ClimaSettings.SectionName).Bind(options);
+    if (string.IsNullOrWhiteSpace(options.ApiKey))
+    {
+        options.ApiKey = builder.Configuration["Clima:ApiKey"]
+            ?? Environment.GetEnvironmentVariable("CLIMA_API_KEY")
+            ?? Environment.GetEnvironmentVariable("OPENWEATHER_API_KEY")
+            ?? Environment.GetEnvironmentVariable("Clima__ApiKey");
+    }
+});
 builder.Services.Configure<IdEncodingSettings>(builder.Configuration.GetSection(IdEncodingSettings.SectionName));
 builder.Services.Configure<RagSettings>(builder.Configuration.GetSection(RagSettings.SectionName));
 builder.Services.Configure<Pc.Servico.Modelos.MotorIA.LlmSettings>(builder.Configuration.GetSection(Pc.Servico.Modelos.MotorIA.LlmSettings.SectionName));

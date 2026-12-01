@@ -133,15 +133,16 @@ namespace Pc.Servico.Implementacoes
             {
                 dto = await resposta.Content.ReadFromJsonAsync<OpenMeteoForecastDto>(JsonOptions, cancellationToken);
             }
-            catch (JsonException ex)
+            catch (Exception ex) when (ex is JsonException or NotSupportedException)
             {
                 _logger.LogError(ex, "Falha ao interpretar JSON do Open-Meteo.");
-                throw new ClimaIndisponivelException("Resposta de clima inválida.");
+                throw new ClimaIndisponivelException("Resposta de clima inválida.", ex);
             }
 
-            if (dto is null || dto.Error || dto.Current is null)
+            if (dto is null || dto.Error || dto.Current is null
+                || (dto.Current.Temperature2m is null && dto.Current.WeatherCode is null && dto.Current.Precipitation is null))
             {
-                _logger.LogWarning("Open-Meteo sem current. Reason={Reason}", dto?.Reason);
+                _logger.LogWarning("Open-Meteo sem current válido. Reason={Reason}", dto?.Reason);
                 throw new ClimaIndisponivelException("Resposta de clima incompleta.");
             }
 

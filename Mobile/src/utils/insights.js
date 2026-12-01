@@ -10,6 +10,27 @@ function normalizarTexto(str) {
 
 const CODIGOS_WMO_CHUVA = new Set([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99]);
 
+const STATUS_CLIMA_INDISPONIVEL = new Set([
+  'erro',
+  'erro-http',
+  'timeout',
+  'offline',
+  'cota-excedida',
+  'resposta-invalida',
+  'sem-localizacao',
+]);
+
+export function ehCodigoClimaChuva(codigo) {
+  const n = Number(codigo);
+  if (!Number.isFinite(n)) return false;
+  if (CODIGOS_WMO_CHUVA.has(n)) return true;
+  // OpenWeatherMap codes: 200..232 (Thunderstorm), 300..321 (Drizzle), 500..531 (Rain)
+  if ((n >= 200 && n <= 232) || (n >= 300 && n <= 321) || (n >= 500 && n <= 531)) {
+    return true;
+  }
+  return false;
+}
+
 export function obterPesosUrgencia(urgencia = 'baixa') {
   const norm = normalizarTexto(urgencia);
   if (norm === 'alta' || norm === 'urgente' || norm === 'high') {
@@ -23,17 +44,19 @@ export function obterFatorClimatico(clima = 'estavel') {
   if (clima === 1 || clima === 1.0 || clima === false || clima == null) return 1.0;
 
   if (typeof clima === 'number') {
-    return CODIGOS_WMO_CHUVA.has(clima) ? 2.0 : 1.0;
+    return ehCodigoClimaChuva(clima) ? 2.0 : 1.0;
   }
 
   if (typeof clima === 'string') {
     const norm = normalizarTexto(clima);
+    if (STATUS_CLIMA_INDISPONIVEL.has(norm)) return 1.0;
     if (
       norm === 'chuva' ||
       norm === 'chuvoso' ||
       norm === 'rain' ||
       norm === 'drizzle' ||
       norm === 'thunder' ||
+      norm === 'thunderstorm' ||
       norm === 'garoa' ||
       norm === 'tempestade'
     ) {
@@ -43,20 +66,82 @@ export function obterFatorClimatico(clima = 'estavel') {
   }
 
   if (typeof clima === 'object') {
-    if (clima.chovendo === true || clima.chuva === true) return 2.0;
-    if (Number.isFinite(Number(clima.fc)) && (Number(clima.fc) === 1 || Number(clima.fc) === 2)) {
-      return Number(clima.fc);
+    const statusNorm = normalizarTexto(clima.status);
+    if (statusNorm && STATUS_CLIMA_INDISPONIVEL.has(statusNorm)) {
+      return 1.0;
     }
-    const atual = clima.atual ?? clima.Atual ?? clima.data?.atual ?? clima;
-    const codigo = Number(atual?.codigoClima ?? atual?.CodigoClima);
-    if (Number.isFinite(codigo) && CODIGOS_WMO_CHUVA.has(codigo)) return 2.0;
-    const icone = normalizarTexto(atual?.icone ?? atual?.Icone);
-    if (icone === 'rain' || icone === 'drizzle' || icone === 'thunder') return 2.0;
-    const desc = normalizarTexto(atual?.descricao ?? atual?.Descricao ?? clima.condicao);
-    if (desc.includes('chuva') || desc.includes('garoa') || desc.includes('tempestade')) {
+
+    if (clima.chovendo === true || clima.chuva === true || clima.chuvaDetectada === true) {
       return 2.0;
     }
-    const precip = Number(atual?.precipitacao ?? atual?.Precipitacao);
+    const fcDireto = Number(clima.fc ?? clima.fatorClimatico ?? clima.FatorClimatico);
+    if (Number.isFinite(fcDireto) && (fcDireto === 1 || fcDireto === 2)) {
+      return fcDireto;
+    }
+
+    const dados = clima.data && typeof clima.data === 'object' ? clima.data : clima;
+    if (dados.chuvaDetectada === true || dados.ChuvaDetectada === true) return 2.0;
+    const fcDados = Number(dados.fatorClimatico ?? dados.FatorClimatico);
+    if (Number.isFinite(fcDados) && (fcDados === 1 || fcDados === 2)) {
+      return fcDados;
+    }
+
+    const atual = dados.atual ?? dados.Atual ?? dados.current ?? dados;
+    if (atual?.chuvaDetectada === true || atual?.ChuvaDetectada === true) return 2.0;
+    const fcAtual = Number(atual?.fatorClimatico ?? atual?.FatorClimatico);
+    if (Number.isFinite(fcAtual) && (fcAtual === 1 || fcAtual === 2)) {
+      return fcAtual;
+    }
+
+    const codigo =
+      atual?.codigoClima ??
+      atual?.CodigoClima ??
+      atual?.weather_code ??
+      dados?.weather?.[0]?.id ??
+      atual?.weather?.[0]?.id;
+    if (codigo != null && codigo !== '' && ehCodigoClimaChuva(codigo)) return 2.0;
+
+    const icone = normalizarTexto(
+      atual?.icone ??
+        atual?.Icone ??
+        dados?.weather?.[0]?.main ??
+        atual?.weather?.[0]?.main
+    );
+    if (
+      icone === 'rain' ||
+      icone === 'drizzle' ||
+      icone === 'thunder' ||
+      icone === 'thunderstorm'
+    ) {
+      return 2.0;
+    }
+
+    const desc = normalizarTexto(
+      atual?.descricao ??
+        atual?.Descricao ??
+        dados?.weather?.[0]?.description ??
+        clima.condicao
+    );
+    if (
+      desc.includes('chuva') ||
+      desc.includes('garoa') ||
+      desc.includes('tempestade') ||
+      desc.includes('rain') ||
+      desc.includes('drizzle') ||
+      desc.includes('thunder')
+    ) {
+      return 2.0;
+    }
+
+    const precip = Number(
+      atual?.precipitacao ??
+        atual?.Precipitacao ??
+        atual?.precipitation ??
+        dados?.rain?.['1h'] ??
+        dados?.rain?.['3h'] ??
+        atual?.rain?.['1h'] ??
+        atual?.rain?.['3h']
+    );
     if (Number.isFinite(precip) && precip > 0) return 2.0;
   }
 
