@@ -14,5 +14,10 @@ namespace Pc.Servico.Excecoes
             : base(message)
         {
         }
+
+        public ClimaIndisponivelException(string message, Exception innerException)
+            : base(message, innerException)
+        {
+        }
     }
 }

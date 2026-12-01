@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Diagnostics;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging;
@@ -14,6 +15,7 @@ namespace Pc.Servico.Implementacoes
         private readonly IMemoryCache _cache;
         private readonly ClimaSettings _settings;
         private readonly ILogger<ClimaServico> _logger;
+        private readonly ConcurrentDictionary<string, SemaphoreSlim> _locksPorChave = new(StringComparer.Ordinal);
 
         public ClimaServico(
             IClimaProvedor provedor,
@@ -49,57 +51,105 @@ namespace Pc.Servico.Implementacoes
                 }
             }
 
-            _logger.LogInformation("Clima cache miss lat={Lat} lng={Lng}", lat, lng);
-
-            var sw = Stopwatch.StartNew();
+            var semaforo = _locksPorChave.GetOrAdd(chave, _ => new SemaphoreSlim(1, 1));
+            await semaforo.WaitAsync(cancellationToken);
             try
             {
-                var clima = await _provedor.ConsultarAsync(lat, lng, cancellationToken);
-                sw.Stop();
-                _logger.LogInformation(
-                    "Clima provider {Provedor} ok em {Ms}ms lat={Lat} lng={Lng}",
-                    _provedor.Nome,
-                    sw.ElapsedMilliseconds,
-                    lat,
-                    lng);
-
-                clima.Localidade.Latitude = lat;
-                clima.Localidade.Longitude = lng;
-                clima.DeCache = false;
-                clima.Desatualizado = false;
-                clima.ObtidoEm = DateTime.UtcNow;
-
-                Cachear(chave, clima);
-                return clima;
-            }
-            catch (ClimaIndisponivelException ex)
-            {
-                sw.Stop();
-                _logger.LogWarning(
-                    ex,
-                    "Clima provider falhou em {Ms}ms lat={Lat} lng={Lng}",
-                    sw.ElapsedMilliseconds,
-                    lat,
-                    lng);
-
-                if (entrada is not null)
+                if (_cache.TryGetValue(chave, out entrada) && entrada is not null && DateTime.UtcNow <= entrada.FrescoAteUtc)
                 {
-                    _logger.LogInformation("Clima fallback cache stale lat={Lat} lng={Lng}", lat, lng);
-                    return Copiar(entrada.Dados, deCache: true, desatualizado: true);
+                    _logger.LogInformation("Clima cache hit (in-flight dedup) lat={Lat} lng={Lng}", lat, lng);
+                    return Copiar(entrada.Dados, deCache: true, desatualizado: false);
                 }
 
-                throw;
+                _logger.LogInformation("Clima cache miss lat={Lat} lng={Lng}", lat, lng);
+
+                var sw = Stopwatch.StartNew();
+                try
+                {
+                    var clima = await _provedor.ConsultarAsync(lat, lng, cancellationToken);
+                    if (clima?.Atual is null)
+                        throw new ClimaIndisponivelException("Resposta de clima inválida.");
+
+                    sw.Stop();
+                    _logger.LogInformation(
+                        "Clima provider {Provedor} ok em {Ms}ms lat={Lat} lng={Lng}",
+                        _provedor.Nome,
+                        sw.ElapsedMilliseconds,
+                        lat,
+                        lng);
+
+                    clima.Localidade.Latitude = lat;
+                    clima.Localidade.Longitude = lng;
+                    clima.DeCache = false;
+                    clima.Desatualizado = false;
+                    clima.ObtidoEm = DateTime.UtcNow;
+
+                    Cachear(chave, clima);
+                    return clima;
+                }
+                catch (ClimaIndisponivelException ex)
+                {
+                    sw.Stop();
+                    _logger.LogWarning(
+                        ex,
+                        "Clima provider falhou em {Ms}ms lat={Lat} lng={Lng}",
+                        sw.ElapsedMilliseconds,
+                        lat,
+                        lng);
+
+                    if (entrada is not null)
+                    {
+                        _logger.LogInformation("Clima fallback cache stale lat={Lat} lng={Lng}", lat, lng);
+                        return Copiar(entrada.Dados, deCache: true, desatualizado: true);
+                    }
+
+                    throw;
+                }
+                catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+                {
+                    if (entrada is not null)
+                        return Copiar(entrada.Dados, deCache: true, desatualizado: true);
+                    throw new ClimaIndisponivelException("Consulta de clima excedeu o tempo limite.");
+                }
+                catch (Exception ex) when (ex is not OperationCanceledException)
+                {
+                    sw.Stop();
+                    _logger.LogWarning(ex, "Erro inesperado no provedor de clima lat={Lat} lng={Lng}", lat, lng);
+                    if (entrada is not null)
+                        return Copiar(entrada.Dados, deCache: true, desatualizado: true);
+                    throw new ClimaIndisponivelException("Provedor de clima indisponível.", ex);
+                }
             }
-            catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+            finally
             {
-                if (entrada is not null)
-                    return Copiar(entrada.Dados, deCache: true, desatualizado: true);
-                throw new ClimaIndisponivelException("Consulta de clima excedeu o tempo limite.");
+                semaforo.Release();
+            }
+        }
+
+        public async Task<(decimal FatorClimatico, bool Chuva, ClimaResposta? Clima)> ObterFatorClimaticoSeguroAsync(
+            decimal? latitude,
+            decimal? longitude,
+            CancellationToken cancellationToken = default)
+        {
+            if (latitude is null || longitude is null || !CoordenadasValidas(latitude.Value, longitude.Value))
+                return (1.0m, false, null);
+
+            try
+            {
+                var clima = await ObterPorCoordenadasAsync(latitude.Value, longitude.Value, cancellationToken);
+                var chuva = clima?.Atual?.ChuvaDetectada == true;
+                var fc = chuva ? 2.0m : 1.0m;
+                return (fc, chuva, clima);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Clima indisponível; aplicando fator climático neutro fc=1.0.");
+                return (1.0m, false, null);
             }
         }
 
         public static bool CoordenadasValidas(decimal latitude, decimal longitude) =>
-            latitude is >= -90 and <= 90 && longitude is >= -180 and <= 180;
+            latitude is >= -90 and <= 90 && longitude is >= -180 and <= 180 && !(latitude == 0m && longitude == 0m);
 
         public static (decimal Lat, decimal Lng) Normalizar(decimal latitude, decimal longitude, int precisao)
         {

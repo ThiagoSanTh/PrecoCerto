@@ -8,6 +8,11 @@ namespace Pc.Servico.Interfaces
             decimal latitude,
             decimal longitude,
             CancellationToken cancellationToken = default);
+
+        Task<(decimal FatorClimatico, bool Chuva, ClimaResposta? Clima)> ObterFatorClimaticoSeguroAsync(
+            decimal? latitude,
+            decimal? longitude,
+            CancellationToken cancellationToken = default);
     }
 
     /// <summary>

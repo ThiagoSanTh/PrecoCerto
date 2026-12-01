@@ -1704,9 +1704,9 @@
     "semantic_hash": ""
   },
   "BackEnd/Pc.Servico/Excecoes/ClimaIndisponivelException.cs": {
-    "mtime": 1792020084.0,
-    "seen": 1795999422.231573,
-    "ast_hash": "8d2c8ecb9e0f26792a2419855af1c3ad",
+    "mtime": 1796096776.2975965,
+    "seen": 1796096821.190549,
+    "ast_hash": "959439d5dcbda4f09da92b297ed93628",
     "semantic_hash": ""
   },
   "BackEnd/Pc.Servico/Excecoes/CnpjConsultaIndisponivelException.cs": {
@@ -1764,9 +1764,9 @@
     "semantic_hash": ""
   },
   "BackEnd/Pc.Servico/Implementacoes/ClimaServico.cs": {
-    "mtime": 1792020084.0,
-    "seen": 1795999422.2315836,
-    "ast_hash": "619a6857f2847600257889f5bc6e3b1b",
+    "mtime": 1796081185.2001219,
+    "seen": 1796081245.9685218,
+    "ast_hash": "e6ef15cdbc83d8c8da3ff5974529003d",
     "semantic_hash": ""
   },
   "BackEnd/Pc.Servico/Implementacoes/ClimaSettings.cs": {
@@ -1776,9 +1776,9 @@
     "semantic_hash": ""
   },
   "BackEnd/Pc.Servico/Implementacoes/ClimaWmo.cs": {
-    "mtime": 1796078670.2900329,
-    "seen": 1796080814.8698235,
-    "ast_hash": "c0d7651d895d88e5b6f3e94b288be366",
+    "mtime": 1796081134.9431303,
+    "seen": 1796081245.968757,
+    "ast_hash": "dc2df5e8ec57a203da91bcec7666d8a0",
     "semantic_hash": ""
   },
   "BackEnd/Pc.Servico/Implementacoes/ConsultaCnpjServico.cs": {
@@ -1872,15 +1872,15 @@
     "semantic_hash": ""
   },
   "BackEnd/Pc.Servico/Implementacoes/MotorIA/MotorIA.cs": {
-    "mtime": 1796078730.8620226,
-    "seen": 1796080814.8730085,
-    "ast_hash": "52e0045ac0bcc34cbc14d1df7b48d76f",
+    "mtime": 1796081200.9381518,
+    "seen": 1796081245.9721773,
+    "ast_hash": "1b859e1e1439a2c83e0b5df9885c1c4b",
     "semantic_hash": ""
   },
   "BackEnd/Pc.Servico/Implementacoes/MotorIA/MotorPontuacaoIA.cs": {
-    "mtime": 1796078695.1274555,
-    "seen": 1796080814.873011,
-    "ast_hash": "0b0820332215e455ca072ab35cc34acc",
+    "mtime": 1796081149.6131334,
+    "seen": 1796081245.972181,
+    "ast_hash": "e5663e282e89724d6fc055716a3ef151",
     "semantic_hash": ""
   },
   "BackEnd/Pc.Servico/Implementacoes/MotorIA/MotorRegrasIA.cs": {
@@ -1920,9 +1920,9 @@
     "semantic_hash": ""
   },
   "BackEnd/Pc.Servico/Implementacoes/OpenMeteoClimaProvedor.cs": {
-    "mtime": 1792020084.0,
-    "seen": 1795999422.2316117,
-    "ast_hash": "9ef41e6bc753d39e463f0e2b1c5eac5a",
+    "mtime": 1796096776.3498533,
+    "seen": 1796096821.2005851,
+    "ast_hash": "d99751573f679102dbf3c5341499fd78",
     "semantic_hash": ""
   },
   "BackEnd/Pc.Servico/Implementacoes/PreferenciaClienteServico.cs": {
@@ -2034,9 +2034,9 @@
     "semantic_hash": ""
   },
   "BackEnd/Pc.Servico/Interfaces/IClimaServico.cs": {
-    "mtime": 1792020084.0,
-    "seen": 1795999422.2316315,
-    "ast_hash": "d0b3ebb5f63ffd7089467bf1e0826e5e",
+    "mtime": 1796081135.0366845,
+    "seen": 1796081245.9782298,
+    "ast_hash": "742f7b0bb0ed1b2192bb9da78f9bdb67",
     "semantic_hash": ""
   },
   "BackEnd/Pc.Servico/Interfaces/IConsultaCnpjServico.cs": {
@@ -2178,9 +2178,9 @@
     "semantic_hash": ""
   },
   "BackEnd/Pc.Servico/Modelos/ClimaResposta.cs": {
-    "mtime": 1792020084.0,
-    "seen": 1795999422.2316585,
-    "ast_hash": "63538a69894b3b7e65c97c45722414c0",
+    "mtime": 1796081134.998393,
+    "seen": 1796081245.9845676,
+    "ast_hash": "94de6cff32874e6289956604d290adea",
     "semantic_hash": ""
   },
   "BackEnd/Pc.Servico/Modelos/FeedItem.cs": {
@@ -2196,9 +2196,9 @@
     "semantic_hash": ""
   },
   "BackEnd/Pc.Servico/Modelos/MotorIA/ContextoIA.cs": {
-    "mtime": 1796078670.2704558,
-    "seen": 1796080814.8841302,
-    "ast_hash": "3f735cebdf449e2584683c9ac1bcb532",
+    "mtime": 1796081149.528917,
+    "seen": 1796081245.9851172,
+    "ast_hash": "3ce84efe2f1eb7ba0d9384c088bbbdfb",
     "semantic_hash": ""
   },
   "BackEnd/Pc.Servico/Modelos/MotorIA/LlmSettings.cs": {
@@ -2688,9 +2688,9 @@
     "semantic_hash": ""
   },
   "BackEnd/Pc.WebApi/Program.cs": {
-    "mtime": 1796076300.3706353,
-    "seen": 1796080814.9021254,
-    "ast_hash": "5e1dfc8fc60a814c51a9ee076ef12cf9",
+    "mtime": 1796096821.2406883,
+    "seen": 1796097037.7163062,
+    "ast_hash": "57498c5e3694cf192c444a86086510d4",
     "semantic_hash": ""
   },
   "BackEnd/Pc.WebApi/Properties/launchSettings.json": {
@@ -2886,9 +2886,9 @@
     "semantic_hash": ""
   },
   "Mobile/src/components/feed/WeatherCard.js": {
-    "mtime": 1795742060.9104855,
-    "seen": 1795999422.231786,
-    "ast_hash": "5d47597b4008c20bb9d334f134ceff43",
+    "mtime": 1796081209.3429463,
+    "seen": 1796081246.013082,
+    "ast_hash": "3492e85f40f44273860586f0d4f9232e",
     "semantic_hash": ""
   },
   "Mobile/src/components/form/FormButton.js": {
@@ -3144,9 +3144,9 @@
     "semantic_hash": ""
   },
   "Mobile/src/screens/catalog/SearchScreen.js": {
-    "mtime": 1796079980.1900144,
-    "seen": 1796080814.9171183,
-    "ast_hash": "87b138bda5ac5c7d08d720a843ca6e39",
+    "mtime": 1796081209.4635313,
+    "seen": 1796081246.024443,
+    "ast_hash": "88a07f4690412c7d4b2dde325767e22f",
     "semantic_hash": ""
   },
   "Mobile/src/screens/catalog/StoreCatalogScreen.js": {
@@ -3402,9 +3402,9 @@
     "semantic_hash": ""
   },
   "Mobile/src/services/weatherService.js": {
-    "mtime": 1792020084.0,
-    "seen": 1795999422.2318711,
-    "ast_hash": "fe0d24b00f8f7bab7aca27663c602cf3",
+    "mtime": 1796096779.4892464,
+    "seen": 1796096821.269191,
+    "ast_hash": "f6f0c58ccb1465d4c1d0c61214e5956f",
     "semantic_hash": ""
   },
   "Mobile/src/theme/index.js": {
@@ -3528,9 +3528,9 @@
     "semantic_hash": ""
   },
   "Mobile/src/utils/insights.js": {
-    "mtime": 1796078726.1271477,
-    "seen": 1796080814.930339,
-    "ast_hash": "df0e611e0c54f0ebeea55e5b7e1ddacc",
+    "mtime": 1796081128.6627004,
+    "seen": 1796081246.0416174,
+    "ast_hash": "9cd67d064cf818ad66a3a88de2331cc9",
     "semantic_hash": ""
   },
   "Mobile/src/utils/jwtSessao.js": {
@@ -6174,9 +6174,21 @@
     "semantic_hash": ""
   },
   ".agents/rules/rules.md": {
-    "mtime": 1796080222.9867215,
-    "seen": 1796080814.933018,
-    "ast_hash": "a7aa722e1f12c26bf5a2db1927640997",
+    "mtime": 1796097004.097484,
+    "seen": 1796097037.7472496,
+    "ast_hash": "58fa3d2b5d53608a952e7d964f677a06",
+    "semantic_hash": ""
+  },
+  "BackEnd/Pc.Servico.Tests/ClimaIntegracaoPr04Tests.cs": {
+    "mtime": 1796096964.9648452,
+    "seen": 1796097037.6811764,
+    "ast_hash": "e069043a543dc444aff938166b0a1a81",
+    "semantic_hash": ""
+  },
+  "Mobile/src/utils/__tests__/climaIntegracaoPr04.test.mjs": {
+    "mtime": 1796096965.0178227,
+    "seen": 1796097037.740235,
+    "ast_hash": "8d477eb541b89fdc890558ca3e8fab3f",
     "semantic_hash": ""
   },
   "Mobile/package-lock.json": {

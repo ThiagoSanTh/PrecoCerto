@@ -64,6 +64,13 @@ Sempre que um bug ou comportamento incorreto for corrigido, registrar nesta seç
 - **Teste Automatizado:** `Mobile/src/utils/__tests__/geolocalizacaoFallbackPr03.test.mjs`.
 - **Módulo/Arquivo Afetado:** `Mobile/src/services/locationService.js`, `Mobile/src/utils/mapaUtils.js`, `Mobile/src/utils/leafletMapHtml.js`, `Mobile/src/context/AuthContext.js`, `Mobile/src/screens/catalog/SearchScreen.js`, `Mobile/src/components/LojasMapView.js`, `Mobile/src/components/LojasMapView.web.js`.
 
+### 5.5. Resiliência meteorológica, detecção de precipitação e deduplicação de chamadas (PR 04 — RF16)
+- **Descrição do Bug:** A integração meteorológica anterior não detectava chuva por volume de precipitação (`Precipitacao > 0`) ou códigos OpenWeatherMap (`200..232, 300..321, 500..531`), não deduplicava chamadas concorrentes em voo para a mesma coordenada, não classificava explicitamente `timeout`, `cota-excedida` (429), `erro-http` e `resposta-invalida` no Mobile e não possuía método resiliente sem exceção para o motor contextual no BackEnd.
+- **Cenário de Falha:** Timeout, erro HTTP 5xx, limite de cota 429, falha de rede ou payload malformado na consulta climática podiam gerar chamadas repetidas ou propagar exceção sem aplicar explicitamente o fator neutro `fc = 1,0` no ranking contextual.
+- **Regra Antirrecorrência:** A integração meteorológica (BackEnd `ClimaServico`/`ClimaWmo`/`OpenMeteoClimaProvedor` e Mobile `weatherService.js`/`insights.js`) deve ser única (sem duplicar provedores), detectar chuva por código (WMO + OWM) ou `precipitacao > 0` (`fc = 2,0`), aplicar fallback neutro `fc = 1,0` sem bloquear a busca em qualquer indisponibilidade (`timeout`, `429`, `erro-http`, `offline`, `resposta-invalida`), deduplicar requisições concorrentes com cache + cooldown e nunca expor chaves privadas de API no Mobile ou na resposta de `WeatherController`.
+- **Teste Automatizado:** `BackEnd/Pc.Servico.Tests/ClimaIntegracaoPr04Tests.cs` e `Mobile/src/utils/__tests__/climaIntegracaoPr04.test.mjs`.
+- **Módulo/Arquivo Afetado:** `BackEnd/Pc.Servico/Implementacoes/ClimaWmo.cs`, `BackEnd/Pc.Servico/Implementacoes/ClimaServico.cs`, `BackEnd/Pc.Servico/Implementacoes/OpenMeteoClimaProvedor.cs`, `BackEnd/Pc.Servico/Modelos/ClimaResposta.cs`, `BackEnd/Pc.Servico/Implementacoes/MotorIA/MotorPontuacaoIA.cs`, `Mobile/src/services/weatherService.js`, `Mobile/src/utils/insights.js`, `Mobile/src/screens/catalog/SearchScreen.js`, `Mobile/src/components/feed/WeatherCard.js`.
+
 ## 6. Critérios de Aceite de PR
 - Código implementado e escopo estrito respeitado.
 - Testes novos e existentes aprovados com saída/evidência comprovada.
