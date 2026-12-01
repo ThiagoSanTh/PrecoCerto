@@ -626,6 +626,7 @@ export default function SearchScreen() {
         }}
         style={({ hovered }) => [
           styles.resultCard,
+          !useSplitView && styles.resultCardMobile,
           {
             backgroundColor: colors.card,
             borderColor: isSelected
@@ -642,10 +643,11 @@ export default function SearchScreen() {
             },
         ]}
       >
-        <View style={styles.resultRow}>
+        <View style={[styles.resultRow, !useSplitView && styles.resultRowMobile]}>
           <View
             style={[
               styles.storeIconWrap,
+              !useSplitView && styles.storeIconWrapMobile,
               { backgroundColor: colors.surfaceSubtle },
             ]}
           >
@@ -1042,16 +1044,18 @@ export default function SearchScreen() {
   }
 
   function renderSearchHeaderControls({ compactMapMode = false } = {}) {
+    const isCompactMobile = compactMapMode || !useSplitView;
+
     return (
       <View
         style={[
           styles.controlsSection,
-          compactMapMode && styles.controlsSectionCompact,
+          isCompactMobile && styles.controlsSectionCompact,
         ]}
         pointerEvents="box-none"
       >
-        {/* Header Location + Title (oculto no modo mapa compacto) */}
-        {!compactMapMode ? (
+        {/* Header Location + Title (oculto no mobile compacto para priorizar ofertas/mapa) */}
+        {!isCompactMobile ? (
           <View style={styles.headerTop}>
             <View style={{ flex: 1 }}>
               <View style={styles.locationRow}>
@@ -1068,12 +1072,12 @@ export default function SearchScreen() {
           </View>
         ) : null}
 
-        {/* Search Input Row (no modo mapa inclui o sino ao lado direito sem linha morta acima) */}
+        {/* Search Input Row (no mobile compacto inclui o sino ao lado direito sem linha morta acima) */}
         <View style={styles.searchRowWrap} pointerEvents="box-none">
           <View
             style={[
               styles.searchBox,
-              compactMapMode && styles.searchBoxMapOverlay,
+              isCompactMobile && styles.searchBoxMapOverlay,
               {
                 backgroundColor: colors.card,
                 borderColor: searchFocused ? colors.primary : colors.border,
@@ -1089,7 +1093,7 @@ export default function SearchScreen() {
               value={termoBusca}
               onChangeText={setTermoBusca}
               placeholder={
-                compactMapMode
+                isCompactMobile
                   ? 'Buscar produtos ou lojas'
                   : 'Buscar produtos, marcas ou lojas'
               }
@@ -1100,7 +1104,7 @@ export default function SearchScreen() {
               returnKeyType="search"
               style={[
                 styles.searchInput,
-                compactMapMode && styles.searchInputCompact,
+                isCompactMobile && styles.searchInputCompact,
                 { color: colors.text },
                 Platform.OS === 'web' ? { outlineStyle: 'none' } : null,
               ]}
@@ -1120,7 +1124,7 @@ export default function SearchScreen() {
               hitSlop={8}
               style={[
                 styles.filterBtn,
-                compactMapMode && styles.filterBtnCompact,
+                isCompactMobile && styles.filterBtnCompact,
                 {
                   backgroundColor:
                     mostrarFiltros || apenasPromocao ? colors.primary : colors.ink,
@@ -1136,7 +1140,7 @@ export default function SearchScreen() {
               />
             </Pressable>
           </View>
-          {compactMapMode ? renderBellButton(styles.bellBtnMapOverlay) : null}
+          {isCompactMobile ? renderBellButton(styles.bellBtnMapOverlay) : null}
         </View>
 
         {/* Collapsible Filter Panel */}
@@ -1224,8 +1228,8 @@ export default function SearchScreen() {
           </View>
         ) : null}
 
-        {/* Suggestion Chips (retiradas no modo mapa para liberar área visível) */}
-        {!compactMapMode ? (
+        {/* Suggestion Chips (ocultas no mobile para liberar área útil) */}
+        {!isCompactMobile ? (
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
@@ -1277,22 +1281,22 @@ export default function SearchScreen() {
               ]}
               value={modoVisualizacao}
               onChange={setModoVisualizacao}
-              compact={compactMapMode}
+              compact
               style={compactMapMode ? styles.segmentedMapOverlay : undefined}
             />
-            {compactMapMode ? (
-              <View style={styles.mapRightPillsRow} pointerEvents="box-none">
-                <View
-                  style={[
-                    styles.compactMapCountPill,
-                    { backgroundColor: colors.card, borderColor: colors.border },
-                  ]}
-                >
-                  <Text style={[styles.compactMapCount, tabularNums, { color: colors.text }]}>
-                    {produtosEnriquecidos.length}{' '}
-                    {produtosEnriquecidos.length === 1 ? 'oferta' : 'ofertas'}
-                  </Text>
-                </View>
+            <View style={styles.mapRightPillsRow} pointerEvents="box-none">
+              <View
+                style={[
+                  styles.compactMapCountPill,
+                  { backgroundColor: colors.card, borderColor: colors.border },
+                ]}
+              >
+                <Text style={[styles.compactMapCount, tabularNums, { color: colors.text }]}>
+                  {produtosEnriquecidos.length}{' '}
+                  {produtosEnriquecidos.length === 1 ? 'oferta' : 'ofertas'}
+                </Text>
+              </View>
+              {compactMapMode ? (
                 <WeatherCard
                   status={clima.status}
                   dados={clima.data}
@@ -1300,8 +1304,23 @@ export default function SearchScreen() {
                   compact
                   style={styles.weatherInlinePill}
                 />
-              </View>
-            ) : null}
+              ) : (
+                <Pressable
+                  onPress={alternarOrdenacao}
+                  hitSlop={8}
+                  accessibilityRole="button"
+                  accessibilityLabel="Alternar ordenação"
+                  style={[
+                    styles.compactMapCountPill,
+                    { backgroundColor: colors.card, borderColor: colors.border },
+                  ]}
+                >
+                  <Text style={[styles.sortTrigger, { color: colors.primary }]}>
+                    {ordenarPor === 'preco' ? 'Menor preço ▾' : 'Mais perto ▾'}
+                  </Text>
+                </Pressable>
+              )}
+            </View>
           </View>
         ) : null}
 
@@ -1326,8 +1345,8 @@ export default function SearchScreen() {
           </AiBannerCard>
         ) : null}
 
-        {/* Count + Sort Header */}
-        {!compactMapMode ? (
+        {/* Count + Sort Header (desktop split-view; no mobile já está na linha compacta) */}
+        {!isCompactMobile ? (
           <View style={styles.resultsBar}>
             <Text style={[styles.resultsCount, { color: colors.text }]}>
               {produtosEnriquecidos.length}{' '}
@@ -1372,6 +1391,7 @@ export default function SearchScreen() {
           ListHeaderComponent={renderSearchHeaderControls()}
           contentContainerStyle={[
             styles.listContent,
+            !useSplitView && styles.listContentMobile,
             useSplitView && styles.listContentDesktop,
             !useSidebarNav && styles.listContentMobileDock,
           ]}
@@ -1472,6 +1492,11 @@ const styles = StyleSheet.create({
     padding: 16,
     paddingBottom: 32,
     gap: 12,
+  },
+  listContentMobile: {
+    paddingHorizontal: 12,
+    paddingTop: 8,
+    gap: 8,
   },
   listContentDesktop: {
     padding: 22,
@@ -1709,6 +1734,11 @@ const styles = StyleSheet.create({
     padding: 15,
     ...shadows.soft,
   },
+  resultCardMobile: {
+    borderRadius: radii.lg,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+  },
   resultCardSelected: {
     borderWidth: 1.5,
   },
@@ -1717,6 +1747,9 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     gap: 12,
   },
+  resultRowMobile: {
+    gap: 10,
+  },
   storeIconWrap: {
     width: 48,
     height: 48,
@@ -1724,6 +1757,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
+  },
+  storeIconWrapMobile: {
+    width: 42,
+    height: 42,
+    borderRadius: radii.sm,
   },
   productThumb: {
     width: '100%',
@@ -1772,8 +1810,6 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   verDetalhesBtn: {
-    minHeight: 44,
-    minWidth: 44,
     justifyContent: 'center',
   },
   verDetalhesLink: {
