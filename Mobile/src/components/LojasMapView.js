@@ -3,7 +3,8 @@ import { View, Text, Image, Pressable, StyleSheet } from 'react-native';
 import MapView, { Marker, Polyline, UrlTile, PROVIDER_DEFAULT } from 'react-native-maps';
 import { obterLocalizacaoAtual } from '../services/locationService';
 import { normalizarLojaParaMapa } from '../utils/leafletMapHtml';
-import { SAQUAREMA_CENTER } from '../utils/mapaUtils';
+import { COORDENADAS_SAQUAREMA, SAQUAREMA_CENTER, SAQUAREMA_ZOOM } from '../utils/mapaUtils';
+import { coordenadaValida } from '../utils/geo';
 import { colors, radii, shadows, styles as appStyles } from '../theme';
 
 /**
@@ -11,9 +12,10 @@ import { colors, radii, shadows, styles as appStyles } from '../theme';
  * A versão web continua em LojasMapView.web.js (Leaflet).
  * Enquanto o usuário busca, pins com resultado ganham destaque.
  */
-const REGIAO_INICIAL = {
-  latitude: SAQUAREMA_CENTER[0],
-  longitude: SAQUAREMA_CENTER[1],
+export const REGIAO_INICIAL = {
+  latitude: COORDENADAS_SAQUAREMA.latitude,
+  longitude: COORDENADAS_SAQUAREMA.longitude,
+  zoom: SAQUAREMA_ZOOM,
   latitudeDelta: 0.08,
   longitudeDelta: 0.08,
 };
@@ -104,7 +106,12 @@ export default function LojasMapView({
     };
   }, [gpsProprio]);
 
-  const localizacaoCliente = gpsProprio ? localizacaoInterna : localizacaoExterna;
+  const localizacaoBruta = gpsProprio ? localizacaoInterna : localizacaoExterna;
+  const localizacaoCliente =
+    localizacaoBruta &&
+    coordenadaValida(localizacaoBruta.latitude, localizacaoBruta.longitude)
+      ? localizacaoBruta
+      : null;
 
   const lojasNoMapa = useMemo(
     () =>
@@ -194,6 +201,10 @@ export default function LojasMapView({
           provider={PROVIDER_DEFAULT}
           mapType="none"
           initialRegion={REGIAO_INICIAL}
+          scrollEnabled
+          zoomEnabled
+          pitchEnabled
+          rotateEnabled
           showsUserLocation={Boolean(localizacaoCliente)}
           showsMyLocationButton={false}
           toolbarEnabled={false}

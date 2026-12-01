@@ -7,8 +7,16 @@ import {
   normalizarLojaParaMapa,
   prepararDadosMapaLojas,
 } from '../utils/leafletMapHtml';
+import { COORDENADAS_SAQUAREMA, SAQUAREMA_ZOOM } from '../utils/mapaUtils';
+import { coordenadaValida } from '../utils/geo';
 import { parseLojasMapMessage } from '../utils/securityUtils';
 import { colors, radii, styles as appStyles } from '../theme';
+
+export const REGIAO_INICIAL_WEB = {
+  latitude: COORDENADAS_SAQUAREMA.latitude,
+  longitude: COORDENADAS_SAQUAREMA.longitude,
+  zoom: SAQUAREMA_ZOOM,
+};
 
 /**
  * Mapa do feed com lojas.
@@ -59,7 +67,12 @@ export default function LojasMapView({
     };
   }, [gpsProprio]);
 
-  const localizacaoCliente = gpsProprio ? localizacaoInterna : localizacaoExterna;
+  const localizacaoBruta = gpsProprio ? localizacaoInterna : localizacaoExterna;
+  const localizacaoCliente =
+    localizacaoBruta &&
+    coordenadaValida(localizacaoBruta.latitude, localizacaoBruta.longitude)
+      ? localizacaoBruta
+      : null;
 
   const lojasNoMapa = useMemo(
     () =>

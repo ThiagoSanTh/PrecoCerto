@@ -1,4 +1,4 @@
-﻿import {
+import {
   FlatList,
   ActivityIndicator,
   View,
@@ -29,7 +29,11 @@ import {
 import { abrirConversa } from '../../services/chatService';
 import { navegarParaChat } from '../../navigation/chatNavigation';
 import { redirecionarParaCadastro } from '../../navigation/authGate';
-import { obterLocalizacaoAtual } from '../../services/locationService';
+import {
+  solicitarLocalizacaoGps,
+  obterMensagemErroLocalizacao,
+  STATUS_LOCALIZACAO,
+} from '../../services/locationService';
 import { obterClima, normalizarCoordenadasClima } from '../../services/weatherService';
 import { useAuth } from '../../context/AuthContext';
 import {
@@ -53,12 +57,17 @@ import {
   SegmentedControl,
 } from '../../components/ui/DesignPrimitives';
 import { montarMapaBuscaPorLoja } from '../../utils/mapaPinUtils';
-import { COORDENADAS_SAQUAREMA, formatarPrecoBrl } from '../../utils/mapaUtils';
+import {
+  BAIRROS_SAQUAREMA,
+  COORDENADAS_SAQUAREMA,
+  formatarPrecoBrl,
+  obterBairroReferencia,
+  resolverLocalizacaoReferencia,
+} from '../../utils/mapaUtils';
 import { montarUrlRotaGoogleMaps } from '../../utils/geo';
 import {
   calcularEconomiaBusca,
   enriquecerEOrdenarResultadosBusca,
-  obterFatorClimatico,
 } from '../../utils/insights';
 import { fonts, inputFontSize, radii, shadows, tabularNums } from '../../theme';
 
@@ -67,11 +76,11 @@ const DEBOUNCE_HISTORICO_MS = 1200;
 const PAGE_SIZE = 20;
 const MAX_PRODUTOS_POR_PIN = 4;
 const DEFAULT_CHIPS = [
-  'CafÃ©',
+  'Café',
   'Arroz',
   'Leite',
   'Fralda',
-  'RaÃ§Ã£o',
+  'Ração',
   'Limpeza',
 ];
 
@@ -82,6 +91,10 @@ export default function SearchScreen() {
   const [produtos, setProdutos] = useState([]);
   const [lojas, setLojas] = useState([]);
   const [localizacaoCliente, setLocalizacaoCliente] = useState(null);
+  const [localizacaoManual, setLocalizacaoManual] = useState(null);
+  const [statusGps, setStatusGps] = useState(null);
+  const [mensagemGps, setMensagemGps] = useState(null);
+  const [mostrarSeletorBairro, setMostrarSeletorBairro] = useState(false);
   const [modoVisualizacao, setModoVisualizacao] = useState(MODO_LISTA);
   const [ordenarPor, setOrdenarPor] = useState('contextual');
   const [urgencia, setUrgencia] = useState('baixa');
@@ -103,7 +116,15 @@ export default function SearchScreen() {
   const [favoritosIds, setFavoritosIds] = useState(() => new Set());
   const [clima, setClima] = useState({ status: 'loading', data: null });
   const [gpsResolvido, setGpsResolvido] = useState(false);
-  const { session, isCliente, sincronizarGpsCliente } = useAuth();
+  const {
+    session,
+    isCliente,
+    sincronizarGpsCliente,
+    userLocation,
+    locationStatus,
+    locationMessage,
+    selecionarLocalizacaoManual,
+  } = useAuth();
   const { colors } = useTheme();
   const { useSplitView, useSidebarNav } = useLayoutProfile();
 
@@ -152,18 +173,53 @@ export default function SearchScreen() {
 
   const carregarGps = useCallback(async () => {
     try {
-      const coords = await obterLocalizacaoAtual();
-      setLocalizacaoCliente(coords);
-    } catch {
-      const lat = session?.perfil?.latitudeAtual;
-      const lng = session?.perfil?.longitudeAtual;
-      if (lat != null && lng != null) {
-        setLocalizacaoCliente({ latitude: Number(lat), longitude: Number(lng) });
+      const res = await solicitarLocalizacaoGps();
+      if (res.ok && res.coords) {
+        setLocalizacaoCliente({
+          latitude: res.latitude,
+          longitude: res.longitude,
+          origem: 'gps',
+        });
+        setStatusGps(STATUS_LOCALIZACAO.GRANTED);
+        setMensagemGps(null);
+      } else {
+        setLocalizacaoCliente(null);
+        setStatusGps(res.status || STATUS_LOCALIZACAO.UNAVAILABLE);
+        setMensagemGps(
+          res.mensagem || obterMensagemErroLocalizacao(res.status)
+        );
       }
+    } catch {
+      setLocalizacaoCliente(null);
+      setStatusGps(STATUS_LOCALIZACAO.UNAVAILABLE);
+      setMensagemGps(
+        obterMensagemErroLocalizacao(STATUS_LOCALIZACAO.UNAVAILABLE)
+      );
     } finally {
       setGpsResolvido(true);
     }
-  }, [session?.perfil?.latitudeAtual, session?.perfil?.longitudeAtual]);
+  }, []);
+
+  function handleSelecionarBairroManual(bairroOuId) {
+    const bairro = obterBairroReferencia(bairroOuId);
+    if (!bairro) return;
+    const locManual = {
+      ...bairro,
+      origem: 'manual',
+      bairroId: bairro.id,
+      bairroNome: bairro.nome,
+      label: `${bairro.nome}, Saquarema - RJ`,
+    };
+    setLocalizacaoManual(locManual);
+    selecionarLocalizacaoManual?.(locManual);
+    setMostrarSeletorBairro(false);
+  }
+
+  function handleLimparBairroManual() {
+    setLocalizacaoManual(null);
+    selecionarLocalizacaoManual?.(null);
+    carregarGps();
+  }
 
   const carregarFavoritos = useCallback(async () => {
     if (!clienteId) {
@@ -263,22 +319,27 @@ export default function SearchScreen() {
     ])
   );
 
+  const localizacaoAtiva = useMemo(
+    () =>
+      resolverLocalizacaoReferencia({
+        manualLocation:
+          localizacaoManual ||
+          (userLocation?.origem === 'manual' ? userLocation : null),
+        gpsLocation:
+          localizacaoCliente ||
+          (userLocation?.origem === 'gps' ? userLocation : null),
+        fallbackPadrao: false,
+      }),
+    [localizacaoManual, localizacaoCliente, userLocation]
+  );
+
   const coordsClima = useMemo(
     () =>
       normalizarCoordenadasClima(
-        localizacaoCliente?.latitude ??
-          session?.perfil?.latitudeAtual ??
-          COORDENADAS_SAQUAREMA.latitude,
-        localizacaoCliente?.longitude ??
-          session?.perfil?.longitudeAtual ??
-          COORDENADAS_SAQUAREMA.longitude
+        localizacaoAtiva?.latitude ?? COORDENADAS_SAQUAREMA.latitude,
+        localizacaoAtiva?.longitude ?? COORDENADAS_SAQUAREMA.longitude
       ),
-    [
-      localizacaoCliente?.latitude,
-      localizacaoCliente?.longitude,
-      session?.perfil?.latitudeAtual,
-      session?.perfil?.longitudeAtual,
-    ]
+    [localizacaoAtiva?.latitude, localizacaoAtiva?.longitude]
   );
 
   useFocusEffect(
@@ -359,13 +420,13 @@ export default function SearchScreen() {
 
   const produtosEnriquecidos = useMemo(
     () =>
-      enriquecerEOrdenarResultadosBusca(produtos, lojas, coordsClima, {
+      enriquecerEOrdenarResultadosBusca(produtos, lojas, localizacaoAtiva, {
         ordenarPor,
         apenasPromocao,
         urgencia,
         clima: clima.data,
       }),
-    [produtos, lojas, coordsClima, ordenarPor, apenasPromocao]
+    [produtos, lojas, localizacaoAtiva, ordenarPor, apenasPromocao, urgencia, clima.data]
   );
 
   const economiaInfo = useMemo(
@@ -499,13 +560,13 @@ export default function SearchScreen() {
       origemLng: coordsClima?.longitude,
     });
     if (!url) {
-      Alert.alert('Rota', 'EndereÃ§o da loja nÃ£o disponÃ­vel para rota.');
+      Alert.alert('Rota', 'Endereço da loja não disponível para rota.');
       return;
     }
     try {
       await Linking.openURL(url);
     } catch {
-      Alert.alert('Rota', 'NÃ£o foi possÃ­vel abrir o aplicativo de mapas.');
+      Alert.alert('Rota', 'Não foi possível abrir o aplicativo de mapas.');
     }
   }
 
@@ -540,7 +601,7 @@ export default function SearchScreen() {
     if (!clienteId) {
       Alert.alert(
         'Chat',
-        'O chat Ã© da conta de cliente. Troque para o modo cliente para conversar com a loja.'
+        'O chat é da conta de cliente. Troque para o modo cliente para conversar com a loja.'
       );
       return;
     }
@@ -552,7 +613,7 @@ export default function SearchScreen() {
       item.lojaId;
 
     if (!lojaCodigo) {
-      Alert.alert('Chat', 'Loja nÃ£o identificada para este produto.');
+      Alert.alert('Chat', 'Loja não identificada para este produto.');
       return;
     }
 
@@ -565,7 +626,7 @@ export default function SearchScreen() {
       });
     } catch (error) {
       const detalhe = error?.response?.data?.message;
-      Alert.alert('Chat', detalhe || 'NÃ£o foi possÃ­vel iniciar a conversa com a loja.');
+      Alert.alert('Chat', detalhe || 'Não foi possível iniciar a conversa com a loja.');
     } finally {
       setAbrindoChatId(null);
     }
@@ -607,20 +668,34 @@ export default function SearchScreen() {
       Alert.alert(
         'Favoritos',
         status === 403
-          ? 'NÃ£o foi possÃ­vel favoritar neste modo. Entre de novo e tente outra vez.'
-          : 'NÃ£o foi possÃ­vel atualizar os favoritos.'
+          ? 'Não foi possível favoritar neste modo. Entre de novo e tente outra vez.'
+          : 'Não foi possível atualizar os favoritos.'
       );
     }
   }
 
   const cidadeHeader = useMemo(() => {
+    if (localizacaoAtiva?.origem === 'manual' && localizacaoAtiva?.bairroNome) {
+      return `${localizacaoAtiva.bairroNome}, Saquarema`;
+    }
     if (clima.data?.localidade?.cidade) {
       return [clima.data.localidade.cidade, clima.data.localidade.estado]
         .filter(Boolean)
         .join(', ');
     }
     return 'Centro, Saquarema';
-  }, [clima.data]);
+  }, [localizacaoAtiva, clima.data]);
+
+  const avisoGpsAtivo = useMemo(() => {
+    if (localizacaoAtiva?.origem === 'manual') return null;
+    const msg = mensagemGps || locationMessage;
+    if (msg) return msg;
+    const st = statusGps || locationStatus;
+    if (st && st !== STATUS_LOCALIZACAO.GRANTED && st !== 'manual') {
+      return obterMensagemErroLocalizacao(st);
+    }
+    return null;
+  }, [localizacaoAtiva?.origem, mensagemGps, locationMessage, statusGps, locationStatus]);
 
   function alternarOrdenacao() {
     setOrdenarPor((prev) =>
@@ -689,7 +764,7 @@ export default function SearchScreen() {
                 {item.lojaNome || 'Loja parceira'}
               </Text>
               {item.melhorPreco ? (
-                <PillBadge label="MELHOR PREÃ‡O" variant="highlight" />
+                <PillBadge label="MELHOR PREÇO" variant="highlight" />
               ) : null}
             </View>
 
@@ -747,7 +822,7 @@ export default function SearchScreen() {
                   },
                 ]}
               >
-                {item.disponivel === false ? 'IndisponÃ­vel' : 'DisponÃ­vel'}
+                {item.disponivel === false ? 'Indisponível' : 'Disponível'}
               </Text>
 
               <Pressable
@@ -761,7 +836,7 @@ export default function SearchScreen() {
                 style={styles.verDetalhesBtn}
               >
                 <Text style={[styles.verDetalhesLink, { color: colors.primary }]}>
-                  Ver produto â†’
+                  Ver produto →
                 </Text>
               </Pressable>
             </View>
@@ -829,7 +904,7 @@ export default function SearchScreen() {
       selectedItem.caminhadaFormatada,
     ]
       .filter(Boolean)
-      .join(' Â· ');
+      .join(' · ');
 
     if (!useSplitView && cardMapaRecolhido) {
       return (
@@ -870,7 +945,7 @@ export default function SearchScreen() {
         <View style={styles.floatingHeader}>
           <View style={{ flex: 1, minWidth: 0 }}>
             <Text style={[styles.floatingEyebrow, { color: colors.primary }]} numberOfLines={1}>
-              {distanciaTrilha || 'DisponÃ­vel na regiÃ£o'}
+              {distanciaTrilha || 'Disponível na região'}
             </Text>
             <Pressable
               onPress={() =>
@@ -895,7 +970,7 @@ export default function SearchScreen() {
                 style={[styles.floatingProductSub, { color: colors.textMuted }]}
                 numberOfLines={1}
               >
-                {selectedItem.nome} Â· ver detalhes
+                {selectedItem.nome} · ver detalhes
               </Text>
             </Pressable>
           </View>
@@ -1015,7 +1090,7 @@ export default function SearchScreen() {
       <View style={[styles.mapPanel, { backgroundColor: colors.map }]}>
         <LojasMapView
           lojas={lojas}
-          localizacaoCliente={localizacaoCliente || coordsClima}
+          localizacaoCliente={localizacaoAtiva}
           lojaIdsDestaque={lojaIdsDestaque}
           lojaSelecionadaId={selectedItem?.lojaId || null}
           rotaAtiva={Boolean(selectedItem?.lojaId)}
@@ -1059,14 +1134,19 @@ export default function SearchScreen() {
           <View style={styles.headerTop}>
             {!compactMapMode ? (
               <View style={{ flex: 1 }}>
-                <View style={styles.locationRow}>
+                <Pressable
+                  onPress={() => setMostrarSeletorBairro((v) => !v)}
+                  accessibilityRole="button"
+                  accessibilityLabel="Selecionar bairro ou referência em Saquarema"
+                  style={styles.locationRow}
+                >
                   <Ionicons name="navigate" size={13} color={colors.primary} />
                   <Text style={[styles.locationText, { color: colors.primary }]}>
-                    {cidadeHeader}
+                    {cidadeHeader} ▾
                   </Text>
-                </View>
+                </Pressable>
                 <Text style={[styles.heroTitle, { color: colors.text }]}>
-                  O que vocÃª procura hoje?
+                  O que você procura hoje?
                 </Text>
               </View>
             ) : (
@@ -1085,13 +1165,83 @@ export default function SearchScreen() {
                 { backgroundColor: colors.card, borderColor: colors.border },
               ]}
               accessibilityRole="button"
-              accessibilityLabel="Alertas de preÃ§o nos favoritos"
+              accessibilityLabel="Alertas de preço nos favoritos"
             >
               <Ionicons name="notifications-outline" size={18} color={colors.text} />
               {favoritosIds.size > 0 ? (
                 <View style={[styles.bellDot, { backgroundColor: colors.primary }]} />
               ) : null}
             </Pressable>
+          </View>
+        ) : null}
+
+        {/* Banner amigável de GPS + Fallback Manual de Bairro em Saquarema (RF02/RF10/CT02) */}
+        {!compactMapMode && (avisoGpsAtivo || mostrarSeletorBairro || localizacaoAtiva?.origem === 'manual') ? (
+          <View
+            style={[
+              styles.filterDrawer,
+              { backgroundColor: colors.card, borderColor: colors.border },
+            ]}
+          >
+            {avisoGpsAtivo ? (
+              <Text style={[styles.filterOptionText, { color: colors.text, width: '100%' }]}>
+                {avisoGpsAtivo}
+              </Text>
+            ) : localizacaoAtiva?.origem === 'manual' ? (
+              <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+                <Text style={[styles.filterOptionText, { color: colors.text }]}>
+                  Referência manual: {localizacaoAtiva.bairroNome} (Saquarema)
+                </Text>
+                <Pressable
+                  onPress={handleLimparBairroManual}
+                  accessibilityRole="button"
+                  accessibilityLabel="Usar GPS atual"
+                >
+                  <Text style={[styles.filterOptionText, { color: colors.primary }]}>
+                    Usar GPS
+                  </Text>
+                </Pressable>
+              </View>
+            ) : null}
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.chipsRow}
+            >
+              {BAIRROS_SAQUAREMA.map((bairro) => {
+                const selecionado =
+                  localizacaoAtiva?.origem === 'manual' &&
+                  localizacaoAtiva?.bairroId === bairro.id;
+                return (
+                  <Pressable
+                    key={bairro.id}
+                    onPress={() => handleSelecionarBairroManual(bairro)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Bairro ${bairro.nome}`}
+                    style={[
+                      styles.filterOptionPill,
+                      selecionado && {
+                        backgroundColor: colors.primarySoft,
+                        borderColor: colors.primary,
+                      },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.filterOptionText,
+                        {
+                          color: selecionado
+                            ? colors.accentForeground
+                            : colors.textMuted,
+                        },
+                      ]}
+                    >
+                      {bairro.nome}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </ScrollView>
           </View>
         ) : null}
 
@@ -1146,7 +1296,7 @@ export default function SearchScreen() {
               },
             ]}
             accessibilityRole="button"
-            accessibilityLabel="OpÃ§Ãµes de ordenaÃ§Ã£o e filtros"
+            accessibilityLabel="Opções de ordenação e filtros"
           >
             <Ionicons
               name="options-outline"
@@ -1164,6 +1314,31 @@ export default function SearchScreen() {
               { backgroundColor: colors.card, borderColor: colors.border },
             ]}
           >
+            <Pressable
+              onPress={() => setOrdenarPor('contextual')}
+              style={[
+                styles.filterOptionPill,
+                ordenarPor === 'contextual' && {
+                  backgroundColor: colors.primarySoft,
+                  borderColor: colors.primary,
+                },
+              ]}
+            >
+              <Text
+                style={[
+                  styles.filterOptionText,
+                  {
+                    color:
+                      ordenarPor === 'contextual'
+                        ? colors.accentForeground
+                        : colors.textMuted,
+                  },
+                ]}
+              >
+                Recomendado
+              </Text>
+            </Pressable>
+
             <Pressable
               onPress={() => setOrdenarPor('preco')}
               style={[
@@ -1185,7 +1360,7 @@ export default function SearchScreen() {
                   },
                 ]}
               >
-                Menor preÃ§o
+                Menor preço
               </Text>
             </Pressable>
 
@@ -1210,7 +1385,7 @@ export default function SearchScreen() {
                   },
                 ]}
               >
-                Mais prÃ³ximo
+                Mais próximo
               </Text>
             </Pressable>
 
@@ -1234,7 +1409,32 @@ export default function SearchScreen() {
                   },
                 ]}
               >
-                SÃ³ promoÃ§Ãµes
+                Só promoções
+              </Text>
+            </Pressable>
+
+            <Pressable
+              onPress={() => setUrgencia((u) => (u === 'alta' ? 'baixa' : 'alta'))}
+              style={[
+                styles.filterOptionPill,
+                urgencia === 'alta' && {
+                  backgroundColor: colors.primarySoft,
+                  borderColor: colors.primary,
+                },
+              ]}
+            >
+              <Text
+                style={[
+                  styles.filterOptionText,
+                  {
+                    color:
+                      urgencia === 'alta'
+                        ? colors.accentForeground
+                        : colors.textMuted,
+                  },
+                ]}
+              >
+                {urgencia === 'alta' ? 'Urgência: Alta' : 'Urgência: Baixa'}
               </Text>
             </Pressable>
           </View>
@@ -1317,7 +1517,7 @@ export default function SearchScreen() {
               </Text>{' '}
               comprando em {economiaInfo.melhorLojaNome}
               {economiaInfo.melhorCaminhada
-                ? ` â€” a ${economiaInfo.melhorCaminhada} de vocÃª.`
+                ? ` — a ${economiaInfo.melhorCaminhada} de você.`
                 : '.'}
             </Text>
           </AiBannerCard>
@@ -1334,7 +1534,11 @@ export default function SearchScreen() {
             </Text>
             <Pressable onPress={alternarOrdenacao} hitSlop={8}>
               <Text style={[styles.sortTrigger, { color: colors.primary }]}>
-                {ordenarPor === 'preco' ? 'Menor preÃ§o â–¾' : 'Mais perto â–¾'}
+                {ordenarPor === 'contextual'
+                  ? 'Recomendado ▾'
+                  : ordenarPor === 'preco'
+                    ? 'Menor preço ▾'
+                    : 'Mais perto ▾'}
               </Text>
             </Pressable>
           </View>
@@ -1397,7 +1601,7 @@ export default function SearchScreen() {
                 style={[styles.emptyText, { color: colors.textMuted }]}
               >
                 {catalogoIndisponivel
-                  ? 'NÃ£o foi possÃ­vel carregar os produtos agora. VocÃª pode continuar no mapa ou tentar de novo em instantes.'
+                  ? 'Não foi possível carregar os produtos agora. Você pode continuar no mapa ou tentar de novo em instantes.'
                   : termoAtivo
                     ? 'Nenhuma oferta encontrada para essa busca.'
                     : 'Nenhum produto cadastrado ainda.'}
