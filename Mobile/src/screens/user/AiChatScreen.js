@@ -2,7 +2,6 @@ import {
   View,
   Text,
   FlatList,
-  ScrollView,
   TextInput,
   Pressable,
   ActivityIndicator,
@@ -20,19 +19,6 @@ import { useTheme } from '../../context/ThemeContext';
 import { useLayoutProfile } from '../../hooks/useLayoutProfile';
 import { enviarPerguntaIA, isAdminSession } from '../../services/iaService';
 import { fonts, gradients, inputFontSize, radii, shadows, tabularNums } from '../../theme';
-
-const CHIPS_CLIENTE = [
-  'Onde tem café mais barato perto de mim?',
-  'Monte uma cesta básica mais barata',
-  'Quais são as promoções de hoje?',
-  'Lista de churrasco com menor preço',
-];
-
-const CHIPS_LOJISTA = [
-  'Meus preços vs concorrência',
-  'Promoções do mercado hoje',
-  'Lojas concorrentes próximas',
-];
 
 function idMsg() {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -267,7 +253,6 @@ export default function AiChatScreen({ navigation, route }) {
   const isAdmin = isAdminSession(session);
   const lojaId = session?.perfil?.lojaId || session?.perfil?.lojaVinculadaId || null;
   const modoLojistaAtivo = Boolean(emModoLoja && lojaId);
-  const chipsSugestao = modoLojistaAtivo ? CHIPS_LOJISTA : CHIPS_CLIENTE;
   const isTabRoot = route?.name === 'IA';
 
   const [mensagens, setMensagens] = useState([
@@ -357,11 +342,6 @@ export default function AiChatScreen({ navigation, route }) {
 
   function handleEnviar() {
     enviarMensagemTexto(texto);
-  }
-
-  function handleChipPress(chipTexto) {
-    const limpo = chipTexto.replace(/^[^\p{L}\p{N}]+/u, '').trim();
-    enviarMensagemTexto(limpo);
   }
 
   const handleKeyPress = (e) => {
@@ -513,7 +493,7 @@ export default function AiChatScreen({ navigation, route }) {
         </Text>
       ) : null}
 
-      {/* Bottom Sticky Suggestions + Input Bar */}
+      {/* Bottom Sticky Input Bar */}
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={[
@@ -521,61 +501,6 @@ export default function AiChatScreen({ navigation, route }) {
           !useSidebarNav && isTabRoot && styles.bottomAreaMobileDock,
         ]}
       >
-        {useSidebarNav ? (
-          <View style={styles.suggestionsWrapDesktop}>
-            {chipsSugestao.map((chip) => (
-              <Pressable
-                key={chip}
-                disabled={enviando}
-                onPress={() => handleChipPress(chip)}
-                style={[
-                  styles.suggestionChip,
-                  {
-                    backgroundColor: colors.card,
-                    borderColor: colors.border,
-                    opacity: enviando ? 0.6 : 1,
-                  },
-                ]}
-              >
-                <Text
-                  style={[styles.suggestionChipText, { color: colors.textMuted }]}
-                >
-                  {chip}
-                </Text>
-              </Pressable>
-            ))}
-          </View>
-        ) : (
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={styles.suggestionsWrap}
-            keyboardShouldPersistTaps="handled"
-          >
-            {chipsSugestao.map((chip) => (
-              <Pressable
-                key={chip}
-                disabled={enviando}
-                onPress={() => handleChipPress(chip)}
-                style={[
-                  styles.suggestionChip,
-                  {
-                    backgroundColor: colors.card,
-                    borderColor: colors.border,
-                    opacity: enviando ? 0.6 : 1,
-                  },
-                ]}
-              >
-                <Text
-                  style={[styles.suggestionChipText, { color: colors.textMuted }]}
-                >
-                  {chip}
-                </Text>
-              </Pressable>
-            ))}
-          </ScrollView>
-        )}
-
         <View
           style={[
             styles.inputBar,
@@ -840,30 +765,6 @@ const styles = StyleSheet.create({
   },
   bottomAreaMobileDock: {
     paddingBottom: 92,
-  },
-  suggestionsWrapDesktop: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: 8,
-    paddingVertical: 2,
-  },
-  suggestionsWrap: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    paddingVertical: 2,
-  },
-  suggestionChip: {
-    borderRadius: radii.full,
-    borderWidth: 1,
-    paddingHorizontal: 13,
-    paddingVertical: 6,
-  },
-  suggestionChipText: {
-    fontFamily: fonts.sansMedium,
-    fontSize: 12,
-    fontWeight: '500',
   },
   inputBar: {
     flexDirection: 'row',
