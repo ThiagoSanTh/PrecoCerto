@@ -32,6 +32,7 @@ export default function FormScreen({
   noBodyPadding = false,
   narrowContent = false,
   maxContentWidth,
+  edgeToEdgeTop = false,
   error,
   onErrorAction,
 }) {
@@ -61,11 +62,10 @@ export default function FormScreen({
           ? [styles.fullWidthBodyPadding, { paddingHorizontal: bodyHorizontalPadding }]
           : null;
 
-  const safeEdges = footer
-    ? ['top', 'bottom', 'left', 'right']
-    : ['top', 'left', 'right'];
+  const baseEdges = edgeToEdgeTop ? ['left', 'right'] : ['top', 'left', 'right'];
+  const safeEdges = footer ? [...baseEdges, 'bottom'] : baseEdges;
   const webSafeTopStyle =
-    Platform.OS === 'web' && isPhone && insets.top === 0
+    !edgeToEdgeTop && Platform.OS === 'web' && isPhone && insets.top === 0
       ? { paddingTop: 10 }
       : null;
 

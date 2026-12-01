@@ -86,12 +86,13 @@ export function SurfaceCard({ children, style, padded = true, noPadding = false 
   );
 }
 
-export function SegmentedControl({ options = [], value, onChange, style }) {
+export function SegmentedControl({ options = [], value, onChange, compact = false, style }) {
   const { colors } = useTheme();
   return (
     <View
       style={[
         styles.segmentedContainer,
+        compact && styles.segmentedContainerCompact,
         {
           backgroundColor: colors.card,
           borderColor: colors.border,
@@ -112,6 +113,7 @@ export function SegmentedControl({ options = [], value, onChange, style }) {
             hitSlop={8}
             style={[
               styles.segmentedBtn,
+              compact && styles.segmentedBtnCompact,
               active && { backgroundColor: colors.ink },
             ]}
           >
@@ -258,6 +260,11 @@ const styles = StyleSheet.create({
     padding: 4,
     gap: 4,
   },
+  segmentedContainerCompact: {
+    borderRadius: radii.full,
+    padding: 3,
+    gap: 2,
+  },
   segmentedBtn: {
     minHeight: 44,
     minWidth: 44,
@@ -266,6 +273,13 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  segmentedBtnCompact: {
+    minHeight: 30,
+    minWidth: 0,
+    borderRadius: radii.full,
+    paddingHorizontal: 12,
+    paddingVertical: 4,
   },
   segmentedText: {
     fontFamily: fonts.sans,
