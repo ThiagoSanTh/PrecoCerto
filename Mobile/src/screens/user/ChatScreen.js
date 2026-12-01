@@ -9,7 +9,7 @@ import {
   Platform,
   StyleSheet,
 } from 'react-native';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import {
   listarMensagens,
@@ -22,9 +22,15 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { useChatBadge } from '../../context/ChatBadgeContext';
 import { useTheme } from '../../context/ThemeContext';
+import { useLayoutProfile } from '../../hooks/useLayoutProfile';
 import { usePresencaChat } from '../../hooks/usePresencaChat';
 import { FormScreen } from '../../components/form';
-import { fonts, inputFontSize, radii, shadows } from '../../theme';
+import { PillBadge } from '../../components/ui/DesignPrimitives';
+import {
+  agruparMensagensComDatas,
+  obterIniciaisContato,
+} from '../../utils/chatHelpers';
+import { fonts, inputFontSize, radii, shadows, tabularNums } from '../../theme';
 
 const PAPEL_POR_TIPO = { cliente: 1, lojista: 2, vendedor: 3 };
 
@@ -62,6 +68,7 @@ export function ChatThreadPanel({
   const { session, emModoLoja } = useAuth();
   const { setChatAtivo, syncBadge, hubConectado } = useChatBadge();
   const { colors } = useTheme();
+  const { minTouchTarget } = useLayoutProfile();
   const [mensagens, setMensagens] = useState([]);
   const [texto, setTexto] = useState('');
   const [enviando, setEnviando] = useState(false);
@@ -175,6 +182,13 @@ export function ChatThreadPanel({
     };
   }, [conversaCodigo, hubConectado, aplicarMensagem]);
 
+  const itensAgrupados = useMemo(
+    () => agruparMensagensComDatas(mensagens),
+    [mensagens]
+  );
+
+  const iniciais = useMemo(() => obterIniciaisContato(titulo), [titulo]);
+
   async function handleEnviar() {
     if (!texto.trim() || !conversaCodigo) return;
     setEnviando(true);
@@ -205,6 +219,8 @@ export function ChatThreadPanel({
     }
   };
 
+  const touchSize = Math.max(38, minTouchTarget);
+
   return (
     <View style={[styles.threadWrap, { backgroundColor: colors.background }]}>
       {/* Thread Header */}
@@ -219,7 +235,12 @@ export function ChatThreadPanel({
             onPress={onBack}
             style={[
               styles.backBtn,
-              { borderColor: colors.border, backgroundColor: colors.surface },
+              {
+                width: touchSize,
+                height: touchSize,
+                borderColor: colors.border,
+                backgroundColor: colors.surfaceSubtle,
+              },
             ]}
             accessibilityRole="button"
             accessibilityLabel="Voltar para conversas"
@@ -228,13 +249,23 @@ export function ChatThreadPanel({
           </Pressable>
         ) : null}
 
-        <View
-          style={[styles.contactAvatar, { backgroundColor: colors.ink }]}
-        >
-          <Ionicons
-            name={emModoLoja ? 'person-outline' : 'storefront-outline'}
-            size={17}
-            color={colors.inkForeground}
+        <View style={[styles.contactAvatar, { backgroundColor: colors.ink }]}>
+          <Text
+            style={[
+              styles.contactInitials,
+              { color: colors.inkForeground },
+            ]}
+          >
+            {iniciais}
+          </Text>
+          <View
+            style={[
+              styles.statusDot,
+              {
+                backgroundColor: colors.success,
+                borderColor: colors.card,
+              },
+            ]}
           />
         </View>
 
@@ -245,33 +276,85 @@ export function ChatThreadPanel({
           >
             {titulo || 'Conversa'}
           </Text>
-          <Text style={[styles.contactStatus, { color: colors.success }]}>
-            Atendimento direto no Preço Certo
+          <Text style={[styles.contactStatus, { color: colors.textMuted }]}>
+            {hubConectado
+              ? 'Conectado em tempo real · Preço Certo'
+              : 'Atendimento direto · Preço Certo'}
           </Text>
         </View>
+
+        {hubConectado ? <PillBadge label="Ao vivo" variant="soft" /> : null}
       </View>
 
       {/* Messages List */}
       <FlatList
         ref={listRef}
-        data={mensagens}
-        keyExtractor={(item) => item.codigoPublico}
+        data={itensAgrupados}
+        keyExtractor={(item) => item.id}
         style={styles.messagesList}
-        contentContainerStyle={styles.messagesContent}
+        contentContainerStyle={[
+          styles.messagesContent,
+          itensAgrupados.length === 0 && styles.messagesContentEmpty,
+        ]}
         showsVerticalScrollIndicator={false}
         onContentSizeChange={() =>
           listRef.current?.scrollToEnd?.({ animated: true })
         }
         ListEmptyComponent={
-          <Text
-            style={[styles.emptyThreadText, { color: colors.textMuted }]}
-          >
-            Envie uma mensagem para iniciar a conversa.
-          </Text>
+          <View style={styles.emptyThreadWrap}>
+            <View
+              style={[
+                styles.emptyThreadBadge,
+                { backgroundColor: colors.primarySoft },
+              ]}
+            >
+              <Ionicons
+                name="chatbubble-ellipses-outline"
+                size={24}
+                color={colors.primary}
+              />
+            </View>
+            <Text style={[styles.emptyThreadTitle, { color: colors.text }]}>
+              Inicie a conversa
+            </Text>
+            <Text
+              style={[styles.emptyThreadText, { color: colors.textMuted }]}
+            >
+              Envie uma mensagem abaixo para falar diretamente com{' '}
+              {titulo || 'este contato'}.
+            </Text>
+          </View>
         }
         renderItem={({ item }) => {
-          const minha = isMinhaMensagem(item, session, emModoLoja);
-          const hora = formatarHoraMsg(item.enviadaEm);
+          if (item.type === 'date') {
+            return (
+              <View style={styles.dateSeparatorWrap}>
+                <View
+                  style={[
+                    styles.dateSeparatorPill,
+                    {
+                      backgroundColor: colors.surfaceSubtle,
+                      borderColor: colors.border,
+                    },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      styles.dateSeparatorText,
+                      tabularNums,
+                      { color: colors.textMuted },
+                    ]}
+                  >
+                    {item.label}
+                  </Text>
+                </View>
+              </View>
+            );
+          }
+
+          const msg = item.message;
+          const minha = isMinhaMensagem(msg, session, emModoLoja);
+          const hora = formatarHoraMsg(msg.enviadaEm);
           return (
             <View
               style={[
@@ -285,7 +368,7 @@ export function ChatThreadPanel({
                   minha
                     ? [
                         styles.msgBubbleSent,
-                        { backgroundColor: colors.ink },
+                        { backgroundColor: colors.primary },
                       ]
                     : [
                         styles.msgBubbleReceived,
@@ -300,18 +383,22 @@ export function ChatThreadPanel({
                   style={[
                     styles.msgText,
                     {
-                      color: minha ? colors.inkForeground : colors.text,
+                      color: minha ? colors.primaryForeground : colors.text,
                     },
                   ]}
                 >
-                  {item.texto}
+                  {msg.texto}
                 </Text>
                 {hora ? (
                   <Text
                     style={[
                       styles.msgTime,
+                      tabularNums,
                       {
-                        color: minha ? colors.inkMuted : colors.textMuted,
+                        color: minha
+                          ? colors.primaryForeground
+                          : colors.textMuted,
+                        opacity: minha ? 0.8 : 1,
                       },
                     ]}
                   >
@@ -337,12 +424,8 @@ export function ChatThreadPanel({
             styles.inputBox,
             {
               borderColor: inputFocused ? colors.primary : colors.border,
-              backgroundColor: colors.surface,
+              backgroundColor: colors.surfaceSubtle,
             },
-            inputFocused &&
-              Platform.OS === 'web' && {
-                boxShadow: '0 0 0 2px rgba(14, 124, 102, 0.22)',
-              },
           ]}
         >
           <TextInput
@@ -372,8 +455,10 @@ export function ChatThreadPanel({
             style={[
               styles.sendBtn,
               {
+                width: touchSize,
+                height: touchSize,
                 backgroundColor: colors.primary,
-                opacity: enviando || !texto.trim() ? 0.5 : 1,
+                opacity: enviando || !texto.trim() ? 0.45 : 1,
               },
             ]}
           >
@@ -423,24 +508,39 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
   },
   backBtn: {
-    width: 36,
-    height: 36,
     borderRadius: radii.md,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },
   contactAvatar: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    width: 42,
+    height: 42,
+    borderRadius: 21,
     alignItems: 'center',
     justifyContent: 'center',
+    position: 'relative',
+  },
+  contactInitials: {
+    fontFamily: fonts.display,
+    fontSize: 14,
+    fontWeight: '700',
+    letterSpacing: -0.3,
+  },
+  statusDot: {
+    position: 'absolute',
+    right: 0,
+    bottom: 0,
+    width: 12,
+    height: 12,
+    borderRadius: 6,
+    borderWidth: 2,
   },
   contactTitle: {
-    fontFamily: fonts.sansSemiBold,
-    fontSize: 15.5,
-    fontWeight: '600',
+    fontFamily: fonts.display,
+    fontSize: 16,
+    fontWeight: '700',
+    letterSpacing: -0.3,
   },
   contactStatus: {
     fontFamily: fonts.sansMedium,
@@ -452,17 +552,57 @@ const styles = StyleSheet.create({
   },
   messagesContent: {
     padding: 20,
-    gap: 12,
+    gap: 10,
+  },
+  messagesContentEmpty: {
+    flexGrow: 1,
+    justifyContent: 'center',
+  },
+  emptyThreadWrap: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 24,
+    gap: 8,
+  },
+  emptyThreadBadge: {
+    width: 52,
+    height: 52,
+    borderRadius: 26,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 4,
+  },
+  emptyThreadTitle: {
+    fontFamily: fonts.display,
+    fontSize: 16,
+    fontWeight: '700',
+    letterSpacing: -0.2,
   },
   emptyThreadText: {
     fontFamily: fonts.sans,
     fontSize: 13.5,
+    lineHeight: 20,
     textAlign: 'center',
-    marginTop: 32,
+    maxWidth: 300,
+  },
+  dateSeparatorWrap: {
+    alignItems: 'center',
+    marginVertical: 6,
+  },
+  dateSeparatorPill: {
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+    borderRadius: radii.full,
+    borderWidth: 1,
+  },
+  dateSeparatorText: {
+    fontFamily: fonts.sansSemiBold,
+    fontSize: 11,
+    fontWeight: '600',
   },
   msgRow: {
     flexDirection: 'row',
-    marginBottom: 4,
+    marginBottom: 2,
   },
   msgRowSent: {
     justifyContent: 'flex-end',
@@ -472,15 +612,15 @@ const styles = StyleSheet.create({
   },
   msgBubble: {
     maxWidth: '78%',
-    paddingHorizontal: 16,
+    paddingHorizontal: 15,
     paddingVertical: 10,
   },
   msgBubbleSent: {
-    borderRadius: 22,
+    borderRadius: radii.xl,
     borderBottomRightRadius: 6,
   },
   msgBubbleReceived: {
-    borderRadius: 22,
+    borderRadius: radii.xl,
     borderBottomLeftRadius: 6,
     borderWidth: 1,
     ...shadows.soft,
@@ -519,8 +659,6 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   sendBtn: {
-    width: 38,
-    height: 38,
     borderRadius: radii.md,
     alignItems: 'center',
     justifyContent: 'center',
