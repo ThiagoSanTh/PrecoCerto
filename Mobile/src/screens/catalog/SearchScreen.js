@@ -33,8 +33,6 @@ import { obterLocalizacaoAtual } from '../../services/locationService';
 import { obterClima, normalizarCoordenadasClima } from '../../services/weatherService';
 import { useAuth } from '../../context/AuthContext';
 import {
-  irParaLogin,
-  setPendingAuthAction,
   clearPendingAuthAction,
   setCompraPendente,
   peekCompraPendente,
@@ -505,22 +503,6 @@ export default function SearchScreen() {
     }
   }
 
-  function pedirCompra(item, screen = 'Search') {
-    if (!item || session) return;
-    setCompraPendente(item.id);
-    setPendingAuthAction({
-      type: 'comprar',
-      screen,
-      item: {
-        id: item.id,
-        lojaId: item.lojaId ?? null,
-        lojaNome: item.lojaNome ?? null,
-        nome: item.nome ?? null,
-      },
-    });
-    irParaLogin(navigation);
-  }
-
   useEffect(() => {
     if (!route.params?.retomarCompraId) return undefined;
     navigation.setParams?.({ retomarCompraId: undefined });
@@ -789,25 +771,6 @@ export default function SearchScreen() {
                   color={ehFavorito ? colors.danger : colors.textMuted}
                 />
               </Pressable>
-            ) : !session ? (
-              <Pressable
-                onPress={(e) => {
-                  e?.stopPropagation?.();
-                  pedirCompra(item);
-                }}
-                accessibilityRole="button"
-                accessibilityLabel="Comprar"
-                style={({ pressed, focused }) => [
-                  styles.comprarBtn,
-                  { backgroundColor: colors.primary },
-                  pressed && { opacity: 0.88 },
-                  focused && styles.focusRing,
-                ]}
-              >
-                <Text style={[styles.comprarBtnText, { color: colors.primaryForeground }]}>
-                  Comprar
-                </Text>
-              </Pressable>
             ) : null}
           </View>
         </View>
@@ -982,23 +945,7 @@ export default function SearchScreen() {
                 color={colors.text}
               />
             </Pressable>
-          ) : (
-            <Pressable
-              onPress={() => pedirCompra(selectedItem)}
-              accessibilityRole="button"
-              accessibilityLabel="Comprar"
-              style={({ pressed, focused }) => [
-                styles.comprarBtn,
-                { backgroundColor: colors.primary },
-                pressed && { opacity: 0.88 },
-                focused && styles.focusRing,
-              ]}
-            >
-              <Text style={[styles.comprarBtnText, { color: colors.primaryForeground }]}>
-                Comprar
-              </Text>
-            </Pressable>
-          )}
+          ) : null}
         </View>
       </View>
     );
@@ -1502,21 +1449,6 @@ const styles = StyleSheet.create({
   entrarBtnText: {
     fontFamily: fonts.sansSemiBold,
     fontSize: 15,
-    fontWeight: '700',
-  },
-  comprarBtn: {
-    minHeight: 44,
-    minWidth: 44,
-    marginTop: 8,
-    marginLeft: 12,
-    paddingHorizontal: 12,
-    borderRadius: radii.md,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  comprarBtnText: {
-    fontFamily: fonts.sansSemiBold,
-    fontSize: 13,
     fontWeight: '700',
   },
   focusRing: {
