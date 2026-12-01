@@ -313,6 +313,7 @@ export default function ConversasScreen({ navigation }) {
             options={filterOptions}
             value={filtro}
             onChange={setFiltro}
+            compact
           />
         </View>
 
@@ -618,7 +619,10 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   leftColSplit: {
+    flex: 0,
+    flexBasis: 360,
     width: 360,
+    minWidth: 360,
     maxWidth: 360,
     flexGrow: 0,
     flexShrink: 0,
@@ -626,6 +630,7 @@ const styles = StyleSheet.create({
   },
   rightCol: {
     flex: 1,
+    minWidth: 0,
   },
   listHeader: {
     paddingHorizontal: 20,
