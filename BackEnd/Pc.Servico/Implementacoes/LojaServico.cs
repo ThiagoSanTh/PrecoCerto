@@ -1,4 +1,4 @@
-﻿using Pc.Dominio.Comum;
+using Pc.Dominio.Comum;
 using Pc.Dominio.Entities.Estabelecimentos;
 using Pc.Dominio.Enums;
 using Pc.Repositorio.Interfaces;
@@ -70,6 +70,14 @@ namespace Pc.Servico.Implementacoes
         {
             await _ragCascade.EnfileirarLojaRemovidaAsync(id);
             await _lojaRepositorio.RemoverAsync(id);
+        }
+
+        public async Task<bool> InutilizarAsync(Guid id)
+        {
+            var ok = await _lojaRepositorio.InutilizarAsync(id);
+            if (ok)
+                await _ragCascade.EnfileirarLojaRemovidaAsync(id);
+            return ok;
         }
     }
 }

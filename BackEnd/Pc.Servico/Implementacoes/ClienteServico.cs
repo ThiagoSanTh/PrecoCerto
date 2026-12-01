@@ -20,15 +20,18 @@ namespace Pc.Servico.Implementacoes
         private readonly IClienteRepositorio _clienteRepositorio;
         private readonly IPasswordHasher _passwordHasher;
         private readonly IValidadorEmail _validadorEmail;
+        private readonly ILojaServico? _lojaServico;
 
         public ClienteServico(
             IClienteRepositorio clienteRepositorio,
             IPasswordHasher passwordHasher,
-            IValidadorEmail validadorEmail)
+            IValidadorEmail validadorEmail,
+            ILojaServico? lojaServico = null)
         {
             _clienteRepositorio = clienteRepositorio;
             _passwordHasher = passwordHasher;
             _validadorEmail = validadorEmail;
+            _lojaServico = lojaServico;
         }
 
         public async Task<Usuario> RegistrarAsync(Usuario cliente)
@@ -299,6 +302,53 @@ namespace Pc.Servico.Implementacoes
         {
             var todos = await _clienteRepositorio.ListarAtivosAsync();
             return todos.FindAll(u => u.Papel == PapelUsuario.Vendedor && u.LojaVinculadaId == lojaId);
+        }
+
+        public async Task<bool> ValidarSenhaAtualAsync(Guid usuarioId, string senhaAtual)
+        {
+            if (string.IsNullOrWhiteSpace(senhaAtual))
+                return false;
+
+            var cliente = await _clienteRepositorio.ObterPorIdAsync(usuarioId);
+            if (cliente is null)
+                return false;
+
+            return await VerificarSenhaAsync(cliente, senhaAtual);
+        }
+
+        public async Task ExcluirContaAsync(Guid usuarioId, string senhaAtual)
+        {
+            var usuario = await _clienteRepositorio.ObterPorIdComLojaAsync(usuarioId)
+                ?? throw new Exception("Usuário não encontrado.");
+
+            if (string.IsNullOrWhiteSpace(senhaAtual) || !await VerificarSenhaAsync(usuario, senhaAtual))
+                throw new Exception("Senha atual incorreta.");
+
+            if (usuario.LojaPropria is { Ativo: true } lojaPropria && _lojaServico is not null)
+            {
+                await _lojaServico.InutilizarAsync(lojaPropria.Id);
+            }
+
+            var alvo = await _clienteRepositorio.ObterPorIdAsync(usuarioId) ?? usuario;
+            alvo.Ativo = false;
+            alvo.NomeUsuario = "Usuário excluído";
+            alvo.Email = $"deleted_{alvo.Id:N}@deleted.local";
+            alvo.Telefone = null;
+            alvo.SenhaHash = string.Empty;
+            alvo.EmailConfirmado = false;
+            alvo.TokenConfirmacao = null;
+            alvo.TokenRecuperacaoSenha = null;
+            alvo.TokenRecuperacaoExpira = null;
+            alvo.LatitudeAtual = null;
+            alvo.LongitudeAtual = null;
+            alvo.ChatAberto = false;
+            alvo.Papel = PapelUsuario.Cliente;
+            alvo.Tipo = TipoUsuario.Cliente;
+            alvo.LojaVinculadaId = null;
+            alvo.Cargo = null;
+            alvo.DataAtualizacao = DateTime.UtcNow;
+
+            await _clienteRepositorio.AtualizarAsync(alvo);
         }
     }
 }

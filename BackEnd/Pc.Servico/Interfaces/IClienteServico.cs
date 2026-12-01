@@ -54,5 +54,11 @@ namespace Pc.Servico.Interfaces
 
         /// <summary>Lista os vendedores vinculados a uma loja.</summary>
         Task<List<Usuario>> ListarVendedoresPorLojaAsync(Guid lojaId);
+
+        /// <summary>Valida a senha atual do usuário autenticado.</summary>
+        Task<bool> ValidarSenhaAtualAsync(Guid usuarioId, string senhaAtual);
+
+        /// <summary>Desativa e anonimiza a conta do usuário, inutilizando sua loja se for Lojista.</summary>
+        Task ExcluirContaAsync(Guid usuarioId, string senhaAtual);
     }
 }

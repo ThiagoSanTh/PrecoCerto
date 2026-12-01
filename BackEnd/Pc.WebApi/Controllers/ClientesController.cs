@@ -250,6 +250,39 @@ namespace Pc.WebApi.Controllers
             return NoContent();
         }
 
+        [HttpPost("me/excluir")]
+        [Authorize]
+        public async Task<IActionResult> ExcluirMinhaConta([FromBody] ConfirmarSenhaDto dto)
+        {
+            if (!ModelState.IsValid)
+                return ValidationProblem(ModelState);
+
+            var usuarioId = User.GetUserId();
+            if (usuarioId is null || usuarioId == Guid.Empty)
+                return Forbid();
+
+            var usuario = await _clienteServico.ObterComLojaAsync(usuarioId.Value);
+            var lojaPropriaId = usuario?.LojaPropria?.Ativo == true ? usuario.LojaPropria.Id : (Guid?)null;
+
+            try
+            {
+                await _clienteServico.ExcluirContaAsync(usuarioId.Value, dto.SenhaAtual);
+            }
+            catch (Exception ex) when (ex.Message is "Senha atual incorreta." or "Usuário não encontrado.")
+            {
+                return BadRequest(new { message = ex.Message });
+            }
+
+            if (_presenca != null)
+            {
+                await _presenca.RevogarUsuarioAsync(usuarioId.Value);
+                if (lojaPropriaId.HasValue)
+                    await _presenca.RevogarLojaAsync(lojaPropriaId.Value);
+            }
+
+            return NoContent();
+        }
+
         private static UnauthorizedObjectResult CredenciaisInvalidas() =>
             new(new
             {

@@ -1,4 +1,4 @@
-﻿using Pc.Dominio.Comum;
+using Pc.Dominio.Comum;
 using Pc.Dominio.Entities.Estabelecimentos;
 
 namespace Pc.Servico.Interfaces
@@ -15,5 +15,6 @@ namespace Pc.Servico.Interfaces
         Task<List<Loja>> ListarPorProximidadeAsync(decimal latitude, decimal longitude, decimal raioKm, int limite = 500);
         Task AtualizarAsync(Loja loja);
         Task RemoverAsync(Guid id);
+        Task<bool> InutilizarAsync(Guid id);
     }
 }

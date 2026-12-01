@@ -38,3 +38,7 @@ export async function atualizarLocalizacao(clienteId, latitude, longitude) {
 export async function alterarSenha(clienteId, senhaAtual, novaSenha) {
   await api.put(`/Clientes/${encodeURIComponent(String(clienteId))}/senha`, { senhaAtual, novaSenha });
 }
+
+export async function excluirConta(senhaAtual) {
+  await api.post('/Clientes/me/excluir', { senhaAtual });
+}

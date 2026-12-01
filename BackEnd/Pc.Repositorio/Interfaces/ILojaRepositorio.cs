@@ -1,4 +1,4 @@
-﻿using Pc.Dominio.Comum;
+using Pc.Dominio.Comum;
 using Pc.Dominio.Entities.Estabelecimentos;
 
 namespace Pc.Repositorio.Interfaces
@@ -10,5 +10,6 @@ namespace Pc.Repositorio.Interfaces
         Task<PaginacaoResultado<Loja>> ListarPaginadoAsync(PaginacaoParametros paginacao);
         Task<List<Loja>> ListarPorProximidadeAsync(decimal latitude, decimal longitude, decimal raioKm, int limite = 500);
         Task<Loja?> ObterPorUsuarioIdAsync(Guid usuarioId);
+        Task<bool> InutilizarAsync(Guid lojaId);
     }
 }

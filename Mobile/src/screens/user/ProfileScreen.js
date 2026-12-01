@@ -3,6 +3,9 @@ import {
   Text,
   Pressable,
   Alert,
+  Modal,
+  TextInput,
+  ActivityIndicator,
   StyleSheet,
 } from 'react-native';
 import { useCallback, useState } from 'react';
@@ -14,7 +17,8 @@ import { useLayoutProfile } from '../../hooks/useLayoutProfile';
 import { podeCriarLoja } from '../../utils/modoUsuario';
 import { listarFavoritosCliente } from '../../services/favoritoService';
 import { listarHistoricoCliente } from '../../services/historicoService';
-import { obterLoja } from '../../services/lojaService';
+import { obterLoja, excluirLoja } from '../../services/lojaService';
+import { excluirConta } from '../../services/clienteService';
 import { navigationRef } from '../../navigation/navigationRef';
 import { clearPendingAuthAction } from '../../navigation/authIntent';
 import { FormScreen } from '../../components/form';
@@ -48,6 +52,53 @@ export default function ProfileScreen({ navigation }) {
   const [totalFavoritos, setTotalFavoritos] = useState(0);
   const [totalBuscas, setTotalBuscas] = useState(0);
   const [nomeLoja, setNomeLoja] = useState(perfil?.nomeFantasia || '');
+  const [acaoExclusao, setAcaoExclusao] = useState(null); // 'loja' | 'conta' | null
+  const [senhaConfirmacao, setSenhaConfirmacao] = useState('');
+  const [erroExclusao, setErroExclusao] = useState('');
+  const [excluindo, setExcluindo] = useState(false);
+
+  const isAdmin = String(session?.tipo ?? '').toLowerCase() === 'admin';
+  const isDonoLoja = !isAdmin && Boolean(perfil?.lojaId) && Number(perfil?.papel) === 2;
+
+  function abrirModalExclusao(tipo) {
+    setAcaoExclusao(tipo);
+    setSenhaConfirmacao('');
+    setErroExclusao('');
+  }
+
+  function fecharModalExclusao() {
+    if (excluindo) return;
+    setAcaoExclusao(null);
+    setSenhaConfirmacao('');
+    setErroExclusao('');
+  }
+
+  async function confirmarExclusao() {
+    if (!senhaConfirmacao.trim()) {
+      setErroExclusao('Informe sua senha atual para confirmar.');
+      return;
+    }
+
+    setExcluindo(true);
+    setErroExclusao('');
+    try {
+      if (acaoExclusao === 'loja') {
+        await excluirLoja(perfil.lojaId, senhaConfirmacao);
+      } else if (acaoExclusao === 'conta') {
+        await excluirConta(senhaConfirmacao);
+      }
+      setAcaoExclusao(null);
+      setSenhaConfirmacao('');
+      await handleLogout();
+    } catch (err) {
+      const msg =
+        err?.response?.data?.message ||
+        'Não foi possível concluir a exclusão. Verifique sua senha e tente novamente.';
+      setErroExclusao(msg);
+    } finally {
+      setExcluindo(false);
+    }
+  }
 
   useFocusEffect(
     useCallback(() => {
@@ -460,7 +511,131 @@ export default function ProfileScreen({ navigation }) {
             Sair da conta
           </Text>
         </Pressable>
+
+        {/* Danger Zone */}
+        {!isAdmin ? (
+          <View
+            style={[
+              styles.dangerCard,
+              { backgroundColor: colors.card, borderColor: colors.danger },
+            ]}
+          >
+            <Text style={[styles.dangerTitle, { color: colors.danger }]}>
+              Zona de perigo
+            </Text>
+            <Text style={[styles.dangerDesc, { color: colors.textSecondary }]}>
+              Ações irreversíveis. Sua sessão será encerrada imediatamente após a confirmação.
+            </Text>
+
+            {isDonoLoja ? (
+              <Pressable
+                onPress={() => abrirModalExclusao('loja')}
+                style={[styles.dangerBtn, { borderColor: colors.danger }]}
+                accessibilityRole="button"
+                accessibilityLabel="Excluir minha loja"
+              >
+                <Ionicons name="storefront-outline" size={17} color={colors.danger} />
+                <Text style={[styles.dangerBtnText, { color: colors.danger }]}>
+                  Excluir minha loja
+                </Text>
+              </Pressable>
+            ) : null}
+
+            <Pressable
+              onPress={() => abrirModalExclusao('conta')}
+              style={[styles.dangerBtnSolid, { backgroundColor: colors.danger }]}
+              accessibilityRole="button"
+              accessibilityLabel="Excluir minha conta"
+            >
+              <Ionicons name="trash-outline" size={17} color="#FFFFFF" />
+              <Text style={styles.dangerBtnSolidText}>Excluir minha conta</Text>
+            </Pressable>
+          </View>
+        ) : null}
       </View>
+
+      <Modal
+        visible={acaoExclusao !== null}
+        transparent
+        animationType="fade"
+        onRequestClose={fecharModalExclusao}
+      >
+        <View style={styles.modalOverlay}>
+          <View
+            style={[
+              styles.modalBox,
+              { backgroundColor: colors.card, borderColor: colors.border },
+            ]}
+          >
+            <Text style={[styles.modalTitle, { color: colors.danger }]}>
+              {acaoExclusao === 'loja' ? 'Excluir loja' : 'Excluir conta'}
+            </Text>
+            <Text style={[styles.modalDesc, { color: colors.textSecondary }]}>
+              {acaoExclusao === 'loja'
+                ? 'Esta ação vai inutilizar sua loja, desativar todas as ofertas, desvincular você e os vendedores e encerrar sua sessão. Não pode ser desfeita.'
+                : 'Esta ação vai excluir permanentemente sua conta, anonimizar seus dados pessoais e, se você tiver uma loja, inutilizá-la também. Não pode ser desfeita.'}
+            </Text>
+
+            <TextInput
+              value={senhaConfirmacao}
+              onChangeText={(txt) => {
+                setSenhaConfirmacao(txt);
+                if (erroExclusao) setErroExclusao('');
+              }}
+              placeholder="Digite sua senha atual"
+              placeholderTextColor={colors.textMuted}
+              secureTextEntry
+              editable={!excluindo}
+              style={[
+                styles.modalInput,
+                {
+                  backgroundColor: colors.background,
+                  borderColor: erroExclusao ? colors.danger : colors.border,
+                  color: colors.text,
+                },
+              ]}
+              accessibilityLabel="Senha atual para confirmação"
+            />
+
+            {erroExclusao ? (
+              <Text style={[styles.modalError, { color: colors.danger }]}>
+                {erroExclusao}
+              </Text>
+            ) : null}
+
+            <View style={styles.modalActions}>
+              <Pressable
+                onPress={fecharModalExclusao}
+                disabled={excluindo}
+                style={[styles.modalCancelBtn, { borderColor: colors.border }]}
+                accessibilityRole="button"
+                accessibilityLabel="Cancelar exclusão"
+              >
+                <Text style={[styles.modalCancelText, { color: colors.text }]}>
+                  Cancelar
+                </Text>
+              </Pressable>
+
+              <Pressable
+                onPress={confirmarExclusao}
+                disabled={excluindo}
+                style={[
+                  styles.modalConfirmBtn,
+                  { backgroundColor: colors.danger, opacity: excluindo ? 0.7 : 1 },
+                ]}
+                accessibilityRole="button"
+                accessibilityLabel="Confirmar exclusão"
+              >
+                {excluindo ? (
+                  <ActivityIndicator size="small" color="#FFFFFF" />
+                ) : (
+                  <Text style={styles.modalConfirmText}>Confirmar</Text>
+                )}
+              </Pressable>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </FormScreen>
   );
 }
@@ -600,5 +775,117 @@ const styles = StyleSheet.create({
     fontFamily: fonts.sansSemiBold,
     fontSize: 14,
     fontWeight: '600',
+  },
+  dangerCard: {
+    borderRadius: radii.xl,
+    borderWidth: 1,
+    padding: 16,
+    gap: 10,
+  },
+  dangerTitle: {
+    fontFamily: fonts.display,
+    fontSize: 15,
+    fontWeight: '700',
+  },
+  dangerDesc: {
+    fontFamily: fonts.sans,
+    fontSize: 12.5,
+    lineHeight: 18,
+  },
+  dangerBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    borderRadius: radii.md,
+    borderWidth: 1,
+    paddingVertical: 11,
+  },
+  dangerBtnText: {
+    fontFamily: fonts.sansSemiBold,
+    fontSize: 13.5,
+    fontWeight: '600',
+  },
+  dangerBtnSolid: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    borderRadius: radii.md,
+    paddingVertical: 12,
+  },
+  dangerBtnSolidText: {
+    fontFamily: fonts.sansSemiBold,
+    fontSize: 13.5,
+    fontWeight: '600',
+    color: '#FFFFFF',
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.55)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 20,
+  },
+  modalBox: {
+    width: '100%',
+    maxWidth: 420,
+    borderRadius: radii.xl,
+    borderWidth: 1,
+    padding: 20,
+    gap: 12,
+  },
+  modalTitle: {
+    fontFamily: fonts.display,
+    fontSize: 18,
+    fontWeight: '700',
+  },
+  modalDesc: {
+    fontFamily: fonts.sans,
+    fontSize: 13,
+    lineHeight: 19,
+  },
+  modalInput: {
+    borderWidth: 1,
+    borderRadius: radii.md,
+    paddingHorizontal: 12,
+    paddingVertical: 11,
+    fontFamily: fonts.sans,
+    fontSize: 14,
+  },
+  modalError: {
+    fontFamily: fonts.sans,
+    fontSize: 12.5,
+  },
+  modalActions: {
+    flexDirection: 'row',
+    gap: 10,
+    marginTop: 4,
+  },
+  modalCancelBtn: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: radii.md,
+    borderWidth: 1,
+    paddingVertical: 11,
+  },
+  modalCancelText: {
+    fontFamily: fonts.sansSemiBold,
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  modalConfirmBtn: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: radii.md,
+    paddingVertical: 11,
+  },
+  modalConfirmText: {
+    fontFamily: fonts.sansSemiBold,
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#FFFFFF',
   },
 });
