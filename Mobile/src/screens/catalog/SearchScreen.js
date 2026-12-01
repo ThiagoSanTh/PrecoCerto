@@ -101,7 +101,7 @@ export default function SearchScreen() {
   const [gpsResolvido, setGpsResolvido] = useState(false);
   const { session, isCliente, sincronizarGpsCliente } = useAuth();
   const { colors } = useTheme();
-  const { useSplitView, useSidebarNav } = useLayoutProfile();
+  const { useSplitView, useSidebarNav, insets } = useLayoutProfile();
 
   const clienteId = isCliente ? session?.perfil?.id : null;
   const buscaIdRef = useRef(0);
@@ -794,6 +794,7 @@ export default function SearchScreen() {
           onPress={() => setCardMapaRecolhido(false)}
           style={[
             styles.floatingStoreCollapsed,
+            !useSidebarNav && styles.floatingStoreCollapsedMobileDock,
             { backgroundColor: colors.card, borderColor: colors.border },
           ]}
           accessibilityRole="button"
@@ -807,7 +808,7 @@ export default function SearchScreen() {
             >
               {selectedItem.lojaNome || 'Loja parceira'}
             </Text>
-            <Text style={[styles.floatingCollapsedPrice, { color: colors.primary }]}>
+            <Text style={[styles.floatingCollapsedPrice, tabularNums, { color: colors.primary }]}>
               {formatarPrecoBrl(selectedItem.preco)}
             </Text>
           </View>
@@ -821,11 +822,12 @@ export default function SearchScreen() {
         style={[
           styles.floatingStoreCard,
           !useSplitView && styles.floatingStoreCardMobile,
+          !useSidebarNav && styles.floatingStoreCardMobileDock,
           { backgroundColor: colors.card, borderColor: colors.border },
         ]}
       >
         <View style={styles.floatingHeader}>
-          <View style={{ flex: 1, minWidth: 0 }}>
+          <View style={styles.floatingInfoCol}>
             <Text style={[styles.floatingEyebrow, { color: colors.primary }]} numberOfLines={1}>
               {distanciaTrilha || 'Disponível na região'}
             </Text>
@@ -833,11 +835,16 @@ export default function SearchScreen() {
               onPress={() =>
                 selectedItem.lojaId && abrirCatalogoLoja(selectedItem.lojaId)
               }
+              hitSlop={{ top: 8, bottom: 4, left: 4, right: 4 }}
               accessibilityRole="button"
-              style={styles.mapCardHit}
+              style={styles.mapCardHitCompact}
             >
               <Text
-                style={[styles.floatingStoreTitle, { color: colors.text }]}
+                style={[
+                  styles.floatingStoreTitle,
+                  !useSplitView && styles.floatingStoreTitleMobile,
+                  { color: colors.text },
+                ]}
                 numberOfLines={1}
               >
                 {selectedItem.lojaNome || 'Loja parceira'}
@@ -845,8 +852,9 @@ export default function SearchScreen() {
             </Pressable>
             <Pressable
               onPress={() => abrirProduto(selectedItem.id, selectedItem)}
+              hitSlop={{ top: 4, bottom: 8, left: 4, right: 4 }}
               accessibilityRole="button"
-              style={styles.mapCardHit}
+              style={styles.mapCardHitCompact}
             >
               <Text
                 style={[styles.floatingProductSub, { color: colors.textMuted }]}
@@ -857,33 +865,46 @@ export default function SearchScreen() {
             </Pressable>
           </View>
           <View style={styles.floatingPriceRightCol}>
-            {!useSplitView ? (
-              <Pressable
-                onPress={() => setCardMapaRecolhido(true)}
-                hitSlop={10}
-                style={[styles.collapseMapCardBtn, { backgroundColor: colors.surfaceSubtle }]}
-                accessibilityRole="button"
-                accessibilityLabel="Recolher card da loja"
+            <View style={styles.floatingPriceTopRow}>
+              <Text
+                style={[
+                  styles.floatingPrice,
+                  !useSplitView && styles.floatingPriceMobile,
+                  tabularNums,
+                  { color: colors.text },
+                ]}
               >
-                <Ionicons name="chevron-down" size={16} color={colors.textMuted} />
-              </Pressable>
-            ) : null}
-            <Text style={[styles.floatingPrice, tabularNums, { color: colors.text }]}>
-              {formatarPrecoBrl(selectedItem.preco)}
-            </Text>
+                {formatarPrecoBrl(selectedItem.preco)}
+              </Text>
+              {!useSplitView ? (
+                <Pressable
+                  onPress={() => setCardMapaRecolhido(true)}
+                  hitSlop={10}
+                  style={[styles.collapseMapCardBtn, { backgroundColor: colors.surfaceSubtle }]}
+                  accessibilityRole="button"
+                  accessibilityLabel="Recolher card da loja"
+                >
+                  <Ionicons name="chevron-down" size={16} color={colors.textMuted} />
+                </Pressable>
+              ) : null}
+            </View>
           </View>
         </View>
 
-        <View style={styles.floatingActions}>
+        <View style={[styles.floatingActions, !useSplitView && styles.floatingActionsMobile]}>
           <Pressable
             onPress={() => focarRotaNoMapa(selectedItem)}
-            style={[styles.routeBtn, { backgroundColor: colors.primary }]}
+            style={[
+              styles.routeBtn,
+              !useSplitView && styles.routeBtnMobile,
+              { backgroundColor: colors.primary },
+            ]}
             accessibilityRole="button"
             accessibilityLabel="Como chegar"
           >
             <Ionicons
               name="navigate-outline"
-              size={16}
+              size={15}
               color={colors.primaryForeground}
             />
             <Text
@@ -951,9 +972,15 @@ export default function SearchScreen() {
     );
   }
 
-  function renderMapPanel() {
+  function renderMapPanel({ fullScreenMobile = false } = {}) {
     return (
-      <View style={[styles.mapPanel, { backgroundColor: colors.map }]}>
+      <View
+        style={[
+          styles.mapPanel,
+          fullScreenMobile && styles.mapPanelFullBleed,
+          { backgroundColor: colors.map },
+        ]}
+      >
         <LojasMapView
           lojas={lojas}
           localizacaoCliente={localizacaoCliente || coordsClima}
@@ -971,130 +998,145 @@ export default function SearchScreen() {
           hideInternalCard
         />
 
-        <View
-          style={[
-            styles.weatherFloatingWrap,
-            !useSplitView && styles.weatherFloatingWrapMobile,
-          ]}
-          pointerEvents="box-none"
-        >
-          <WeatherCard
-            status={clima.status}
-            dados={clima.data}
-            stale={clima.stale}
-            compact={!useSplitView}
-            style={styles.weatherFloatingCard}
-          />
-        </View>
+        {useSplitView ? (
+          <View style={styles.weatherFloatingWrap} pointerEvents="box-none">
+            <WeatherCard
+              status={clima.status}
+              dados={clima.data}
+              stale={clima.stale}
+              compact={false}
+              style={styles.weatherFloatingCard}
+            />
+          </View>
+        ) : null}
 
         {renderMapFloatingCard()}
       </View>
     );
   }
 
+  function renderBellButton(extraStyle) {
+    return (
+      <Pressable
+        onPress={() => {
+          if (!session) {
+            redirecionarParaCadastro(navigation);
+            return;
+          }
+          navigation.navigate('Favoritos');
+        }}
+        style={[
+          styles.bellBtn,
+          extraStyle,
+          { backgroundColor: colors.card, borderColor: colors.border },
+        ]}
+        accessibilityRole="button"
+        accessibilityLabel="Alertas de preço nos favoritos"
+      >
+        <Ionicons name="notifications-outline" size={18} color={colors.text} />
+        {favoritosIds.size > 0 ? (
+          <View style={[styles.bellDot, { backgroundColor: colors.primary }]} />
+        ) : null}
+      </Pressable>
+    );
+  }
+
   function renderSearchHeaderControls({ compactMapMode = false } = {}) {
     return (
-      <View style={[styles.controlsSection, compactMapMode && styles.controlsSectionCompact]}>
-        {/* Header Location + Title */}
-        {!compactMapMode || !session ? (
+      <View
+        style={[
+          styles.controlsSection,
+          compactMapMode && styles.controlsSectionCompact,
+        ]}
+        pointerEvents="box-none"
+      >
+        {/* Header Location + Title (oculto no modo mapa compacto) */}
+        {!compactMapMode ? (
           <View style={styles.headerTop}>
-            {!compactMapMode ? (
-              <View style={{ flex: 1 }}>
-                <View style={styles.locationRow}>
-                  <Ionicons name="navigate" size={13} color={colors.primary} />
-                  <Text style={[styles.locationText, { color: colors.primary }]}>
-                    {cidadeHeader}
-                  </Text>
-                </View>
-                <Text style={[styles.heroTitle, { color: colors.text }]}>
-                  O que você procura hoje?
+            <View style={{ flex: 1 }}>
+              <View style={styles.locationRow}>
+                <Ionicons name="navigate" size={13} color={colors.primary} />
+                <Text style={[styles.locationText, { color: colors.primary }]}>
+                  {cidadeHeader}
                 </Text>
               </View>
-            ) : (
-              <View style={{ flex: 1 }} />
-            )}
-            <Pressable
-              onPress={() => {
-                if (!session) {
-                  redirecionarParaCadastro(navigation);
-                  return;
-                }
-                navigation.navigate('Favoritos');
-              }}
-              style={[
-                styles.bellBtn,
-                { backgroundColor: colors.card, borderColor: colors.border },
-              ]}
-              accessibilityRole="button"
-              accessibilityLabel="Alertas de preço nos favoritos"
-            >
-              <Ionicons name="notifications-outline" size={18} color={colors.text} />
-              {favoritosIds.size > 0 ? (
-                <View style={[styles.bellDot, { backgroundColor: colors.primary }]} />
-              ) : null}
-            </Pressable>
+              <Text style={[styles.heroTitle, { color: colors.text }]}>
+                O que você procura hoje?
+              </Text>
+            </View>
+            {renderBellButton()}
           </View>
         ) : null}
 
-        {/* Search Input Box */}
-        <View
-          style={[
-            styles.searchBox,
-            {
-              backgroundColor: colors.card,
-              borderColor: searchFocused ? colors.primary : colors.border,
-            },
-            searchFocused &&
-              Platform.OS === 'web' && {
-                boxShadow: '0 0 0 2px rgba(14, 124, 102, 0.22)',
-              },
-          ]}
-        >
-          <Ionicons name="search-outline" size={20} color={colors.textMuted} />
-          <TextInput
-            value={termoBusca}
-            onChangeText={setTermoBusca}
-            placeholder="Buscar produtos, marcas ou lojas"
-            placeholderTextColor={colors.placeholder}
-            onSubmitEditing={handleSearch}
-            onFocus={() => setSearchFocused(true)}
-            onBlur={() => setSearchFocused(false)}
-            returnKeyType="search"
+        {/* Search Input Row (no modo mapa inclui o sino ao lado direito sem linha morta acima) */}
+        <View style={styles.searchRowWrap} pointerEvents="box-none">
+          <View
             style={[
-              styles.searchInput,
-              { color: colors.text },
-              Platform.OS === 'web' ? { outlineStyle: 'none' } : null,
-            ]}
-          />
-          {termoBusca.length > 0 ? (
-            <Pressable
-              onPress={() => setTermoBusca('')}
-              style={styles.clearBtn}
-              accessibilityRole="button"
-              accessibilityLabel="Limpar busca"
-            >
-              <Ionicons name="close-circle" size={18} color={colors.textMuted} />
-            </Pressable>
-          ) : null}
-          <Pressable
-            onPress={() => setMostrarFiltros((v) => !v)}
-            hitSlop={8}
-            style={[
-              styles.filterBtn,
+              styles.searchBox,
+              compactMapMode && styles.searchBoxMapOverlay,
               {
-                backgroundColor:
-                  mostrarFiltros || apenasPromocao ? colors.primary : colors.ink,
+                backgroundColor: colors.card,
+                borderColor: searchFocused ? colors.primary : colors.border,
               },
+              searchFocused &&
+                Platform.OS === 'web' && {
+                  boxShadow: '0 0 0 2px rgba(14, 124, 102, 0.22)',
+                },
             ]}
-            accessibilityRole="button"
-            accessibilityLabel="Opções de ordenação e filtros"
           >
-            <Ionicons
-              name="options-outline"
-              size={17}
-              color={colors.inkForeground}
+            <Ionicons name="search-outline" size={19} color={colors.textMuted} />
+            <TextInput
+              value={termoBusca}
+              onChangeText={setTermoBusca}
+              placeholder={
+                compactMapMode
+                  ? 'Buscar produtos ou lojas'
+                  : 'Buscar produtos, marcas ou lojas'
+              }
+              placeholderTextColor={colors.placeholder}
+              onSubmitEditing={handleSearch}
+              onFocus={() => setSearchFocused(true)}
+              onBlur={() => setSearchFocused(false)}
+              returnKeyType="search"
+              style={[
+                styles.searchInput,
+                compactMapMode && styles.searchInputCompact,
+                { color: colors.text },
+                Platform.OS === 'web' ? { outlineStyle: 'none' } : null,
+              ]}
             />
-          </Pressable>
+            {termoBusca.length > 0 ? (
+              <Pressable
+                onPress={() => setTermoBusca('')}
+                style={styles.clearBtn}
+                accessibilityRole="button"
+                accessibilityLabel="Limpar busca"
+              >
+                <Ionicons name="close-circle" size={18} color={colors.textMuted} />
+              </Pressable>
+            ) : null}
+            <Pressable
+              onPress={() => setMostrarFiltros((v) => !v)}
+              hitSlop={8}
+              style={[
+                styles.filterBtn,
+                compactMapMode && styles.filterBtnCompact,
+                {
+                  backgroundColor:
+                    mostrarFiltros || apenasPromocao ? colors.primary : colors.ink,
+                },
+              ]}
+              accessibilityRole="button"
+              accessibilityLabel="Opções de ordenação e filtros"
+            >
+              <Ionicons
+                name="options-outline"
+                size={17}
+                color={colors.inkForeground}
+              />
+            </Pressable>
+          </View>
+          {compactMapMode ? renderBellButton(styles.bellBtnMapOverlay) : null}
         </View>
 
         {/* Collapsible Filter Panel */}
@@ -1102,6 +1144,7 @@ export default function SearchScreen() {
           <View
             style={[
               styles.filterDrawer,
+              compactMapMode && styles.filterDrawerOverlay,
               { backgroundColor: colors.card, borderColor: colors.border },
             ]}
           >
@@ -1181,50 +1224,52 @@ export default function SearchScreen() {
           </View>
         ) : null}
 
-        {/* Suggestion Chips */}
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.chipsRow}
-        >
-          {chipsSugestao.map((chip) => {
-            const ativo =
-              termoBusca.trim().toLowerCase() === chip.toLowerCase();
-            return (
-              <Pressable
-                key={chip}
-                onPress={() => handleChipPress(chip)}
-                hitSlop={8}
-                accessibilityRole="button"
-                accessibilityLabel={chip}
-                style={[
-                  styles.chip,
-                  {
-                    backgroundColor: ativo ? colors.primarySoft : colors.card,
-                    borderColor: ativo ? colors.primary : colors.border,
-                  },
-                ]}
-              >
-                <Text
+        {/* Suggestion Chips (retiradas no modo mapa para liberar área visível) */}
+        {!compactMapMode ? (
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.chipsRow}
+          >
+            {chipsSugestao.map((chip) => {
+              const ativo =
+                termoBusca.trim().toLowerCase() === chip.toLowerCase();
+              return (
+                <Pressable
+                  key={chip}
+                  onPress={() => handleChipPress(chip)}
+                  hitSlop={8}
+                  accessibilityRole="button"
+                  accessibilityLabel={chip}
                   style={[
-                    styles.chipText,
+                    styles.chip,
                     {
-                      color: ativo
-                        ? colors.accentForeground
-                        : colors.textMuted,
+                      backgroundColor: ativo ? colors.primarySoft : colors.card,
+                      borderColor: ativo ? colors.primary : colors.border,
                     },
                   ]}
                 >
-                  {chip}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </ScrollView>
+                  <Text
+                    style={[
+                      styles.chipText,
+                      {
+                        color: ativo
+                          ? colors.accentForeground
+                          : colors.textMuted,
+                      },
+                    ]}
+                  >
+                    {chip}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </ScrollView>
+        ) : null}
 
         {/* Mobile/Tablet Portrait List / Map Switcher */}
         {!useSplitView ? (
-          <View style={styles.mobileModeRow}>
+          <View style={styles.mobileModeRow} pointerEvents="box-none">
             <SegmentedControl
               options={[
                 { value: MODO_LISTA, label: 'Ofertas' },
@@ -1232,12 +1277,30 @@ export default function SearchScreen() {
               ]}
               value={modoVisualizacao}
               onChange={setModoVisualizacao}
+              compact={compactMapMode}
+              style={compactMapMode ? styles.segmentedMapOverlay : undefined}
             />
             {compactMapMode ? (
-              <Text style={[styles.compactMapCount, { color: colors.textMuted }]}>
-                {produtosEnriquecidos.length}{' '}
-                {produtosEnriquecidos.length === 1 ? 'oferta' : 'ofertas'}
-              </Text>
+              <View style={styles.mapRightPillsRow} pointerEvents="box-none">
+                <View
+                  style={[
+                    styles.compactMapCountPill,
+                    { backgroundColor: colors.card, borderColor: colors.border },
+                  ]}
+                >
+                  <Text style={[styles.compactMapCount, tabularNums, { color: colors.text }]}>
+                    {produtosEnriquecidos.length}{' '}
+                    {produtosEnriquecidos.length === 1 ? 'oferta' : 'ofertas'}
+                  </Text>
+                </View>
+                <WeatherCard
+                  status={clima.status}
+                  dados={clima.data}
+                  stale={clima.stale}
+                  compact
+                  style={styles.weatherInlinePill}
+                />
+              </View>
             ) : null}
           </View>
         ) : null}
@@ -1284,7 +1347,7 @@ export default function SearchScreen() {
           <ActivityIndicator
             size="small"
             color={colors.primary}
-            style={{ marginVertical: 4 }}
+            style={{ marginVertical: 2 }}
           />
         ) : null}
       </View>
@@ -1349,6 +1412,8 @@ export default function SearchScreen() {
     );
   }
 
+  const isFullScreenMobileMap = !useSplitView && modoVisualizacao === MODO_MAPA;
+
   return (
     <FormScreen
       title="Buscar produtos"
@@ -1357,6 +1422,7 @@ export default function SearchScreen() {
       fullBleed
       hideHeader
       noBodyPadding
+      edgeToEdgeTop={isFullScreenMobileMap}
       error={feedError}
     >
       {useSplitView ? (
@@ -1365,11 +1431,17 @@ export default function SearchScreen() {
           {renderMapPanel()}
         </View>
       ) : modoVisualizacao === MODO_MAPA ? (
-        <View style={[styles.mobileSplitWrap, !useSidebarNav && styles.mobileSplitWrapDock]}>
-          <View style={styles.mobileTopControls}>
+        <View style={styles.mobileMapFullScreenWrap}>
+          {renderMapPanel({ fullScreenMobile: true })}
+          <View
+            style={[
+              styles.mobileFloatingTopControls,
+              { paddingTop: Math.max(insets?.top || 0, 10) },
+            ]}
+            pointerEvents="box-none"
+          >
             {renderSearchHeaderControls({ compactMapMode: true })}
           </View>
-          {renderMapPanel()}
         </View>
       ) : (
         renderLeftListColumn()
@@ -1412,14 +1484,19 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   controlsSectionCompact: {
-    gap: 10,
-    marginBottom: 4,
+    gap: 8,
+    marginBottom: 0,
   },
   headerTop: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 12,
+  },
+  searchRowWrap: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
   },
   bellBtn: {
     width: 40,
@@ -1429,6 +1506,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     ...shadows.soft,
+  },
+  bellBtnMapOverlay: {
+    width: 44,
+    height: 44,
+    borderRadius: radii.lg,
+    ...shadows.float,
   },
   bellDot: {
     position: 'absolute',
@@ -1475,6 +1558,7 @@ const styles = StyleSheet.create({
     letterSpacing: -0.4,
   },
   searchBox: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
@@ -1486,6 +1570,12 @@ const styles = StyleSheet.create({
     paddingVertical: 7,
     ...shadows.soft,
   },
+  searchBoxMapOverlay: {
+    paddingVertical: 3,
+    paddingRight: 5,
+    borderRadius: radii.lg,
+    ...shadows.float,
+  },
   searchInput: {
     flex: 1,
     fontFamily: fonts.sans,
@@ -1493,6 +1583,10 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     minHeight: 44,
     minWidth: 0,
+  },
+  searchInputCompact: {
+    paddingVertical: 2,
+    minHeight: 38,
   },
   clearBtn: {
     padding: 4,
@@ -1504,6 +1598,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  filterBtnCompact: {
+    width: 38,
+    height: 38,
+    borderRadius: radii.sm,
+  },
   filterDrawer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -1511,6 +1610,9 @@ const styles = StyleSheet.create({
     padding: 10,
     borderRadius: radii.lg,
     borderWidth: 1,
+  },
+  filterDrawerOverlay: {
+    ...shadows.float,
   },
   filterOptionPill: {
     paddingHorizontal: 12,
@@ -1547,12 +1649,34 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: 12,
+    gap: 8,
+  },
+  segmentedMapOverlay: {
+    ...shadows.float,
+  },
+  mapRightPillsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    flexShrink: 1,
+  },
+  compactMapCountPill: {
+    minHeight: 36,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: radii.full,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    ...shadows.soft,
   },
   compactMapCount: {
     fontFamily: fonts.sansSemiBold,
-    fontSize: 12,
-    fontWeight: '600',
+    fontSize: 11.5,
+    fontWeight: '700',
+  },
+  weatherInlinePill: {
+    ...shadows.soft,
   },
   aiBannerText: {
     fontFamily: fonts.sans,
@@ -1680,17 +1804,15 @@ const styles = StyleSheet.create({
     flex: 1,
     position: 'relative',
   },
+  mapPanelFullBleed: {
+    ...StyleSheet.absoluteFillObject,
+  },
   weatherFloatingWrap: {
     position: 'absolute',
     top: 18,
     right: 18,
     zIndex: 10,
     maxWidth: 260,
-  },
-  weatherFloatingWrapMobile: {
-    top: 10,
-    right: 10,
-    maxWidth: 220,
   },
   weatherFloatingCard: {
     borderRadius: radii.xl,
@@ -1704,13 +1826,16 @@ const styles = StyleSheet.create({
     borderRadius: radii.xl,
     borderWidth: 1,
     paddingHorizontal: 14,
-    paddingVertical: 11,
+    paddingVertical: 10,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 10,
     zIndex: 10,
     ...shadows.float,
+  },
+  floatingStoreCollapsedMobileDock: {
+    bottom: 84,
   },
   floatingCollapsedLeft: {
     flex: 1,
@@ -1749,58 +1874,80 @@ const styles = StyleSheet.create({
     right: 12,
     bottom: 12,
     width: undefined,
-    padding: 14,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
     borderRadius: radii.xl,
+  },
+  floatingStoreCardMobileDock: {
+    bottom: 84,
   },
   floatingHeader: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     justifyContent: 'space-between',
-    gap: 10,
+    gap: 8,
+  },
+  floatingInfoCol: {
+    flex: 1,
+    minWidth: 0,
+    gap: 2,
   },
   floatingPriceRightCol: {
     alignItems: 'flex-end',
-    gap: 4,
   },
-  mapCardHit: {
-    minHeight: 44,
+  floatingPriceTopRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  mapCardHitCompact: {
     justifyContent: 'center',
   },
   collapseMapCardBtn: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
+    width: 32,
+    height: 32,
+    borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
   },
   floatingEyebrow: {
     fontFamily: fonts.sansSemiBold,
-    fontSize: 12,
+    fontSize: 11.5,
     fontWeight: '600',
+    lineHeight: 15,
   },
   floatingStoreTitle: {
     fontFamily: fonts.display,
     fontSize: 17,
     fontWeight: '700',
-    minHeight: 44,
-    lineHeight: 44,
+    lineHeight: 22,
+  },
+  floatingStoreTitleMobile: {
+    fontSize: 15.5,
+    lineHeight: 20,
   },
   floatingProductSub: {
     fontFamily: fonts.sans,
-    fontSize: 12.5,
-    minHeight: 44,
-    lineHeight: 44,
+    fontSize: 12,
+    lineHeight: 17,
   },
   floatingPrice: {
     fontFamily: fonts.display,
     fontSize: 20,
     fontWeight: '700',
   },
+  floatingPriceMobile: {
+    fontSize: 17.5,
+  },
   floatingActions: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
     marginTop: 12,
+  },
+  floatingActionsMobile: {
+    gap: 6,
+    marginTop: 8,
   },
   routeBtn: {
     flex: 1,
@@ -1813,9 +1960,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     borderRadius: radii.md,
   },
+  routeBtnMobile: {
+    paddingVertical: 8,
+    paddingHorizontal: 10,
+  },
   routeBtnText: {
     fontFamily: fonts.sansSemiBold,
-    fontSize: 13.5,
+    fontSize: 13,
     fontWeight: '600',
   },
   iconActionBtn: {
@@ -1826,15 +1977,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  mobileSplitWrap: {
+  mobileMapFullScreenWrap: {
     flex: 1,
+    position: 'relative',
   },
-  mobileSplitWrapDock: {
-    paddingBottom: 88,
-  },
-  mobileTopControls: {
-    paddingHorizontal: 16,
-    paddingTop: 10,
+  mobileFloatingTopControls: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    zIndex: 20,
+    paddingHorizontal: 12,
     paddingBottom: 6,
   },
   emptyText: {

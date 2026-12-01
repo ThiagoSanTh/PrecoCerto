@@ -510,6 +510,19 @@ export function buildLojasMapHtml(dadosMapa) {
       color: #0E7C66 !important;
     }
 
+    @media (max-width: 767px) {
+      .leaflet-bottom.leaflet-right .leaflet-control-zoom {
+        margin-bottom: 224px !important;
+        margin-right: 12px !important;
+      }
+      .leaflet-bottom.leaflet-right .leaflet-control-attribution {
+        font-size: 9px !important;
+        padding: 1px 5px !important;
+        margin-bottom: 2px !important;
+        opacity: 0.55;
+      }
+    }
+
     /* Pins das lojas na paleta oficial (#0F1D22 ink, #0E7C66 primary, #B6F035 highlight) */
     .pin-wrap {
       position: relative;
@@ -1116,9 +1129,10 @@ export function buildLojasMapHtml(dadosMapa) {
       );
 
       if (opts.ajustarBounds !== false) {
+        var isNarrow = window.innerWidth < 768;
         map.fitBounds(L.latLngBounds(linhaReta), {
-          paddingTopLeft: [48, 68],
-          paddingBottomRight: [48, 120],
+          paddingTopLeft: isNarrow ? [36, 128] : [48, 68],
+          paddingBottomRight: isNarrow ? [36, 240] : [48, 120],
           maxZoom: 16
         });
       }
