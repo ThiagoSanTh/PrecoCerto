@@ -93,3 +93,8 @@ export async function buscarLojasPorNome(nome, page = 1, pageSize = 20) {
   });
   return normalizarPaginado(data);
 }
+
+export async function excluirLoja(id, senhaAtual) {
+  await api.post(`/Lojas/${encodeURIComponent(String(id))}/excluir`, { senhaAtual });
+  invalidarLojasCache();
+}

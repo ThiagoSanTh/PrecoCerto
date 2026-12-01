@@ -9,6 +9,7 @@ using Pc.Dominio.Validacoes;
 using Pc.Servico.Excecoes;
 using Pc.Servico.Interfaces;
 using Pc.WebApi.Authorization;
+using Pc.WebApi.DTOs.Comum;
 using Pc.WebApi.DTOs.Estabelecimentos;
 using Pc.WebApi.Extensions;
 using Pc.WebApi.Helpers;
@@ -255,6 +256,37 @@ namespace Pc.WebApi.Controllers
 
             if (_presenca != null)
                 await _presenca.RevogarLojaAsync(id);
+            return NoContent();
+        }
+
+        [HttpPost("{id:guid}/excluir")]
+        [Authorize]
+        public async Task<IActionResult> ExcluirMinhaLoja(Guid id, [FromBody] ConfirmarSenhaDto dto)
+        {
+            if (!ModelState.IsValid)
+                return ValidationProblem(ModelState);
+
+            var usuarioId = User.GetUserId();
+            if (usuarioId is null || usuarioId == Guid.Empty)
+                return Forbid();
+
+            var loja = await _lojaServico.ObterPorIdAsync(id);
+            if (loja is null)
+                return NotFound(new { message = "Loja não encontrada." });
+
+            if (loja.UsuarioId != usuarioId.Value)
+                return Forbid();
+
+            if (!await _usuarioServico.ValidarSenhaAtualAsync(usuarioId.Value, dto.SenhaAtual))
+                return BadRequest(new { message = "Senha atual incorreta." });
+
+            var inutilizada = await _lojaServico.InutilizarAsync(id);
+            if (!inutilizada)
+                return NotFound(new { message = "Loja não encontrada." });
+
+            if (_presenca != null)
+                await _presenca.RevogarLojaAsync(id);
+
             return NoContent();
         }
 

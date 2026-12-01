@@ -1,6 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Pc.Dominio.Comum;
 using Pc.Dominio.Entities.Estabelecimentos;
+using Pc.Dominio.Enums;
 using Pc.Infraestrutura;
 using Pc.Repositorio.Comum;
 using Pc.Repositorio.Interfaces;
@@ -14,7 +15,7 @@ namespace Pc.Repositorio.Implementacoes
         }
 
         private IQueryable<Loja> QueryComEndereco() =>
-            _context.Lojas.AsNoTracking().Include(l => l.Endereco);
+            _context.Lojas.AsNoTracking().Where(l => l.Ativo).Include(l => l.Endereco);
 
         public override async Task<Loja?> ObterPorIdAsync(Guid id)
         {
@@ -29,7 +30,7 @@ namespace Pc.Repositorio.Implementacoes
 
         public async Task<PaginacaoResultado<Loja>> ListarPaginadoAsync(PaginacaoParametros paginacao)
         {
-            var total = await _context.Lojas.AsNoTracking().CountAsync();
+            var total = await _context.Lojas.AsNoTracking().Where(l => l.Ativo).CountAsync();
             var items = await QueryComEndereco()
                 .OrderBy(l => l.NomeFantasia)
                 .Skip(paginacao.Skip)
@@ -71,7 +72,7 @@ namespace Pc.Repositorio.Implementacoes
 
             var pattern = $"%{SqlLikeHelper.EscapeLike(nome.Trim())}%";
             var filtrado = _context.Lojas.AsNoTracking()
-                .Where(l => EF.Functions.ILike(l.NomeFantasia, pattern, "\\"));
+                .Where(l => l.Ativo && EF.Functions.ILike(l.NomeFantasia, pattern, "\\"));
             var total = await filtrado.CountAsync();
             var items = await QueryComEndereco()
                 .Where(l => EF.Functions.ILike(l.NomeFantasia, pattern, "\\"))
@@ -111,6 +112,57 @@ namespace Pc.Repositorio.Implementacoes
         {
             return await QueryComEndereco()
                 .FirstOrDefaultAsync(l => l.UsuarioId == usuarioId);
+        }
+
+        public async Task<bool> InutilizarAsync(Guid lojaId)
+        {
+            var loja = await _context.Lojas.FirstOrDefaultAsync(l => l.Id == lojaId && l.Ativo);
+            if (loja is null)
+                return false;
+
+            var agora = DateTime.UtcNow;
+            var donoId = loja.UsuarioId;
+
+            loja.Ativo = false;
+            loja.UsuarioId = null;
+            loja.DataAtualizacao = agora;
+
+            var ofertas = await _context.Ofertas
+                .Where(o => o.LojaId == lojaId && o.Ativo)
+                .ToListAsync();
+            foreach (var oferta in ofertas)
+            {
+                oferta.Ativo = false;
+                oferta.DataAtualizacao = agora;
+            }
+
+            var vendedores = await _context.Usuarios
+                .Where(u => u.LojaVinculadaId == lojaId)
+                .ToListAsync();
+            foreach (var vendedor in vendedores)
+            {
+                vendedor.LojaVinculadaId = null;
+                vendedor.Cargo = null;
+                vendedor.Papel = PapelUsuario.Cliente;
+                vendedor.Tipo = TipoUsuario.Cliente;
+                vendedor.DataAtualizacao = agora;
+            }
+
+            if (donoId.HasValue)
+            {
+                var dono = await _context.Usuarios.FirstOrDefaultAsync(u => u.Id == donoId.Value);
+                if (dono is not null)
+                {
+                    dono.Papel = PapelUsuario.Cliente;
+                    dono.Tipo = TipoUsuario.Cliente;
+                    dono.LojaVinculadaId = null;
+                    dono.Cargo = null;
+                    dono.DataAtualizacao = agora;
+                }
+            }
+
+            await _context.SaveChangesAsync();
+            return true;
         }
 
         public override async Task<Loja> AdicionarAsync(Loja loja)
