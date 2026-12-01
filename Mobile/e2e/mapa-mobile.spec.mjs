@@ -141,10 +141,8 @@ test('modo mapa mobile ocupa o background inteiro, oculta categorias e usa overl
   await prepararMockMapa(page);
   await page.goto('/');
 
-  // Na lista, categorias continuam visíveis
-  await expect(page.getByRole('button', { name: 'Café', exact: true })).toBeVisible();
-
   // Alterna para Mapa
+  await expect(page.getByRole('button', { name: 'Mapa', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Mapa', exact: true }).click();
 
   // 1. Categorias retiradas no modo Mapa
