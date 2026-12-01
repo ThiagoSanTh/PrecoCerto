@@ -1,14 +1,98 @@
+using Pc.Repositorio.Comum;
+using Pc.Servico.Implementacoes;
 using Pc.Servico.Interfaces.MotorIA;
 using Pc.Servico.Modelos.MotorIA;
 
 namespace Pc.Servico.Implementacoes.MotorIA
 {
     /// <summary>
-    /// Score = Σ (criterio_i × peso_i) / Σ pesos_ativos
-    /// Critérios normalizados em [0,1] onde 1 = melhor.
+    /// Equação Contextual Multicritério (PFC Seção 4.5.4):
+    /// S = (P * wp) + (D * fc * wd)
+    /// Menor S = melhor posição no ranking.
+    /// - Baixa urgência: wp = 0.7, wd = 0.3
+    /// - Alta urgência: wp = 0.3, wd = 0.7
+    /// - Clima estável: fc = 1.0 | Chuva: fc = 2.0
     /// </summary>
     public class MotorPontuacaoIA : IMotorPontuacaoIA
     {
+        public const decimal PesoPrecoBaixaUrgencia = 0.7m;
+        public const decimal PesoDistanciaBaixaUrgencia = 0.3m;
+        public const decimal PesoPrecoAltaUrgencia = 0.3m;
+        public const decimal PesoDistanciaAltaUrgencia = 0.7m;
+        public const decimal FatorClimaEstavel = 1.0m;
+        public const decimal FatorClimaChuva = 2.0m;
+
+        public static (decimal Wp, decimal Wd) ObterPesosUrgencia(bool urgenciaAlta) =>
+            urgenciaAlta
+                ? (PesoPrecoAltaUrgencia, PesoDistanciaAltaUrgencia)
+                : (PesoPrecoBaixaUrgencia, PesoDistanciaBaixaUrgencia);
+
+        public static decimal ObterFatorClimatico(bool? chuva, int? codigoClimaWmo = null) =>
+            (chuva == true || ClimaWmo.EhChuva(codigoClimaWmo))
+                ? FatorClimaChuva
+                : FatorClimaEstavel;
+
+        public static bool CoordenadasValidas(decimal? lat, decimal? lon) =>
+            lat.HasValue && lon.HasValue
+            && lat.Value is >= -90m and <= 90m
+            && lon.Value is >= -180m and <= 180m;
+
+        public static bool CoordenadasValidas(double? lat, double? lon) =>
+            lat.HasValue && lon.HasValue
+            && !double.IsNaN(lat.Value) && !double.IsInfinity(lat.Value)
+            && !double.IsNaN(lon.Value) && !double.IsInfinity(lon.Value)
+            && lat.Value is >= -90.0 and <= 90.0
+            && lon.Value is >= -180.0 and <= 180.0;
+
+        /// <summary>
+        /// Calcula a distância Haversine em km quando coordenadas do consumidor e da loja são válidas;
+        /// caso contrário usa a distância real pré-informada (>= 0) ou null sem gerar distância artificial.
+        /// </summary>
+        public static decimal? ResolverDistanciaKm(
+            double? latConsumidor,
+            double? lonConsumidor,
+            decimal? latLoja,
+            decimal? lonLoja,
+            decimal? distanciaPreCalculadaKm)
+        {
+            if (CoordenadasValidas(latConsumidor, lonConsumidor) && CoordenadasValidas(latLoja, lonLoja))
+            {
+                return GeoHelper.CalcularDistanciaKm(
+                    (decimal)latConsumidor!.Value,
+                    (decimal)lonConsumidor!.Value,
+                    latLoja!.Value,
+                    lonLoja!.Value);
+            }
+
+            if ((latConsumidor.HasValue || lonConsumidor.HasValue) && !CoordenadasValidas(latConsumidor, lonConsumidor))
+                return null;
+
+            if ((latLoja.HasValue || lonLoja.HasValue) && !CoordenadasValidas(latLoja, lonLoja))
+                return null;
+
+            if (distanciaPreCalculadaKm.HasValue && distanciaPreCalculadaKm.Value >= 0m)
+                return distanciaPreCalculadaKm.Value;
+
+            return null;
+        }
+
+        /// <summary>
+        /// Calcula S = (P * wp) + (D * fc * wd) com precisão decimal exata (arredondado a 2 casas decimais).
+        /// </summary>
+        public static decimal CalcularScoreContextual(
+            decimal preco,
+            decimal? distanciaKm,
+            bool urgenciaAlta,
+            bool chuva)
+        {
+            var (wp, wd) = ObterPesosUrgencia(urgenciaAlta);
+            var fc = chuva ? FatorClimaChuva : FatorClimaEstavel;
+            var p = preco > 0m ? preco : 0m;
+            var d = distanciaKm is >= 0m ? distanciaKm.Value : 0m;
+            var score = (p * wp) + (d * fc * wd);
+            return Math.Round(score, 2, MidpointRounding.AwayFromZero);
+        }
+
         public void Pontuar(ContextoIA contexto)
         {
             var candidatos = contexto.Candidatos;
@@ -16,9 +100,30 @@ namespace Pc.Servico.Implementacoes.MotorIA
                 return;
 
             var precos = candidatos.Where(c => c.Preco.HasValue).Select(c => c.Preco!.Value).ToList();
-            var dists = candidatos.Where(c => c.DistanciaKm.HasValue).Select(c => c.DistanciaKm!.Value).ToList();
-
             var (precoMin, precoMax) = CalcularLimitesRobusto(precos);
+
+            var chuva = contexto.Chuva == true || ClimaWmo.EhChuva(contexto.CodigoClimaWmo);
+
+            foreach (var c in candidatos)
+            {
+                c.DistanciaKm = ResolverDistanciaKm(
+                    contexto.Latitude,
+                    contexto.Longitude,
+                    c.LatitudeLoja,
+                    c.LongitudeLoja,
+                    c.DistanciaKm);
+
+                var scoreDec = CalcularScoreContextual(
+                    c.Preco ?? 0m,
+                    c.DistanciaKm,
+                    contexto.UrgenciaAlta,
+                    chuva);
+
+                c.ScoreContextual = scoreDec;
+                c.Score = (double)scoreDec;
+            }
+
+            var dists = candidatos.Where(c => c.DistanciaKm.HasValue).Select(c => c.DistanciaKm!.Value).ToList();
             var (distMin, distMax) = CalcularLimitesRobusto(dists);
 
             foreach (var c in candidatos)
@@ -39,33 +144,18 @@ namespace Pc.Servico.Implementacoes.MotorIA
                         : 0.5,
                     Conveniencia = 0.5
                 };
-
                 crit.Conveniencia = (crit.Disponibilidade + crit.Distancia) / 2.0;
                 c.Criterios = crit;
-
-                var pesos = contexto.Pesos;
-                double somaPesos = 0;
-                double soma = 0;
-                void Acc(double peso, double valor)
-                {
-                    if (peso <= 0) return;
-                    somaPesos += peso;
-                    soma += valor * peso;
-                }
-
-                Acc(pesos.Preco, crit.Preco);
-                Acc(pesos.Distancia, crit.Distancia);
-                Acc(pesos.Promocao, crit.Promocao);
-                Acc(pesos.Disponibilidade, crit.Disponibilidade);
-                Acc(pesos.Entrega, crit.Entrega);
-                Acc(pesos.Avaliacao, crit.Avaliacao);
-                Acc(pesos.Conveniencia, crit.Conveniencia);
-
-                c.Score = somaPesos > 0 ? Math.Round(soma / somaPesos, 4) : 0;
                 c.Motivos = MontarMotivos(c, contexto);
             }
 
-            contexto.Candidatos = candidatos.OrderByDescending(x => x.Score).ToList();
+            // Menor Score (S) = melhor posição no ranking (PFC 4.5.4).
+            // Desempate determinístico: menor preço, depois menor distância.
+            contexto.Candidatos = candidatos
+                .OrderBy(x => x.ScoreContextual)
+                .ThenBy(x => x.Preco ?? decimal.MaxValue)
+                .ThenBy(x => x.DistanciaKm ?? decimal.MaxValue)
+                .ToList();
         }
 
         private static (decimal Min, decimal Max) CalcularLimitesRobusto(List<decimal> valores)

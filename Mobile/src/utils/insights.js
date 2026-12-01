@@ -8,45 +8,197 @@ function normalizarTexto(str) {
     .replace(/[\u0300-\u036f]/g, '');
 }
 
+const CODIGOS_WMO_CHUVA = new Set([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99]);
+
+export function obterPesosUrgencia(urgencia = 'baixa') {
+  const norm = normalizarTexto(urgencia);
+  if (norm === 'alta' || norm === 'urgente' || norm === 'high') {
+    return { urgencia: 'alta', wp: 0.3, wd: 0.7 };
+  }
+  return { urgencia: 'baixa', wp: 0.7, wd: 0.3 };
+}
+
+export function obterFatorClimatico(clima = 'estavel') {
+  if (clima === 2 || clima === 2.0 || clima === true) return 2.0;
+  if (clima === 1 || clima === 1.0 || clima === false || clima == null) return 1.0;
+
+  if (typeof clima === 'number') {
+    return CODIGOS_WMO_CHUVA.has(clima) ? 2.0 : 1.0;
+  }
+
+  if (typeof clima === 'string') {
+    const norm = normalizarTexto(clima);
+    if (
+      norm === 'chuva' ||
+      norm === 'chuvoso' ||
+      norm === 'rain' ||
+      norm === 'drizzle' ||
+      norm === 'thunder' ||
+      norm === 'garoa' ||
+      norm === 'tempestade'
+    ) {
+      return 2.0;
+    }
+    return 1.0;
+  }
+
+  if (typeof clima === 'object') {
+    if (clima.chovendo === true || clima.chuva === true) return 2.0;
+    if (Number.isFinite(Number(clima.fc)) && (Number(clima.fc) === 1 || Number(clima.fc) === 2)) {
+      return Number(clima.fc);
+    }
+    const atual = clima.atual ?? clima.Atual ?? clima.data?.atual ?? clima;
+    const codigo = Number(atual?.codigoClima ?? atual?.CodigoClima);
+    if (Number.isFinite(codigo) && CODIGOS_WMO_CHUVA.has(codigo)) return 2.0;
+    const icone = normalizarTexto(atual?.icone ?? atual?.Icone);
+    if (icone === 'rain' || icone === 'drizzle' || icone === 'thunder') return 2.0;
+    const desc = normalizarTexto(atual?.descricao ?? atual?.Descricao ?? clima.condicao);
+    if (desc.includes('chuva') || desc.includes('garoa') || desc.includes('tempestade')) {
+      return 2.0;
+    }
+    const precip = Number(atual?.precipitacao ?? atual?.Precipitacao);
+    if (Number.isFinite(precip) && precip > 0) return 2.0;
+  }
+
+  return 1.0;
+}
+
+/**
+ * Equação PFC Seção 4.5.4: S = (P * wp) + (D * fc * wd)
+ * Menor S = melhor posição no ranking.
+ */
+export function calcularScoreContextual({
+  preco,
+  distanciaKm = 0,
+  urgencia = 'baixa',
+  clima = 'estavel',
+  fc: fcExplicito,
+  wp: wpExplicito,
+  wd: wdExplicito,
+} = {}) {
+  const p = Number(preco);
+  if (!Number.isFinite(p) || p <= 0) return null;
+
+  const dBruto = distanciaKm == null ? 0 : Number(distanciaKm);
+  const d = Number.isFinite(dBruto) && dBruto >= 0 ? dBruto : 0;
+
+  const pesos = obterPesosUrgencia(urgencia);
+  const wp = Number.isFinite(Number(wpExplicito)) ? Number(wpExplicito) : pesos.wp;
+  const wd = Number.isFinite(Number(wdExplicito)) ? Number(wdExplicito) : pesos.wd;
+  const fc = Number.isFinite(Number(fcExplicito))
+    ? Number(fcExplicito)
+    : obterFatorClimatico(clima);
+
+  const pCents = Math.round(p * 100);
+  const wpTenth = Math.round(wp * 10);
+  const wdTenth = Math.round(wd * 10);
+  const fcInt = Math.round(fc * 10);
+
+  // Caminho inteiro exato quando parâmetros seguem escala decimal padrão (evita imprecisão IEEE-754)
+  if (
+    Math.abs(p * 100 - pCents) < 1e-6 &&
+    Math.abs(wp * 10 - wpTenth) < 1e-6 &&
+    Math.abs(wd * 10 - wdTenth) < 1e-6 &&
+    Math.abs(fc * 10 - fcInt) < 1e-6
+  ) {
+    const termoPrecoMicro = pCents * wpTenth * 100; // escala 1e-5
+    const termoDistMicro = Math.round(d * 1000) * fcInt * wdTenth; // escala 1e-5
+    const soma = (termoPrecoMicro + termoDistMicro) / 100000;
+    return Number(soma.toFixed(2));
+  }
+
+  const score = p * wp + d * fc * wd;
+  return Number(score.toFixed(2));
+}
+
+export function ofertaElegivelParaRanking(item) {
+  if (!item || typeof item !== 'object') return false;
+  if (item.disponivel === false || item.Disponivel === false || item.ativo === false || item.Ativo === false) {
+    return false;
+  }
+  const preco = Number(item.preco ?? item.Preco ?? item.precoExibicao ?? item.precoBase);
+  if (!Number.isFinite(preco) || preco <= 0) return false;
+
+  const estoqueBruto =
+    item.quantidadeEstoque ??
+    item.QuantidadeEstoque ??
+    item.estoque ??
+    item.Estoque ??
+    undefined;
+  if (estoqueBruto !== undefined && estoqueBruto !== null && estoqueBruto !== '') {
+    const qtd = Number(estoqueBruto);
+    if (!Number.isFinite(qtd) || qtd <= 0) return false;
+  }
+  return true;
+}
+
+export function chaveProdutoOferta(item) {
+  const pid = item?.produtoId ?? item?.ProdutoId;
+  if (pid != null && String(pid).trim() !== '') {
+    return `id:${String(pid).trim().toLowerCase()}`;
+  }
+  const nome = normalizarTexto(item?.nomeProduto ?? item?.NomeProduto ?? item?.nome ?? item?.Nome);
+  if (nome) return `nome:${nome}`;
+  return '';
+}
+
 export function calcularEconomiaBusca(itens) {
   if (!Array.isArray(itens) || itens.length < 2) return null;
 
-  const validos = itens
-    .map((item) => ({
+  const porProduto = new Map();
+  itens.forEach((item) => {
+    if (!ofertaElegivelParaRanking(item)) return;
+    const preco = Number(item?.preco ?? item?.precoExibicao ?? item?.precoBase);
+    if (!Number.isFinite(preco) || preco <= 0) return;
+    const chave = chaveProdutoOferta(item) || '__unico__';
+    if (!porProduto.has(chave)) porProduto.set(chave, []);
+    porProduto.get(chave).push({
       item,
-      preco: Number(item?.preco ?? item?.precoExibicao ?? item?.precoBase),
+      preco,
       lojaId: item?.lojaId ?? item?.LojaId ?? item?.lojaNome ?? item?.id,
-    }))
-    .filter((x) => Number.isFinite(x.preco) && x.preco > 0);
+    });
+  });
 
-  if (validos.length < 2) return null;
+  let melhorEconomia = null;
+  for (const validos of porProduto.values()) {
+    if (validos.length < 2) continue;
+    const lojasDistintas = new Set(validos.map((v) => String(v.lojaId)));
+    if (lojasDistintas.size < 2) continue;
 
-  const lojasDistintas = new Set(validos.map((v) => String(v.lojaId)));
-  if (lojasDistintas.size < 2) return null;
+    validos.sort((a, b) => a.preco - b.preco);
+    const menor = validos[0];
+    const maior = validos[validos.length - 1];
+    const economia = Number((maior.preco - menor.preco).toFixed(2));
+    if (economia <= 0) continue;
 
-  validos.sort((a, b) => a.preco - b.preco);
-  const menor = validos[0];
-  const maior = validos[validos.length - 1];
-  const economia = Number((maior.preco - menor.preco).toFixed(2));
+    if (!melhorEconomia || economia > melhorEconomia.economia) {
+      melhorEconomia = {
+        economia,
+        menorPreco: menor.preco,
+        maiorPreco: maior.preco,
+        melhorLojaId: menor.item.lojaId ?? null,
+        melhorLojaNome: menor.item.lojaNome || menor.item.lojaNomeFantasia || 'loja mais barata',
+        melhorCaminhada: menor.item.caminhadaFormatada || null,
+        melhorItem: menor.item,
+      };
+    }
+  }
 
-  if (economia <= 0) return null;
-
-  return {
-    economia,
-    menorPreco: menor.preco,
-    maiorPreco: maior.preco,
-    melhorLojaId: menor.item.lojaId ?? null,
-    melhorLojaNome: menor.item.lojaNome || menor.item.lojaNomeFantasia || 'loja mais barata',
-    melhorCaminhada: menor.item.caminhadaFormatada || null,
-    melhorItem: menor.item,
-  };
+  return melhorEconomia;
 }
 
-export function enriquecerEOrdenarResultadosBusca(
+export function ranquearOfertasContextualmente(
   itens,
-  lojas = [],
-  localizacaoCliente = null,
-  { ordenarPor = 'preco', apenasPromocao = false } = {}
+  {
+    lojas = [],
+    localizacaoCliente = null,
+    urgencia = 'baixa',
+    clima = 'estavel',
+    produtoAlvo = null,
+    fc: fcExplicito,
+    wp: wpExplicito,
+    wd: wdExplicito,
+  } = {}
 ) {
   if (!Array.isArray(itens)) return [];
 
@@ -56,21 +208,189 @@ export function enriquecerEOrdenarResultadosBusca(
     if (id != null) mapaLojas.set(String(id), l);
   });
 
-  const filtrados = apenasPromocao
-    ? itens.filter((item) => {
+  const elegiveis = itens.filter(ofertaElegivelParaRanking);
+  if (elegiveis.length === 0) return [];
+
+  let grupoFiltrado = elegiveis;
+  const alvoTrim = produtoAlvo != null ? String(produtoAlvo).trim() : '';
+  if (alvoTrim) {
+    const alvoNorm = normalizarTexto(alvoTrim);
+    grupoFiltrado = elegiveis.filter((item) => {
+      const pid = String(item?.produtoId ?? item?.ProdutoId ?? '').trim().toLowerCase();
+      const nome = normalizarTexto(item?.nomeProduto ?? item?.NomeProduto ?? item?.nome ?? item?.Nome);
+      return pid === alvoNorm || nome === alvoNorm;
+    });
+  } else {
+    const chavesDistintas = new Set(elegiveis.map(chaveProdutoOferta).filter(Boolean));
+    if (chavesDistintas.size > 1) {
+      const chaveBase = chaveProdutoOferta(elegiveis[0]);
+      if (chaveBase) {
+        grupoFiltrado = elegiveis.filter((item) => chaveProdutoOferta(item) === chaveBase);
+      }
+    }
+  }
+
+  const fc = Number.isFinite(Number(fcExplicito))
+    ? Number(fcExplicito)
+    : obterFatorClimatico(clima);
+  const pesos = obterPesosUrgencia(urgencia);
+  const wp = Number.isFinite(Number(wpExplicito)) ? Number(wpExplicito) : pesos.wp;
+  const wd = Number.isFinite(Number(wdExplicito)) ? Number(wdExplicito) : pesos.wd;
+
+  const comScore = grupoFiltrado
+    .map((item) => {
+      const loja = item?.lojaId ? mapaLojas.get(String(item.lojaId)) : null;
+      const latLoja =
+        loja?.latitude ??
+        loja?.Latitude ??
+        loja?.endereco?.latitude ??
+        loja?.Endereco?.Latitude ??
+        item?.latitude ??
+        item?.Latitude ??
+        item?.lojaLat ??
+        null;
+      const lngLoja =
+        loja?.longitude ??
+        loja?.Longitude ??
+        loja?.endereco?.longitude ??
+        loja?.Endereco?.Longitude ??
+        item?.longitude ??
+        item?.Longitude ??
+        item?.lojaLng ??
+        null;
+
+      const temCoordsParaHaversine =
+        localizacaoCliente?.latitude !== undefined ||
+        localizacaoCliente?.longitude !== undefined ||
+        latLoja != null ||
+        lngLoja != null;
+
+      let distanciaKm = null;
+      if (temCoordsParaHaversine) {
+        distanciaKm = calcularDistanciaKm(
+          localizacaoCliente?.latitude,
+          localizacaoCliente?.longitude,
+          latLoja,
+          lngLoja
+        );
+      } else {
+        const dExplicita = Number(item?.distanciaKm ?? item?.DistanciaKm);
+        if (
+          (item?.distanciaKm != null || item?.DistanciaKm != null) &&
+          Number.isFinite(dExplicita) &&
+          dExplicita >= 0
+        ) {
+          distanciaKm = dExplicita;
+        }
+      }
+
+      const precoNum = Number(item?.preco ?? item?.Preco ?? item?.precoExibicao ?? item?.precoBase);
+      const scoreContextual = calcularScoreContextual({
+        preco: precoNum,
+        distanciaKm: distanciaKm ?? 0,
+        urgencia,
+        clima,
+        fc,
+        wp,
+        wd,
+      });
+
+      return {
+        ...item,
+        preco: precoNum,
+        distanciaKm,
+        scoreContextual,
+        fatorClimatico: fc,
+        pesoPreco: wp,
+        pesoDistancia: wd,
+      };
+    })
+    .filter((item) => item.scoreContextual != null);
+
+  comScore.sort((a, b) => {
+    if (a.scoreContextual !== b.scoreContextual) {
+      return a.scoreContextual - b.scoreContextual;
+    }
+    if (a.preco !== b.preco) {
+      return a.preco - b.preco;
+    }
+    const da = a.distanciaKm ?? Infinity;
+    const db = b.distanciaKm ?? Infinity;
+    return da - db;
+  });
+
+  return comScore.map((item, idx) => ({
+    ...item,
+    posicaoRanking: idx + 1,
+    melhorOpcaoContextual: idx === 0,
+  }));
+}
+
+export function enriquecerEOrdenarResultadosBusca(
+  itens,
+  lojas = [],
+  localizacaoCliente = null,
+  {
+    ordenarPor = 'preco',
+    apenasPromocao = false,
+    urgencia = 'baixa',
+    clima = 'estavel',
+    produtoAlvo = null,
+  } = {}
+) {
+  if (!Array.isArray(itens)) return [];
+
+  const mapaLojas = new Map();
+  (lojas || []).forEach((l) => {
+    const id = l?.id ?? l?.Id;
+    if (id != null) mapaLojas.set(String(id), l);
+  });
+
+  const elegiveis = itens.filter(ofertaElegivelParaRanking);
+
+  const filtradosPromo = apenasPromocao
+    ? elegiveis.filter((item) => {
         const atual = Number(item?.preco ?? item?.precoExibicao);
         const ant = Number(item?.precoAnterior);
         return Boolean(item?.emPromocao) || (Number.isFinite(ant) && ant > atual);
       })
-    : itens;
+    : elegiveis;
 
-  let menorPrecoGlobal = Infinity;
+  let filtrados = filtradosPromo;
+  const alvoTrim = produtoAlvo != null ? String(produtoAlvo).trim() : '';
+  if (alvoTrim) {
+    const alvoNorm = normalizarTexto(alvoTrim);
+    filtrados = filtradosPromo.filter((item) => {
+      const pid = String(item?.produtoId ?? item?.ProdutoId ?? '').trim().toLowerCase();
+      const nome = normalizarTexto(item?.nomeProduto ?? item?.NomeProduto ?? item?.nome ?? item?.Nome);
+      return pid === alvoNorm || nome === alvoNorm;
+    });
+  } else if (ordenarPor === 'contextual' || ordenarPor === 'recomendado') {
+    const chavesDistintas = new Set(filtradosPromo.map(chaveProdutoOferta).filter(Boolean));
+    if (chavesDistintas.size > 1) {
+      const chaveBase = chaveProdutoOferta(filtradosPromo[0]);
+      if (chaveBase) {
+        filtrados = filtradosPromo.filter((item) => chaveProdutoOferta(item) === chaveBase);
+      }
+    }
+  }
+
+  const menorPrecoPorProduto = new Map();
+  const contagemPorProduto = new Map();
   filtrados.forEach((item) => {
+    const chave = chaveProdutoOferta(item) || '__unico__';
     const p = Number(item?.preco ?? item?.precoExibicao ?? item?.precoBase);
-    if (Number.isFinite(p) && p > 0 && p < menorPrecoGlobal) {
-      menorPrecoGlobal = p;
+    contagemPorProduto.set(chave, (contagemPorProduto.get(chave) || 0) + 1);
+    if (Number.isFinite(p) && p > 0) {
+      const atual = menorPrecoPorProduto.get(chave);
+      if (atual === undefined || p < atual) {
+        menorPrecoPorProduto.set(chave, p);
+      }
     }
   });
+
+  const fc = obterFatorClimatico(clima);
+  const pesos = obterPesosUrgencia(urgencia);
 
   const enriquecidos = filtrados.map((item) => {
     const loja = item?.lojaId ? mapaLojas.get(String(item.lojaId)) : null;
@@ -80,6 +400,7 @@ export function enriquecerEOrdenarResultadosBusca(
       loja?.endereco?.latitude ??
       loja?.Endereco?.Latitude ??
       item?.latitude ??
+      item?.Latitude ??
       null;
     const lngLoja =
       loja?.longitude ??
@@ -87,14 +408,33 @@ export function enriquecerEOrdenarResultadosBusca(
       loja?.endereco?.longitude ??
       loja?.Endereco?.Longitude ??
       item?.longitude ??
+      item?.Longitude ??
       null;
 
-    const distanciaKm = calcularDistanciaKm(
-      localizacaoCliente?.latitude,
-      localizacaoCliente?.longitude,
-      latLoja,
-      lngLoja
-    );
+    const temCoordsParaHaversine =
+      localizacaoCliente?.latitude !== undefined ||
+      localizacaoCliente?.longitude !== undefined ||
+      latLoja != null ||
+      lngLoja != null;
+
+    let distanciaKm = null;
+    if (temCoordsParaHaversine) {
+      distanciaKm = calcularDistanciaKm(
+        localizacaoCliente?.latitude,
+        localizacaoCliente?.longitude,
+        latLoja,
+        lngLoja
+      );
+    } else {
+      const dExplicita = Number(item?.distanciaKm ?? item?.DistanciaKm);
+      if (
+        (item?.distanciaKm != null || item?.DistanciaKm != null) &&
+        Number.isFinite(dExplicita) &&
+        dExplicita >= 0
+      ) {
+        distanciaKm = dExplicita;
+      }
+    }
 
     const notaBruta = loja?.mediaAvaliacoes ?? loja?.MediaAvaliacoes ?? null;
     const notaLoja =
@@ -103,6 +443,19 @@ export function enriquecerEOrdenarResultadosBusca(
         : null;
 
     const precoNum = Number(item?.preco ?? item?.precoExibicao ?? item?.precoBase ?? 0);
+    const chaveProd = chaveProdutoOferta(item) || '__unico__';
+    const menorDoProduto = menorPrecoPorProduto.get(chaveProd) ?? Infinity;
+    const qtdDoProduto = contagemPorProduto.get(chaveProd) || 0;
+
+    const scoreContextual = calcularScoreContextual({
+      preco: precoNum,
+      distanciaKm: distanciaKm ?? 0,
+      urgencia,
+      clima,
+      fc,
+      wp: pesos.wp,
+      wd: pesos.wd,
+    });
 
     return {
       ...item,
@@ -123,15 +476,24 @@ export function enriquecerEOrdenarResultadosBusca(
       distanciaFormatada: formatarDistancia(distanciaKm),
       caminhadaFormatada: estimarCaminhada(distanciaKm),
       notaLoja,
+      scoreContextual,
+      fatorClimatico: fc,
+      pesoPreco: pesos.wp,
+      pesoDistancia: pesos.wd,
       melhorPreco:
-        filtrados.length > 1 &&
+        qtdDoProduto > 1 &&
         Number.isFinite(precoNum) &&
         precoNum > 0 &&
-        Math.abs(precoNum - menorPrecoGlobal) < 0.005,
+        Math.abs(precoNum - menorDoProduto) < 0.005,
     };
   });
 
   enriquecidos.sort((a, b) => {
+    if (ordenarPor === 'contextual' || ordenarPor === 'recomendado') {
+      const sa = a.scoreContextual ?? Infinity;
+      const sb = b.scoreContextual ?? Infinity;
+      if (sa !== sb) return sa - sb;
+    }
     if (ordenarPor === 'distancia') {
       const da = a.distanciaKm ?? Infinity;
       const db = b.distanciaKm ?? Infinity;
@@ -139,7 +501,10 @@ export function enriquecerEOrdenarResultadosBusca(
     }
     const pa = Number.isFinite(a.preco) && a.preco > 0 ? a.preco : Infinity;
     const pb = Number.isFinite(b.preco) && b.preco > 0 ? b.preco : Infinity;
-    return pa - pb;
+    if (pa !== pb) return pa - pb;
+    const da = a.distanciaKm ?? Infinity;
+    const db = b.distanciaKm ?? Infinity;
+    return da - db;
   });
 
   return enriquecidos;

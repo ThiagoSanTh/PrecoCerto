@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.DependencyInjection;
@@ -40,7 +40,7 @@ namespace Pc.Servico.Tests.MotorIA
                     {
                         ProdutoId = Guid.Parse("11111111-1111-1111-1111-111111111111"),
                         LojaId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
-                        Titulo = "CafÃ© 500g - Loja A",
+                        Titulo = "Café 500g - Loja A",
                         Preco = 18.90m,
                         DistanciaKm = 1.2m,
                         Disponivel = true,
@@ -51,7 +51,7 @@ namespace Pc.Servico.Tests.MotorIA
                     {
                         ProdutoId = Guid.Parse("22222222-2222-2222-2222-222222222222"),
                         LojaId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
-                        Titulo = "CafÃ© 500g - Loja B",
+                        Titulo = "Café 500g - Loja B",
                         Preco = 24.50m,
                         DistanciaKm = 4.5m,
                         Disponivel = true,

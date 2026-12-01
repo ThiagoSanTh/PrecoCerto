@@ -1,9 +1,14 @@
-﻿using Pc.Dominio.Enums.MotorIA;
+using Pc.Dominio.Enums.MotorIA;
+using Pc.Servico.Implementacoes.IA;
 using Pc.Servico.Interfaces.MotorIA;
 using Pc.Servico.Modelos.MotorIA;
 
 namespace Pc.Servico.Implementacoes.MotorIA
 {
+    /// <summary>
+    /// Recomendação contextual multicritério determinística (PFC Seção 4.5.4: S = P*wp + D*fc*wd). Sem LLM.
+    /// Independente do assistente conversacional; apenas compartilha o modelo ContextoIA do pipeline.
+    /// </summary>
     public class MotorRecomendacaoContextual : IMotorRecomendacaoContextual
     {
         private readonly IMotorPontuacaoIA _pontuacao;
@@ -15,11 +20,29 @@ namespace Pc.Servico.Implementacoes.MotorIA
 
         public DecisaoIA Recomendar(ContextoIA contexto)
         {
-            contexto.Candidatos = contexto.Candidatos
-                .Where(c => c.Disponivel && (c.Preco is null || c.Preco > 0))
+            var ehBuscaSoDeLoja = contexto.Intencao is IntencaoIA.BuscarLoja
+                or IntencaoIA.BuscarLojaMaisProxima
+                or IntencaoIA.RecomendarLoja;
+
+            foreach (var c in contexto.Candidatos)
+            {
+                c.DistanciaKm = MotorPontuacaoIA.ResolverDistanciaKm(
+                    contexto.Latitude,
+                    contexto.Longitude,
+                    c.LatitudeLoja,
+                    c.LongitudeLoja,
+                    c.DistanciaKm);
+            }
+
+            var filtrados = contexto.Candidatos
+                .Where(c => c.Disponivel)
+                .Where(c => !c.QuantidadeEstoque.HasValue || c.QuantidadeEstoque.Value > 0)
+                .Where(c => ehBuscaSoDeLoja ? (c.Preco is null || c.Preco > 0m) : (c.Preco is > 0m))
                 .Where(c => !contexto.OrcamentoMax.HasValue || (c.Preco is not null && c.Preco <= contexto.OrcamentoMax))
                 .Where(c => !contexto.DistanciaMaxKm.HasValue || (c.DistanciaKm is not null && c.DistanciaKm <= contexto.DistanciaMaxKm))
                 .ToList();
+
+            contexto.Candidatos = FiltrarMesmoProduto(filtrados, contexto);
 
             _pontuacao.Pontuar(contexto);
 
@@ -39,6 +62,90 @@ namespace Pc.Servico.Implementacoes.MotorIA
             contexto.Decisao = decisao;
             contexto.NivelConfianca = decisao.Confianca;
             return decisao;
+        }
+
+        private static List<CandidatoIA> FiltrarMesmoProduto(List<CandidatoIA> candidatos, ContextoIA contexto)
+        {
+            if (candidatos.Count <= 1)
+                return candidatos;
+
+            if (contexto.Intencao is IntencaoIA.MontarCesta
+                or IntencaoIA.RecomendarPorOcasiao
+                or IntencaoIA.AnalisarConcorrenciaLojista
+                or IntencaoIA.ProdutosDaLoja
+                or IntencaoIA.BuscarLoja
+                or IntencaoIA.BuscarLojaMaisProxima
+                or IntencaoIA.RecomendarLoja)
+            {
+                return candidatos;
+            }
+
+            static string? ChaveProduto(CandidatoIA c)
+            {
+                if (!string.IsNullOrWhiteSpace(c.NomeProduto))
+                    return TextoNormalizador.Normalizar(c.NomeProduto);
+                return null;
+            }
+
+            var comNome = candidatos.Where(c => !string.IsNullOrWhiteSpace(c.NomeProduto)).ToList();
+            if (comNome.Count > 0)
+            {
+                var termoAlvo = !string.IsNullOrWhiteSpace(contexto.ProdutoTermo)
+                    ? TextoNormalizador.Normalizar(contexto.ProdutoTermo)
+                    : null;
+
+                if (!string.IsNullOrWhiteSpace(termoAlvo))
+                {
+                    var batemTermo = candidatos
+                        .Where(c =>
+                        {
+                            var chave = ChaveProduto(c);
+                            if (chave is null)
+                                return TextoNormalizador.Normalizar(c.Titulo).Contains(termoAlvo, StringComparison.Ordinal);
+                            return chave.Equals(termoAlvo, StringComparison.Ordinal)
+                                   || chave.Contains(termoAlvo, StringComparison.Ordinal)
+                                   || termoAlvo.Contains(chave, StringComparison.Ordinal);
+                        })
+                        .ToList();
+
+                    if (batemTermo.Count > 0)
+                    {
+                        var chavesDistintas = batemTermo
+                            .Select(ChaveProduto)
+                            .Where(k => k is not null)
+                            .Distinct(StringComparer.Ordinal)
+                            .ToList();
+
+                        if (chavesDistintas.Count <= 1)
+                            return batemTermo;
+
+                        var chavePrincipal = chavesDistintas
+                            .OrderByDescending(k => k!.Equals(termoAlvo, StringComparison.Ordinal))
+                            .ThenBy(k => k!.Length)
+                            .First();
+
+                        return batemTermo.Where(c => ChaveProduto(c) == chavePrincipal).ToList();
+                    }
+                }
+
+                var primeiraChave = ChaveProduto(comNome[0]);
+                return candidatos
+                    .Where(c => ChaveProduto(c) is null || ChaveProduto(c) == primeiraChave)
+                    .ToList();
+            }
+
+            var comId = candidatos.Where(c => c.ProdutoId.HasValue && c.ProdutoId.Value != Guid.Empty).ToList();
+            if (comId.Count > 0)
+            {
+                var idsDistintos = comId.Select(c => c.ProdutoId!.Value).Distinct().ToList();
+                if (idsDistintos.Count > 1 && candidatos.All(c => string.IsNullOrWhiteSpace(c.Titulo) || !c.Titulo.Contains('-', StringComparison.Ordinal)))
+                {
+                    var idAlvo = idsDistintos[0];
+                    return candidatos.Where(c => !c.ProdutoId.HasValue || c.ProdutoId.Value == idAlvo).ToList();
+                }
+            }
+
+            return candidatos;
         }
 
         private static double CalcularConfianca(ContextoIA ctx, CandidatoIA? melhor)
