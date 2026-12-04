@@ -849,13 +849,15 @@ namespace Pc.Servico.Implementacoes.MotorIA
 
         private async Task TentarRagAsync(ContextoIA ctx, CancellationToken ct)
         {
+            // Busca estruturada (SQL) é fonte primária para preço/estoque/disponibilidade;
+            // RAG entra apenas como fallback semântico quando SQL não encontra candidatos ou em produtos relacionados.
             var precisaRag =
                 ctx.Intencao == IntencaoIA.BuscarProdutosRelacionados
                 || (ctx.Candidatos.Count == 0 && (
-                    !string.IsNullOrWhiteSpace(ctx.ProdutoTermo)
+                    ctx.Intencao == IntencaoIA.RecomendarProduto
+                    || !string.IsNullOrWhiteSpace(ctx.ProdutoTermo)
                     || ctx.TermosBuscaProduto.Count > 0
-                    || !string.IsNullOrWhiteSpace(ctx.MensagemOriginal)))
-                || ctx.Intencao == IntencaoIA.RecomendarProduto;
+                    || !string.IsNullOrWhiteSpace(ctx.MensagemOriginal)));
 
             if (!precisaRag)
                 return;
