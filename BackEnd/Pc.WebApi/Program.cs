@@ -169,8 +169,9 @@ if (string.IsNullOrWhiteSpace(jwtSettings.Secret) || jwtSettings.Secret.Length <
     }
     else
     {
-        jwtSettings.Secret = Convert.ToBase64String(RandomNumberGenerator.GetBytes(32));
-        Console.Error.WriteLine("CRITICAL Jwt:Secret ausente ou curto em produção. Usando chave efêmera aleatória; defina Jwt__Secret no Railway.");
+        throw new InvalidOperationException(
+            "Jwt:Secret ausente ou menor que 32 caracteres em ambiente não-Development. " +
+            "Defina a variável de ambiente Jwt__Secret antes de iniciar a API.");
     }
 }
 
