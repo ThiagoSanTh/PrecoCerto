@@ -261,8 +261,8 @@ namespace Pc.Servico.Tests.MotorIA
             static ContextoIA CriarCenario(bool chovendo) => new()
             {
                 Pesos = PesosIA.Padrao(),
-                Latitude = -22.92m,
-                Longitude = -42.51m,
+                Latitude = -22.92,
+                Longitude = -42.51,
                 ClimaDisponivel = true,
                 Chuva = chovendo,
                 NecessitaEntrega = chovendo,
@@ -311,8 +311,8 @@ namespace Pc.Servico.Tests.MotorIA
             static ContextoIA CriarCenario(bool urgente) => new()
             {
                 Pesos = PesosIA.Padrao(),
-                Latitude = -22.92m,
-                Longitude = -42.51m,
+                Latitude = -22.92,
+                Longitude = -42.51,
                 ClimaDisponivel = true,
                 Chuva = false,
                 UrgenciaAlta = urgente,
