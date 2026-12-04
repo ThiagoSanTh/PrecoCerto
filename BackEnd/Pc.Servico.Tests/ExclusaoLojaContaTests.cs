@@ -10,6 +10,7 @@ using Pc.Repositorio.Implementacoes;
 using Pc.Servico.Implementacoes;
 using Pc.Servico.Interfaces;
 using Pc.Servico.Modelos;
+using Xunit;
 
 namespace Pc.Servico.Tests;
 
@@ -19,6 +20,7 @@ public class ExclusaoLojaContaTests
     {
         public string Hash(string password) => $"HASH:{password}";
         public bool Verify(string password, string hash) => hash == $"HASH:{password}";
+        public bool IsBcryptHash(string value) => value.StartsWith("HASH:", StringComparison.Ordinal);
     }
 
     private static (SqliteConnection Conn, AppDbContext Ctx) CriarBanco()
