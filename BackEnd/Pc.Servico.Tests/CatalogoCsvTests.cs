@@ -28,7 +28,7 @@ namespace Pc.Servico.Tests
             var lojaB = Guid.NewGuid();
             var servico = new Mock<IProdutoServico>();
             var acesso = new Mock<ILojaAcesso>();
-            acesso.Setup(a => a.UsuarioPertenceALojaAsync(It.IsAny<Guid>(), lojaB)).ReturnsAsync(false);
+            acesso.Setup(a => a.PertenceAsync(It.IsAny<Guid>(), lojaB)).ReturnsAsync(false);
 
             var controller = new CatalogoCsvController(servico.Object, acesso.Object)
             {
@@ -63,7 +63,7 @@ namespace Pc.Servico.Tests
             });
 
             var acesso = new Mock<ILojaAcesso>();
-            acesso.Setup(a => a.UsuarioPertenceALojaAsync(It.IsAny<Guid>(), lojaId)).ReturnsAsync(true);
+            acesso.Setup(a => a.PertenceAsync(It.IsAny<Guid>(), lojaId)).ReturnsAsync(true);
 
             var controller = new CatalogoCsvController(servico.Object, acesso.Object)
             {
@@ -95,7 +95,7 @@ namespace Pc.Servico.Tests
                 .ReturnsAsync((Produto p) => { p.Id = Guid.NewGuid(); return p; });
 
             var acesso = new Mock<ILojaAcesso>();
-            acesso.Setup(a => a.UsuarioPertenceALojaAsync(It.IsAny<Guid>(), lojaId)).ReturnsAsync(true);
+            acesso.Setup(a => a.PertenceAsync(It.IsAny<Guid>(), lojaId)).ReturnsAsync(true);
 
             var csv = string.Join("\n", new[]
             {

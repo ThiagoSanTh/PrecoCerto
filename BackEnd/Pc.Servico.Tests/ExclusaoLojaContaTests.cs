@@ -89,7 +89,7 @@ public class ExclusaoLojaContaTests
         var produto = new Produto
         {
             Id = Guid.NewGuid(),
-            Nome = "Arroz 5kg",
+            NomeProduto = "Arroz 5kg",
             Ativo = true
         };
 
