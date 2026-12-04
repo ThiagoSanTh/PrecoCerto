@@ -31,4 +31,11 @@
 - **Código de barras (`#134`):** campo `CodigoBarras` (EAN) existe no banco e na UI (entrada manual) e é usado como chave de deduplicação na importação CSV; leitura por scanner físico fica como trabalho futuro.
 - **Painel BI (`#132`):** painel próprio (`MerchantDashboardScreen`), não Power BI da Microsoft; incluir nos requisitos do TCC.
 - **Orçamento (`#135`):** substituir Hostinger/Google Play (ou marcar como previsão futura) por Vercel (web), Railway (API), Supabase (DB/Storage) e APIs de LLM (Gemini/OpenAI).
-- **Benchmark RNF05 (`#124`):** executar `node BackEnd/scripts/benchmark-rnf05.mjs --url https://precocerto-production-a8da.up.railway.app --runs 20` e colar a tabela Markdown gerada diretamente no TCC.
+- **Benchmark RNF05 (`#124`):** executado em `2026-12-04T01:59:55Z` contra produção (`https://precocerto-production-a8da.up.railway.app`), 20 execuções + 3 warmup, Node `v24.14.1` (Windows x64, 12 CPUs) — todas as rotas abaixo de 0,9 s (p95 < 853 ms, atendendo RNF05 < 3 s):
+
+| Cenário | HTTP | n | Min (ms) | Média (ms) | p50 (ms) | p95 (ms) | Max (ms) | Desvio (ms) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Health Check | 200 | 20 | 322,8 | 521,4 | 499,2 | 708,4 | 742,2 | 123,3 |
+| Feed de Ofertas (página 1) | 200 | 20 | 610,5 | 736,8 | 711,9 | 852,9 | 878,3 | 68,4 |
+| Listagem de Lojas | 200 | 20 | 596,1 | 713,6 | 709,0 | 808,9 | 813,6 | 56,5 |
+| Busca de Produtos (arroz) | 200 | 20 | 622,7 | 685,0 | 664,4 | 798,5 | 854,5 | 58,4 |
