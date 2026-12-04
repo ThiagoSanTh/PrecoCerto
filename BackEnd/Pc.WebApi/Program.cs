@@ -162,15 +162,16 @@ var jwtSettings = builder.Configuration.GetSection(JwtSettings.SectionName).Get<
 
 if (string.IsNullOrWhiteSpace(jwtSettings.Secret) || jwtSettings.Secret.Length < 32)
 {
-    if (builder.Environment.IsDevelopment())
+    if (builder.Environment.IsDevelopment() || builder.Environment.IsEnvironment("Testing"))
     {
         jwtSettings.Secret = "DEV-ONLY-PrecoCerto-Jwt-Secret-32chars!";
-        Console.Error.WriteLine("WARN Jwt:Secret ausente em Development; usando segredo de desenvolvimento.");
+        Console.Error.WriteLine("WARN Jwt:Secret ausente em Development/Testing; usando segredo de desenvolvimento.");
     }
     else
     {
-        jwtSettings.Secret = Convert.ToBase64String(RandomNumberGenerator.GetBytes(32));
-        Console.Error.WriteLine("CRITICAL Jwt:Secret ausente ou curto em produção. Usando chave efêmera aleatória; defina Jwt__Secret no Railway.");
+        throw new InvalidOperationException(
+            "Jwt:Secret ausente ou menor que 32 caracteres em ambiente não-Development. " +
+            "Defina a variável de ambiente Jwt__Secret antes de iniciar a API.");
     }
 }
 

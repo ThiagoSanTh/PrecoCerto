@@ -16,6 +16,7 @@ using Pc.Dominio.Enums.MotorIA;
 using Pc.Infraestrutura;
 using Pc.Repositorio.Comum;
 using Pc.Repositorio.Implementacoes;
+using Pc.Servico.Implementacoes.MotorIA;
 using Pc.Servico.Interfaces;
 using Pc.Servico.Interfaces.MotorIA;
 using Pc.Servico.Modelos.MotorIA;
@@ -253,6 +254,30 @@ namespace Pc.Servico.Tests
         {
             Assert.Equal(@"a\%b\_c\\d", SqlLikeHelper.EscapeLike(@"a%b_c\d"));
             Assert.Equal(string.Empty, SqlLikeHelper.EscapeLike(null));
+        }
+
+        [Fact]
+        public void StorageSql_nao_cria_politicas_de_escrita_para_anon_e_restringe_por_dono()
+        {
+            var repoRoot = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", ".."));
+            var sqlPath = Path.Combine(repoRoot, "scripts", "setup-produtos-imagens-storage.sql");
+            var sql = File.ReadAllText(sqlPath);
+
+            Assert.DoesNotContain("TO anon", sql, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("DROP POLICY IF EXISTS \"produtos_imagens_anon_insert\"", sql);
+            Assert.Contains("DROP POLICY IF EXISTS \"produtos_imagens_anon_update\"", sql);
+            Assert.Contains("COALESCE(auth.jwt() ->> 'lojaId', auth.uid()::text)", sql);
+        }
+
+        [Fact]
+        public void Program_falha_em_producao_quando_jwt_secret_ausente()
+        {
+            var repoRoot = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", ".."));
+            var programPath = Path.Combine(repoRoot, "Pc.WebApi", "Program.cs");
+            var code = File.ReadAllText(programPath);
+
+            Assert.Contains("throw new InvalidOperationException(", code);
+            Assert.DoesNotContain("RandomNumberGenerator.GetBytes(32)", code);
         }
     }
 }

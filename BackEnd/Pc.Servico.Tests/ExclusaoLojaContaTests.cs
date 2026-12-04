@@ -10,6 +10,7 @@ using Pc.Repositorio.Implementacoes;
 using Pc.Servico.Implementacoes;
 using Pc.Servico.Interfaces;
 using Pc.Servico.Modelos;
+using Xunit;
 
 namespace Pc.Servico.Tests;
 
@@ -19,6 +20,16 @@ public class ExclusaoLojaContaTests
     {
         public string Hash(string password) => $"HASH:{password}";
         public bool Verify(string password, string hash) => hash == $"HASH:{password}";
+        public bool IsBcryptHash(string value) => value.StartsWith("HASH:", StringComparison.Ordinal);
+    }
+
+    private sealed class TestAppDbContext(DbContextOptions<AppDbContext> options) : AppDbContext(options)
+    {
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+            modelBuilder.Entity<Pc.Dominio.Entities.Rag.DocumentoRag>().Ignore(d => d.Embedding);
+        }
     }
 
     private static (SqliteConnection Conn, AppDbContext Ctx) CriarBanco()
@@ -28,7 +39,7 @@ public class ExclusaoLojaContaTests
         var options = new DbContextOptionsBuilder<AppDbContext>()
             .UseSqlite(conn)
             .Options;
-        var ctx = new AppDbContext(options);
+        var ctx = new TestAppDbContext(options);
         ctx.Database.EnsureCreated();
         return (conn, ctx);
     }
@@ -87,7 +98,7 @@ public class ExclusaoLojaContaTests
         var produto = new Produto
         {
             Id = Guid.NewGuid(),
-            Nome = "Arroz 5kg",
+            NomeProduto = "Arroz 5kg",
             Ativo = true
         };
 

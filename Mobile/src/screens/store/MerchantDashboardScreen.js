@@ -271,6 +271,18 @@ export default function MerchantDashboardScreen({ navigation }) {
           <ActivityIndicator size="large" color={colors.primary} style={{ marginVertical: 36 }} />
         ) : (
           <>
+            {indicadores.totalProdutos === 0 ? (
+              <SurfaceCard style={{ marginBottom: 14, padding: 14 }}>
+                <Text style={{ fontSize: 15, fontWeight: '700', color: colors.text, marginBottom: 6 }}>
+                  Primeiros passos da sua loja
+                </Text>
+                <Text style={{ fontSize: 13, color: colors.textMuted, lineHeight: 19 }}>
+                  1. Cadastre seus produtos ou importe sua planilha CSV (com código EAN para evitar duplicações).{'\n'}
+                  2. Crie ofertas e promoções para aparecer em destaque nas buscas locais.{'\n'}
+                  3. Volte a este painel para acompanhar competitividade de preços e buscas da região.
+                </Text>
+              </SurfaceCard>
+            ) : null}
             <View style={[styles.kpiGrid, isWide && styles.kpiGridWide]}>
               {kpis.map((k) => (
                 <SurfaceCard key={k.label} style={[styles.kpiCard, isWide && styles.kpiCardWide]}>

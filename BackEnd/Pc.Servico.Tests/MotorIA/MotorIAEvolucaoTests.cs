@@ -254,5 +254,104 @@ namespace Pc.Servico.Tests.MotorIA
             Assert.DoesNotContain("99,99", res.Resposta);
             Assert.Contains("Arroz Tipo 1", res.Resposta);
         }
+
+        [Fact]
+        public void MotorPontuacaoIA_efeito_isolado_da_chuva_inverte_ranking_para_loja_mais_proxima()
+        {
+            static ContextoIA CriarCenario(bool chovendo) => new()
+            {
+                Pesos = PesosIA.Padrao(),
+                Latitude = -22.92,
+                Longitude = -42.51,
+                ClimaDisponivel = true,
+                Chuva = chovendo,
+                NecessitaEntrega = chovendo,
+                UrgenciaAlta = false,
+                Candidatos =
+                {
+                    new CandidatoIA
+                    {
+                        ProdutoId = Guid.NewGuid(),
+                        NomeProduto = "Arroz 5kg",
+                        NomeLoja = "Loja Barata Longe",
+                        Preco = 20.00m,
+                        DistanciaKm = 5.0m,
+                        Disponivel = true
+                    },
+                    new CandidatoIA
+                    {
+                        ProdutoId = Guid.NewGuid(),
+                        NomeProduto = "Arroz 5kg",
+                        NomeLoja = "Loja Perto",
+                        Preco = 22.00m,
+                        DistanciaKm = 0.5m,
+                        Disponivel = true
+                    }
+                }
+            };
+
+            var regras = new MotorRegrasIA(new IRegraIA[] { new RegraChuva(), new RegraUrgencia() });
+            var pontuacao = new MotorPontuacaoIA();
+
+            var semChuva = CriarCenario(chovendo: false);
+            regras.Aplicar(semChuva);
+            pontuacao.Pontuar(semChuva);
+
+            var comChuva = CriarCenario(chovendo: true);
+            regras.Aplicar(comChuva);
+            pontuacao.Pontuar(comChuva);
+
+            Assert.Equal("Loja Barata Longe", semChuva.Candidatos[0].NomeLoja);
+            Assert.Equal("Loja Perto", comChuva.Candidatos[0].NomeLoja);
+        }
+
+        [Fact]
+        public void MotorPontuacaoIA_efeito_isolado_da_urgencia_inverte_ranking_para_loja_mais_proxima()
+        {
+            static ContextoIA CriarCenario(bool urgente) => new()
+            {
+                Pesos = PesosIA.Padrao(),
+                Latitude = -22.92,
+                Longitude = -42.51,
+                ClimaDisponivel = true,
+                Chuva = false,
+                UrgenciaAlta = urgente,
+                Candidatos =
+                {
+                    new CandidatoIA
+                    {
+                        ProdutoId = Guid.NewGuid(),
+                        NomeProduto = "Arroz 5kg",
+                        NomeLoja = "Loja Barata Longe",
+                        Preco = 20.00m,
+                        DistanciaKm = 5.0m,
+                        Disponivel = true
+                    },
+                    new CandidatoIA
+                    {
+                        ProdutoId = Guid.NewGuid(),
+                        NomeProduto = "Arroz 5kg",
+                        NomeLoja = "Loja Perto",
+                        Preco = 22.00m,
+                        DistanciaKm = 0.5m,
+                        Disponivel = true
+                    }
+                }
+            };
+
+            var regras = new MotorRegrasIA(new IRegraIA[] { new RegraChuva(), new RegraUrgencia() });
+            var pontuacao = new MotorPontuacaoIA();
+
+            var semUrgencia = CriarCenario(urgente: false);
+            regras.Aplicar(semUrgencia);
+            pontuacao.Pontuar(semUrgencia);
+
+            var comUrgencia = CriarCenario(urgente: true);
+            regras.Aplicar(comUrgencia);
+            pontuacao.Pontuar(comUrgencia);
+
+            Assert.Equal("Loja Barata Longe", semUrgencia.Candidatos[0].NomeLoja);
+            Assert.Equal("Loja Perto", comUrgencia.Candidatos[0].NomeLoja);
+        }
     }
 }

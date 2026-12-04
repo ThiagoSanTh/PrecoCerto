@@ -27,6 +27,23 @@ test('calcularEconomiaBusca returns savings between max and min price when at le
   assert.equal(calcularEconomiaBusca([itens[0]]), null);
 });
 
+test('calcularEconomiaBusca returns null when products are different (no bogus savings banner)', () => {
+  const itensDiferentes = [
+    { id: '1', produtoId: 'p-alface', nome: 'Alface', lojaId: 'L1', lojaNome: 'Hortifruti', preco: 3.5 },
+    { id: '2', produtoId: 'p-tv', nome: 'TV', lojaId: 'L2', lojaNome: 'Eletro', preco: 599.01 },
+  ];
+  assert.equal(calcularEconomiaBusca(itensDiferentes), null);
+
+  const misto = [
+    ...itensDiferentes,
+    { id: '3', produtoId: 'p-alface', nome: 'Alface', lojaId: 'L2', lojaNome: 'Mercado', preco: 5.0 },
+  ];
+  const res = calcularEconomiaBusca(misto);
+  assert.ok(res);
+  assert.equal(res.economia, 1.5);
+  assert.equal(res.melhorLojaNome, 'Hortifruti');
+});
+
 test('enriquecerEOrdenarResultadosBusca and ordenarEFiltrarResultadosBusca mark best price, compute distance and sort by price or distance', () => {
   assert.equal(typeof ordenarEFiltrarResultadosBusca, 'function');
   const itens = [
