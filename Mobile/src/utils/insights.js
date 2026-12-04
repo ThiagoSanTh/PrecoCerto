@@ -12,34 +12,57 @@ export function calcularEconomiaBusca(itens) {
   if (!Array.isArray(itens) || itens.length < 2) return null;
 
   const validos = itens
-    .map((item) => ({
-      item,
-      preco: Number(item?.preco ?? item?.precoExibicao ?? item?.precoBase),
-      lojaId: item?.lojaId ?? item?.LojaId ?? item?.lojaNome ?? item?.id,
-    }))
+    .map((item) => {
+      const preco = Number(item?.preco ?? item?.precoExibicao ?? item?.precoBase);
+      const lojaId = item?.lojaId ?? item?.LojaId ?? item?.lojaNome ?? item?.id;
+      const chaveBruta =
+        item?.produtoId ??
+        item?.ProdutoId ??
+        normalizarTexto(item?.nome ?? item?.produtoNome ?? item?.titulo);
+      return {
+        item,
+        preco,
+        lojaId,
+        chaveProduto: chaveBruta ? String(chaveBruta) : '__padrao__',
+      };
+    })
     .filter((x) => Number.isFinite(x.preco) && x.preco > 0);
 
   if (validos.length < 2) return null;
 
-  const lojasDistintas = new Set(validos.map((v) => String(v.lojaId)));
-  if (lojasDistintas.size < 2) return null;
+  const grupos = new Map();
+  for (const v of validos) {
+    const lista = grupos.get(v.chaveProduto) || [];
+    lista.push(v);
+    grupos.set(v.chaveProduto, lista);
+  }
 
-  validos.sort((a, b) => a.preco - b.preco);
-  const menor = validos[0];
-  const maior = validos[validos.length - 1];
-  const economia = Number((maior.preco - menor.preco).toFixed(2));
+  let melhorResultado = null;
+  for (const lista of grupos.values()) {
+    if (lista.length < 2) continue;
+    const lojasDistintas = new Set(lista.map((v) => String(v.lojaId)));
+    if (lojasDistintas.size < 2) continue;
 
-  if (economia <= 0) return null;
+    lista.sort((a, b) => a.preco - b.preco);
+    const menor = lista[0];
+    const maior = lista[lista.length - 1];
+    const economia = Number((maior.preco - menor.preco).toFixed(2));
+    if (economia <= 0) continue;
 
-  return {
-    economia,
-    menorPreco: menor.preco,
-    maiorPreco: maior.preco,
-    melhorLojaId: menor.item.lojaId ?? null,
-    melhorLojaNome: menor.item.lojaNome || menor.item.lojaNomeFantasia || 'loja mais barata',
-    melhorCaminhada: menor.item.caminhadaFormatada || null,
-    melhorItem: menor.item,
-  };
+    if (!melhorResultado || economia > melhorResultado.economia) {
+      melhorResultado = {
+        economia,
+        menorPreco: menor.preco,
+        maiorPreco: maior.preco,
+        melhorLojaId: menor.item.lojaId ?? null,
+        melhorLojaNome: menor.item.lojaNome || menor.item.lojaNomeFantasia || 'loja mais barata',
+        melhorCaminhada: menor.item.caminhadaFormatada || null,
+        melhorItem: menor.item,
+      };
+    }
+  }
+
+  return melhorResultado;
 }
 
 export function enriquecerEOrdenarResultadosBusca(
