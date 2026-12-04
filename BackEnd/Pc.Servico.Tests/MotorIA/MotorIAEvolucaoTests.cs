@@ -260,6 +260,7 @@ namespace Pc.Servico.Tests.MotorIA
         {
             static ContextoIA CriarCenario(bool chovendo) => new()
             {
+                Pesos = PesosIA.Padrao(),
                 ClimaDisponivel = true,
                 Chuva = chovendo,
                 NecessitaEntrega = chovendo,
@@ -307,6 +308,7 @@ namespace Pc.Servico.Tests.MotorIA
         {
             static ContextoIA CriarCenario(bool urgente) => new()
             {
+                Pesos = PesosIA.Padrao(),
                 ClimaDisponivel = true,
                 Chuva = false,
                 UrgenciaAlta = urgente,

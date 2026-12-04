@@ -162,10 +162,10 @@ var jwtSettings = builder.Configuration.GetSection(JwtSettings.SectionName).Get<
 
 if (string.IsNullOrWhiteSpace(jwtSettings.Secret) || jwtSettings.Secret.Length < 32)
 {
-    if (builder.Environment.IsDevelopment())
+    if (builder.Environment.IsDevelopment() || builder.Environment.IsEnvironment("Testing"))
     {
         jwtSettings.Secret = "DEV-ONLY-PrecoCerto-Jwt-Secret-32chars!";
-        Console.Error.WriteLine("WARN Jwt:Secret ausente em Development; usando segredo de desenvolvimento.");
+        Console.Error.WriteLine("WARN Jwt:Secret ausente em Development/Testing; usando segredo de desenvolvimento.");
     }
     else
     {

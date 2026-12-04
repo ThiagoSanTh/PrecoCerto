@@ -23,6 +23,15 @@ public class ExclusaoLojaContaTests
         public bool IsBcryptHash(string value) => value.StartsWith("HASH:", StringComparison.Ordinal);
     }
 
+    private sealed class TestAppDbContext(DbContextOptions<AppDbContext> options) : AppDbContext(options)
+    {
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+            modelBuilder.Entity<Pc.Dominio.Entities.Rag.DocumentoRag>().Ignore(d => d.Embedding);
+        }
+    }
+
     private static (SqliteConnection Conn, AppDbContext Ctx) CriarBanco()
     {
         var conn = new SqliteConnection("DataSource=:memory:");
@@ -30,7 +39,7 @@ public class ExclusaoLojaContaTests
         var options = new DbContextOptionsBuilder<AppDbContext>()
             .UseSqlite(conn)
             .Options;
-        var ctx = new AppDbContext(options);
+        var ctx = new TestAppDbContext(options);
         ctx.Database.EnsureCreated();
         return (conn, ctx);
     }
